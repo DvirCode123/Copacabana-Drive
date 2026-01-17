@@ -1,0 +1,28 @@
+.image-preview-container {
+    min-height: 180px;
+    
+    background: var(--app-bg); 
+    
+    border: 1px solid var(--border-color);
+    
+    border-radius: 10px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.preview-image {
+    max-height: 50vh;     
+    object-fit: contain;  
+    width: 100%;           
+    display: block;
+    border-radius: 6px;   
+    
+}
+
+.image-preview-container .text-muted {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}

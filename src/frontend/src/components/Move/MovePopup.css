@@ -1,0 +1,72 @@
+.move-modal-wrapper {
+    min-width: 340px;
+}
+
+.btn-back {
+    color: var(--text-primary);
+    border: 1px solid var(--border-color); 
+    border-radius: 50%; 
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background-color: transparent;
+}
+
+.btn-back:hover {
+    background-color: var(--card-bg); 
+    color: var(--text-primary);
+}
+
+.location-label {
+    line-height: 1.2;
+}
+
+.location-label .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.location-label .fw-bold {
+    color: var(--text-window) !important;
+}
+
+.move-folders-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px !important;
+    background-color: var(--app-bg); 
+    margin-bottom: 15px;
+}
+
+.move-folder-row {
+    border: none !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 12px 15px !important;
+    background-color: transparent !important;
+    color: var(--text-window) !important; 
+    transition: background 0.2s;
+}
+
+.move-folder-row:last-child {
+    border-bottom: none !important;
+}
+
+.move-folder-row:hover {
+    background-color: var(--card-bg) !important;
+    cursor: pointer;
+}
+
+.empty-folders-msg {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.empty-folders-msg i {
+    font-size: 2rem;
+    opacity: 0.5;
+}

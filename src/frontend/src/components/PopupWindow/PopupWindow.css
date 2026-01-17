@@ -1,0 +1,62 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); 
+  backdrop-filter: blur(1px); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; 
+}
+
+.modal-box {
+  background: var(--main-bg); 
+  border-radius: 12px;
+  min-width: 380px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  animation: slideDown 0.3s ease-out;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  justify-content: center;
+  color: var(--text-primary);
+  background-color: var(--card-bg); 
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-body {
+  padding: 25px 20px;
+  font-size: 1rem;
+  color: var(--text-window);
+}
+
+.modal-actions {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  border-top: 1px solid var(--border-color); 
+}
+
+.modal-actions button {
+  padding: 8px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

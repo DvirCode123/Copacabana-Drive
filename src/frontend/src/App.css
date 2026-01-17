@@ -1,0 +1,28 @@
+.status-indicator {
+    position: fixed;
+    right: 20px;
+    background: var(--main-bg);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    color: var(--text-window);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    animation: slideInRight 0.3s ease-out;
+}
+
+.status-indicator.upload {
+    bottom: 20px;
+}
+
+.status-indicator.download {
+    bottom: 90px;
+    border-left: 5px solid #28a745;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}

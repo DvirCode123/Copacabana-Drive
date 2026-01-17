@@ -1,0 +1,17 @@
+const ModelError = Object.freeze({
+    OK: 0,
+    FILE_NOT_FOUND: 1,
+    USER_NOT_FOUND: 2,
+    PERMISSION_NOT_FOUND : 3,
+    NO_PERMISSION: 4,
+    SERVER_ERROR: 5,
+    NAME_ALREADY_TAKEN: 6,
+    WRONG_PASSWORD : 7,
+    ALREADY_REGISTERED : 8,
+    MISSING_VARS: 9,
+    INVALID_REQUEST : 10,
+    SONS_PERMISSION_LOWER_THAN_FATHER  : 11,
+    PERMISSION_ALREADY_EXSITS : 12
+});
+
+module.exports = ModelError;

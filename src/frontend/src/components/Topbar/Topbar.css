@@ -1,0 +1,94 @@
+.topbar-wrapper {
+    background-color: var(--app-bg);
+    padding: 10px 20px;
+    height: 70px;
+    position: relative;
+}
+
+.pill-container {
+    background-color: var(--search-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: var(--shadow-subtle);
+    height: 45px;
+    transition: background-color 0.2s;
+}
+
+.pill-container:focus-within {
+    background-color: var(--main-bg);
+    border-color: var(--text-primary);
+}
+
+.search-input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    padding-right: 10px;
+}
+
+.search-icon {
+    font-size: 1rem;
+    color: var(--text-primary);
+    opacity: 0.6;
+}
+
+.profile-pill {
+    max-width: 250px;
+    width: fit-content;
+    min-width: auto;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    background-color: var(--search-bg);
+    border: 1px solid var(--border-color);
+    padding: 0;
+    padding-left: 15px;
+    overflow: hidden;
+}
+
+.profile-pill:hover {
+    background-color: var(--search-bg);
+    border: 1px solid var(--border-color);
+}
+
+.user-name {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.profile-img {
+    height: 98%;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    margin-right: -1px;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    height: 45px;
+    border-radius: 20px;
+    padding: 0 20px;
+    font-weight: 600;
+    transition: all 0.2s;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.logout-btn:hover {
+    background-color: #ffecec; 
+    color: #e74c3c;
+    border-color: #e74c3c;
+}

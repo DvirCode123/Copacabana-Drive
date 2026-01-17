@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+  server:
+    build: 
+      context: ./src/backend/storage-server             
+      dockerfile: Dockerfile                
+    image: drive_project_image
+    ports:
+      - "3000:3000"
+    command: ./server_app 3000
+    tty: true
+  
+  web-server:
+    build:
+      context: ./src/backend/web-server
+      dockerfile: Dockerfile
+    image: drive_web_server_image
+    ports:
+      - "8080:8080"
+      - "9229:9229"
+    depends_on:
+      - server
+    stdin_open: true
+    command: node --inspect=0.0.0.0:9229 app.js
+    tty: true
+
+  client:
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile
+    image: drive_client_image
+    ports:
+      - "3001:3000"
+    stdin_open: true
+    tty: true

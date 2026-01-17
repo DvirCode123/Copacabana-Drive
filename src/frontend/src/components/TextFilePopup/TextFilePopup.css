@@ -1,0 +1,60 @@
+.add-popup-container {
+    min-width: 400px;
+}
+
+.text-content-area {
+    resize: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    background-color: var(--input-bg) !important;
+    color: var(--text-window) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.text-content-area:focus {
+    border-color: var(--text-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 183, 181, 0.15) !important;
+}
+
+.input-group-text {
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.add-file-container {
+    min-width: 420px;
+}
+
+.text-editor-area {
+    background-color: var(--input-bg) !important; 
+    color: var(--text-window) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.9rem;
+    padding: 15px;
+    resize: none;
+}
+
+.text-editor-area:focus {
+    border-color: var(--text-primary) !important;
+    box-shadow: none !important;
+}
+
+.extra-small {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.text-editor-area.view-only {
+    opacity: 0.8;
+    background-color: var(--app-bg) !important; 
+    cursor: default;
+}
+
+.text-file-container {
+    min-width: 500px; 
+}
