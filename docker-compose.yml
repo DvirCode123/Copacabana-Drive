@@ -27,7 +27,7 @@ services:
 
   client:
     build:
-      context: ./src/frontend
+      context: ./src/frontend/web
       dockerfile: Dockerfile
     image: drive_client_image
     ports:

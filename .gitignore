@@ -1,23 +1,68 @@
 src/backend/web-server/node_modules
+src/frontend/application/copacabana-drive/package-lock.json
 
 # dependencies
-src/frontend/node_modules
-src/frontend/.pnp
-src/frontend/.pnp.js
+src/frontend/web/node_modules
+src/frontend/web/.pnp
+src/frontend/web/.pnp.js
 
 # testing
-src/frontend/coverage
+src/frontend/web/coverage
 
 # production
-src/frontend/build
+src/frontend/web/build
 
 # misc
-src/frontend/.DS_Store
-src/frontend/.env.local
-src/frontend/.env.development.local
-src/frontend/.env.test.local
-src/frontend/.env.production.local
+src/frontend/web/.DS_Store
+src/frontend/web/.env.local
+src/frontend/web/.env.development.local
+src/frontend/web/.env.test.local
+src/frontend/web/.env.production.local
 
-src/forntend/npm-debug.log*
-src/frontend/yarn-debug.log*
-src/frontend/yarn-error.log*
+src/forntend/web/npm-debug.log*
+src/frontend/web/yarn-debug.log*
+src/frontend/web/yarn-error.log*
+
+.idea
+
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+src/frontend/application/copacabana-drive/node_modules/
+
+# Expo
+src/frontend/application/copacabana-drive/.expo/
+src/frontend/application/copacabana-drive/dist/
+src/frontend/application/copacabana-drive/web-build/
+src/frontend/application/copacabana-drive/expo-env.d.ts
+
+# Native
+src/frontend/application/copacabana-drive/.kotlin/
+src/frontend/application/copacabana-drive/*.orig.*
+src/frontend/application/copacabana-drive/*.jks
+src/frontend/application/copacabana-drive/*.p8
+src/frontend/application/copacabana-drive/*.p12
+src/frontend/application/copacabana-drive/*.key
+src/frontend/application/copacabana-drive/*.mobileprovision
+
+# Metro
+src/frontend/application/copacabana-drive/.metro-health-check*
+
+# debug
+src/frontend/application/copacabana-drive/npm-debug.*
+src/frontend/application/copacabana-drive/yarn-debug.*
+src/frontend/application/copacabana-drive/yarn-error.*
+
+# macOS
+src/frontend/application/copacabana-drive/.DS_Store
+src/frontend/application/copacabana-drive/*.pem
+
+# local env files
+src/frontend/application/copacabana-drive/.env*.local
+
+# typescript
+src/frontend/application/copacabana-drive/*.tsbuildinfo
+
+# generated native folders
+src/frontend/application/copacabana-drive/ios
+src/frontend/application/copacabana-drive/android
