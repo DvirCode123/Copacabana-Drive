@@ -1,6 +1,13 @@
 version: '3'
 
 services:
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
   server:
     build: 
       context: ./src/backend/storage-server             
@@ -21,9 +28,12 @@ services:
       - "9229:9229"
     depends_on:
       - server
+      - mongodb
     stdin_open: true
     command: node --inspect=0.0.0.0:9229 app.js
     tty: true
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/driveDB
 
   client:
     build:
@@ -34,3 +44,6 @@ services:
       - "3001:3000"
     stdin_open: true
     tty: true
+
+volumes:
+  mongo-data:
