@@ -1,6 +1,5 @@
 const database = require('./database/fileDataBase.js')
 const permissionsDatabase = require('./database/permissionsDataBase.js')
-const userModel = require('./database/userDataBase.js')
 const errors = require('../utils/errors.js');
 const canAct = require ('./permissionsPublic')
 const soc = require('../utils/socketCom.js')

@@ -1,5 +1,5 @@
 const database = require('../models/database/fileDataBase.js');
-const userModel = require('../models/database/userDataBase.js');
+const userModel = require('../services/users');
 const errors = require('../utils/errors.js');
 const canAct = require('../models/permissionsPublic.js');
 const perDataBase = require('../models/database/permissionsDataBase.js');
@@ -75,12 +75,14 @@ function deletePermission(fileId, requesterId, targetUserId) {
 }
 
 
-function getFilePermission(fileId, requesterId) {
+async function getFilePermission(fileId, requesterId) {
 
     if (!fileId || !requesterId) return errors.MISSING_VARS;
 
+    const requester = await userModel.getUserByID(requesterId);
+
     if (database.getFileById(fileId) == undefined) return errors.FILE_NOT_FOUND;
-    if(userModel.getUserById(requesterId) == undefined) return errors.USER_NOT_FOUND;
+    if(requester) return errors.USER_NOT_FOUND;
 
     // Check if the requester is allowed to see permissions
     if(!canAct.hasPermission('GET_PERMISSION', fileId, requesterId)) {
@@ -90,12 +92,15 @@ function getFilePermission(fileId, requesterId) {
 }
 
 
-function generalValidation(fileId, requesterId, targetUserId) {
+async function generalValidation(fileId, requesterId, targetUserId) {
 
     if (fileId=== undefined || targetUserId === undefined || requesterId === undefined) return errors.MISSING_VARS;
 
-    if(userModel.getUserById(requesterId) == undefined && requesterId !== 'drive') return errors.USER_NOT_FOUND;
-    if(userModel.getUserById(targetUserId) == undefined) return errors.USER_NOT_FOUND;
+    const requester = await userModel.getUserByID(requesterId);
+    const targetUser = await userModel.getUserByID(targetUserId);
+
+    if(requester == undefined && requesterId !== 'drive') return errors.USER_NOT_FOUND;
+    if(targetUser) return errors.USER_NOT_FOUND;
     if(database.getFileById(fileId) == undefined) return errors.FILE_NOT_FOUND;
 
     return errors.OK;

@@ -1,18 +1,18 @@
 const database = require('../models/database/fileDataBase.js')
-const userModel = require('../models/database/userDataBase.js')
+const userModel = require('../services/users')
 const errors = require('../utils/errors.js');
 const canAct = require ('../models/permissionsPublic.js');
+const {use} = require("express/lib/application");
 
-
-
-function addFile(fileName, data, type, mimType, host_id, parentId){
+async function addFile(fileName, data, type, mimType, host_id, parentId){
 
     if (fileName === undefined || ("file" !== type && type !== "folder") || host_id === undefined || parentId == undefined) return {status: errors.MISSING_VARS}
 
     if (type == "file" && (data === undefined || mimType === undefined)) return {status: errors.MISSING_VARS}
     if (type == "folder" && ((data !== undefined) || mimType !== undefined)) return {status: errors.INVALID_REQUEST}
 
-    if (userModel.getUserById(host_id) === undefined) return {status: errors.USER_NOT_FOUND};
+    const host = await userModel.getUserByID(host_id)
+    if (host === undefined) return {status: errors.USER_NOT_FOUND};
 
     if (database.getFileById(parentId) === undefined && parentId !== '0') return {status : errors.FILE_NOT_FOUND};
 
@@ -20,20 +20,24 @@ function addFile(fileName, data, type, mimType, host_id, parentId){
 }
 
 
-function getUserFile(userTarg) {
+async function getUserFile(userTarg) {
 
     if (userTarg === undefined) return errors.MISSING_VARS
-    if (userModel.getUserById(userTarg) === undefined) return errors.USER_NOT_FOUND
+
+    const targ = await userModel.getUserByID(userTarg)
+    if (targ === undefined) return errors.USER_NOT_FOUND
 
     return errors.OK
 }   
 
 
-function getFile(id, userId) {
+async function getFile(id, userId) {
 
     if (id === undefined) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let fileMeta = database.getFileById(id);
     if (!fileMeta) return errors.FILE_NOT_FOUND;
@@ -44,11 +48,13 @@ function getFile(id, userId) {
 }
 
 
-function deleteFile(userId, id) {
+async function deleteFile(userId, id) {
 
     if (id === undefined) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getTrashedFileById(id) 
     if(file === undefined) return errors.FILE_NOT_FOUND
@@ -56,24 +62,25 @@ function deleteFile(userId, id) {
     return errors.OK
 }
 
-
-
-function searchFile(userId, content) {
+async function searchFile(userId, content) {
 
     if (content === undefined || content == '' || userId === undefined) 
         return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     return errors.OK
 }
 
 
-function changeName(id, userId,  fileName){
+async function changeName(id, userId,  fileName){
 
     if (id === undefined || fileName ===  undefined || userId === undefined) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     if(database.getFileById(id) === undefined) return errors.FILE_NOT_FOUND
 
@@ -83,11 +90,12 @@ function changeName(id, userId,  fileName){
 }
 
 
-function changeContent(id, userId, content){
+async function changeContent(id, userId, content){
 
     if(id === undefined || content === undefined || userId === undefined) return errors.MISSING_VARS
-    
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getFileById(id)
 
@@ -99,11 +107,11 @@ function changeContent(id, userId, content){
     return errors.OK
 }
 
-function star(userId, id) {
-
+async function star(userId, id) {
     if(!userId || !id) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
@@ -116,11 +124,11 @@ function star(userId, id) {
 }
 
 
-function unstar(userId, id) {
-
+async function unstar(userId, id) {
     if(!userId || !id) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
@@ -133,10 +141,11 @@ function unstar(userId, id) {
     return errors.OK
 }
 
-function restore(userId, id) {
+async function restore(userId, id) {
     if(!userId && !id) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getTrashedFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
@@ -151,11 +160,12 @@ function restore(userId, id) {
     return errors.OK
 }
 
-function move(fileId, userId, newLoc) {
+async function move(fileId, userId, newLoc) {
 
     if (fileId === undefined || userId === undefined || newLoc === undefined) return errors.MISSING_VARS
 
-    if (userModel.getUserById(userId) === undefined) return errors.USER_NOT_FOUND
+    const user = await userModel.getUserByID(userId);
+    if (user === undefined) return errors.USER_NOT_FOUND
 
     let file = database.getFileById(fileId)
     let file2 =  database.getFileById(newLoc)
