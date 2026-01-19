@@ -1,47 +1,43 @@
-version: '3'
+version: '3.8'
 
 services:
   mongodb:
     image: mongo:latest
     ports:
       - "27017:27017"
+    restart: always
     volumes:
+      - ./init/db/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
       - mongo-data:/data/db
 
   server:
-    build: 
-      context: ./src/backend/storage-server             
-      dockerfile: Dockerfile                
-    image: drive_project_image
+    build: ./src/backend/storage-server
     ports:
       - "3000:3000"
-    command: ./server_app 3000
     tty: true
   
   web-server:
-    build:
-      context: ./src/backend/web-server
-      dockerfile: Dockerfile
-    image: drive_web_server_image
+    build: ./src/backend/web-server
     ports:
       - "8080:8080"
-      - "9229:9229"
     depends_on:
       - server
       - mongodb
     stdin_open: true
-    command: node --inspect=0.0.0.0:9229 app.js
     tty: true
     environment:
       - MONGO_URI=mongodb://mongodb:27017/driveDB
+      - STORAGE_HOST=server
+      - STORAGE_PORT=3000
+      - PORT=8080
 
   client:
     build:
       context: ./src/frontend/web
-      dockerfile: Dockerfile
-    image: drive_client_image
+      args:
+        - REACT_APP_API_URL=http://localhost:8080/api
     ports:
-      - "3001:3000"
+      - "3001:80"
     stdin_open: true
     tty: true
 

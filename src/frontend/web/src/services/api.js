@@ -1,6 +1,6 @@
 import authService from './auth';
 
-const API_URL = 'http://localhost:8080/api';
+const API_URL = process.env.REACT_APP_API_URL;
 
 const apiRequest = async (endpoint, method = 'GET', body = null) => {
     const token = authService.getToken();

@@ -1,0 +1,12 @@
+node_modules
+build/
+bin/
+obj/
+.git
+.dockerignore
+Dockerfile
+docker-compose.yml
+local_storage/
+*.log
+.env
+client/

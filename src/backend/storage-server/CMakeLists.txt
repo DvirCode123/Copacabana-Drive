@@ -20,11 +20,8 @@ file(GLOB SHARED_SOURCES
 )
 
 file(GLOB SERVER_SOURCES "server/*.cpp")
-file(GLOB CLIENT_SOURCES "client/*.cpp")
 
 # Create the executable file from the source files
 add_executable(server_app ${SERVER_SOURCES} ${SHARED_SOURCES})
-add_executable(client_app ${CLIENT_SOURCES} ${SHARED_SOURCES})
 
 target_link_libraries(server_app pthread)
-target_link_libraries(client_app pthread)

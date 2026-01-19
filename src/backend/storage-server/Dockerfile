@@ -1,21 +1,24 @@
-FROM gcc:latest
+FROM gcc:latest AS builder
 
-RUN apt-get update && apt-get install -y cmake python3
+RUN apt-get update && apt-get install -y cmake
 
 WORKDIR /usr/src/app
 
 COPY . .
 
-RUN mkdir -p build
+RUN mkdir -p build && cd build && cmake .. && make
 
-WORKDIR /usr/src/app/build
+FROM debian:stable-slim
 
-RUN mkdir -p storage
+WORKDIR /usr/src/app
 
-ENV APP_DIR=/usr/src/app/build/storage
+COPY --from=builder /usr/src/app/build/server_app .
+
+ENV APP_DIR=/usr/src/app/storage
+
+RUN mkdir -p $APP_DIR
+
 ENV THREAD_POOL_SIZE=5
-
-RUN cmake .. && make
 
 EXPOSE 3000
 

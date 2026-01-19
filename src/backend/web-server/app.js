@@ -1,19 +1,15 @@
 const express = require('express');
-var app = express(); 
+const cors = require('cors');
+var app = express();
+const mongoose = require('mongoose');
 
-app.use((req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
-    
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, user-id');
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'user-id']
+}));
 
-    if (req.method === 'OPTIONS') {
-        return res.sendStatus(200);
-    }
-
-    next();
-});
+const mongoURI = process.env.MONGO_URI
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -24,4 +20,5 @@ const userRoutes = require('./routes/usersRoutes.js');
 app.use('/api', filesRoutes); 
 app.use('/api', userRoutes);
 
-app.listen(8080, () => console.log("Server running on 8080"));
+const PORT = process.env.PORT;
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));
