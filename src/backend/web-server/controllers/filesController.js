@@ -12,36 +12,47 @@ const { sendError } = require('../utils/statusMapper.js');
  */
 async function getFiles(req, res) {
     const userId = req.headers['user-id'];
-    if (!userId) return res.status(401).json({ error: 'User not authenticated' }).send();
+    if (!userId) return res.status(401).json({error: 'User not authenticated'}).send();
 
-    const { isStarred, isTrashed, parentId, isShared} = req.query;
+    const {isStarred, isTrashed, parentId, isShared} = req.query;
 
     let result = []
+    let response;
 
-    if (isStarred) result = await files.getStarred(userId)
-    else if (isTrashed) result = await files.getTrashed(userId)
+    if (isStarred) {
+        response = await files.getStarred(userId);
+        if (typeof response === 'number') return sendError(res, response);
+        result = response;
+    }
+    else if (isTrashed) {
+        response = await files.getTrashed(userId);
+        if (typeof response === 'number') return sendError(res, response);
+        result = response;
+    }
     else if (isShared) {
+        const allUserFiles = await files.getUserFile(userId);
+        if (typeof allUserFiles === 'number') return sendError(res, allUserFiles);
+        const sharedFiles = allUserFiles.filter(x => x.hostId !== userId);
 
-        allFiles = (await files.getUserFile(userId)).filter(x => x.hostId !== userId);
-        allFiles.forEach(file => {
+        sharedFiles.forEach(file => {
             const fileParent = file.parentId ? String(file.parentId) : "0";
-            let x = allFiles.find(y => y.id == fileParent) === undefined
-            if((fileParent === "0" || x) && !file.trashed && file.hostId !== userId) result.push(file)
-        });    
+            let parentNotShared = sharedFiles.find(y => y.id == fileParent) === undefined;
 
+            if((fileParent === "0" || parentNotShared) && !file.isTrashed && file.hostId !== userId) {
+                result.push(file);
+            }
+        });
     }else if (parentId !== undefined){
-        result = (await files.getUserFile(userId)).filter(x => x.parentId === parentId);
-        if (typeof result === 'number') {
-            return sendError(res, result);
-        }
+        const userFiles = await files.getUserFile(userId);
+        if (typeof userFiles === 'number') return sendError(res, userFiles);
+        result = userFiles.filter(x => x.parentId === parentId);
     } else {
-        result = (await files.getUserFile(userId))
-        if (typeof result === 'number') {
-            return sendError(res, result);
-        }
+        response = await files.getUserFile(userId);
+        if (typeof response === 'number') return sendError(res, response);
+        result = response;
     }
 
-    res.json(result);
+    res.status(200).json(result);
 }
 
 /**

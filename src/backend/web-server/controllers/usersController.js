@@ -5,30 +5,33 @@ const jwt = require("jsonwebtoken")
 const key = "killYourSelf"
 
 /**
- * Login User (Create Token).
- * Route: POST /api/tokens
- * Body: { userName, password }
- * @param {import('express').Request} req 
- * @param {import('express').Response} res 
- * @returns {Number} the User ID upon success.
+ * Authenticates a user and returns a JWT token.
+ * * Route: POST /api/tokens
+ * * Body: { userName, password }
+ * @param {import('express').Request} req - the request object.
+ * @param {import('express').Response} res - the response object.
+ * @returns {Promise<{token: string}> | { error: string; status: number;}} - the response object, with a JWT token and user ID on success, or an error message on failure.
  */
-function login (req, res) {
+async function login (req, res) {
     const { userName, password } = req.body;
 
+    // Validate inputs
     if (!userName || !password) {
         return res.status(400).json({ error: "Missing username or password" }).send();
     }
 
-    const result = users.signInWithUserName(userName, password);
+    // Authenticate user
+    const result = await users.signInWithUserName(userName, password);
 
     if (result.status !== errors.OK) {
         return sendError(res, result.status);
     }
 
-    const user = users.getUserByUserName(userName);
+    // generate JWT token
+    const user = await users.getUserByUserName(userName);
     if (!user) return sendError(res, errors.SERVER_ERROR);
     
-    const data = {id : user.id}
+    const data = {id : user.userId || result.id}
     const token = jwt.sign(data, key)
 
     return res.status(200).send({token, ...result});
@@ -36,19 +39,20 @@ function login (req, res) {
 
 /**
  * Register New User.
- * Route: POST /api/users
- * Body: { userName, password, gmail, image }
+ * * Route: POST /api/users
+ * * Body: { userName, password, gmail, image }
  * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * @param {import('express').Response} res
+ * @returns {Promise<void>} - send status 201 on success, or an error message on failure.
  */
-function signup(req, res) {
+async function signup(req, res) {
     const { userName, password, firstName, lastName, image } = req.body;
 
     if (!userName || !password || !firstName || !lastName || !image) {
         return sendError(res, errors.MISSING_VARS);
     }
 
-    const result = users.signUp(userName, firstName, lastName, password, image);
+    const result = await users.signUp(userName, firstName, lastName, password, image);
 
     if (result !== errors.OK) {
         return sendError(res, result);
@@ -59,14 +63,15 @@ function signup(req, res) {
 
 /**
  * Get User Details.
- * Route: GET /api/users/:id
+ * * Route: GET /api/users/:id
  * @param {import('express').Request} req 
- * @param {import('express').Response} res 
+ * @param {import('express').Response} res
+ * @returns {Promise<void>} - send user details on success, or an error message on failure.
  */
-function getUser(req, res) {
+async function getUser(req, res) {
     const { id } = req.params;
 
-    const user = users.getUser(id);
+    const user = await users.getUser(id);
 
     if (user === errors.USER_NOT_FOUND) {
         return sendError(res, errors.USER_NOT_FOUND);
@@ -75,11 +80,16 @@ function getUser(req, res) {
     res.status(200).json(user);
 }
 
-
-function getUserByUserName(req, res) {
+/**
+ * Returns a user by their username.
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @returns {Promise<*>} - send user details on success, or an error message on failure.
+ */
+async function getUserByUserName(req, res) {
     const { userName } = req.params;
 
-    const user = users.getUserByUserName(userName);
+    const user = await users.getUserByUserName(userName);
 
     if (user === errors.USER_NOT_FOUND) {
         return sendError(res, errors.USER_NOT_FOUND);

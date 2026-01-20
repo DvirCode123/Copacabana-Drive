@@ -10,6 +10,9 @@ app.use(cors({
 }));
 
 const mongoURI = process.env.MONGO_URI
+mongoose.connect(mongoURI)
+    .then(() => console.log("Successfully connected to MongoDB"))
+    .catch(err => console.error("MongoDB Connection Error:", err));
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
