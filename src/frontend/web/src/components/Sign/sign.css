@@ -146,7 +146,6 @@ body.dark-mode .form-control {
     font-size: 1.1rem;
     font-weight: 700;
     cursor: pointer;
-    transition: opacity 0.2s transform 0.2s;
     white-space: nowrap;
     margin-top: 10px;
 }

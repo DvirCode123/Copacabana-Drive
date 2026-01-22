@@ -3,7 +3,7 @@ import { COLORS, FONT_SIZES, SPACING} from "./Theme";
 
 export const styles = StyleSheet.create({
     button: {
-        backgroundColor: COLORS.primary,
+        backgroundColor: COLORS.secondary,
         paddingVertical: SPACING.md,
         paddingHorizontal: SPACING.lg,
         borderRadius: SPACING.md,

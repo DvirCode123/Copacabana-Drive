@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { userService } from "../services/userService";
-import {Alert} from "react-native";
 
 /**
  * Custom hook to manage sign-in form state and validation.
@@ -59,12 +58,10 @@ export function useSignIn() {
               } else {
                   const errorMsg = response?.error || "Login failed. Incorrect username or password.";
                   setErrors({general: errorMsg});
-                  Alert.alert("Login failed", errorMsg);
               }
           } catch (error) {
               console.error("Login Error:", error);
               setErrors({ general: "An error occurred. Please try again." });
-              Alert.alert("An error occurred", "An error occurred. Please try again.");
           } finally {
               setLoading(false);
           }

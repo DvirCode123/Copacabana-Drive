@@ -8,7 +8,7 @@ export const COLORS = {
     divider: "#D9D9D9",
     input: "#F2F2F7",
     inputSignUp: "#FFFFFF",
-    title: "#1C1C1E",
+    title: "#008A87",
 }
 
 export const SPACING = {
