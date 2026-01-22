@@ -1,69 +1,76 @@
-import React, { useState } from 'react';
-import './Topbar.css';
+import React, { useContext, useState } from 'react';
+import { View ,Text , TextInput , Image,    TouchableOpacity } from 'react-native';
 import { TopbarContext } from '../../context/TopbarContext';
 import PopupWindow from '../PopupWindow/PopupWindow';
+import Sidebar from '../Sidebar/Sidebar';
+import { COLORS, SPACING, FONT_SIZES } from '../../theme';
+import styles from './Topbar.styles';
 
-/**
- * Topbar Component.
- * Renders the top navigation bar containing the search input, user profile info, and logout button.
- * @param {Object} props - Component props.
- * @param {Function} props.onSearch - Function to handle search queries from the parent component.
- * @returns {JSX.Element} The rendered Topbar component.
- */
-function Topbar({ onSearch }) {
-    // Extract state and handlers from the context
-    const {
-        userName,
-        profilePic,
-        showLogoutWindow,
-        handleSearchChange,
-        onLogoutClick,
-        closeLogoutWindow,
-        confirmLogout
-    } = TopbarContext(onSearch);
+const Topbar = ({ onSearch }) => {
+  const {
+    userName,
+    profilePic,
+    showLogoutWindow,
+    handleSearchChange,
+    onLogoutClick,
+    closeLogoutWindow,
+    confirmLogout
+  } = useContext(TopbarContext);
 
-    return (
-        <div className="topbar-wrapper d-flex align-items-center justify-content-between">
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-            {/* Search Section */}
-            <div className="flex-grow-1 d-flex justify-content-center">
-                <div className="pill-container search-wrapper" style={{ width: '100%', maxWidth: '600px' }}>
-                    <input
-                        type="text"
-                        className="search-input"
-                        placeholder="Search"
-                        onChange={handleSearchChange}
-                    />
-                    <i className="bi bi-search search-icon"></i>
-                </div>
-            </div>
+  const toggleSidebar = () => setIsSidebarOpen(prev => !prev);
 
-            {/* User Profile & Logout Section */}
-            <div className="d-flex align-items-center gap-3 ms-4">
+  return (
+    <View style={styles.topbarWrapper}>
 
-                {/* Profile Pill */}
-                <div className="pill-container profile-pill">
-                    <span className="user-name">{userName}</span>
-                    <img
-                        src={profilePic}
-                        alt="User"
-                        className="profile-img"
-                    />
-                </div>
+      {/* left on the topbar */}
+      <TouchableOpacity onPress={toggleSidebar} style={styles.hamburgerBtn}>
+        <View style={styles.hamburgerLine}/>
+        <View style={styles.hamburgerLine}/>
+        <View style={styles.hamburgerLine}/>
+      </TouchableOpacity>
 
-                {/* Logout Button */}
-                <button className="logout-btn" onClick={onLogoutClick}>
-                    <i className="bi bi-box-arrow-right me-1"></i> Logout
-                </button>
-            </div>
+        {/* middle on the topbar Search  */}
+      <View style={styles.searchContainer}>
+        <View style={styles.searchPill}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search"
+            placeholderTextColor={COLORS.title + '99'}
+            onChangeText={handleSearchChange}
+          />
+          <Text style={styles.searchIcon}>🔍</Text>
+        </View>
+      </View>
 
-            {/* Logout Confirmation Window */}
-            <PopupWindow isOpen={showLogoutWindow} title="Confirm Logout" confirmText="Logout" onCancel={closeLogoutWindow} onConfirm={confirmLogout}>
-                <p>Are you sure you want to log out?</p>
-            </PopupWindow>
+      {/* right on the topbar: User Profile and logging out button */}
+      <View style={styles.userSection}>
+        <TouchableOpacity style={styles.profilePill}>
+          <Text style={styles.userName}>{userName}</Text>
+          <Image source={{ uri: profilePic }} style={styles.profileImg}/>
+        </TouchableOpacity>
 
-        </div>
-    );
-}
+        <TouchableOpacity style={styles.logoutBtn} onPress={onLogoutClick}>
+          <Text style={styles.logoutText}>Logout</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Sidebar */}
+      <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} />
+
+      {/* Popup of Confirm Logout  */}
+      <PopupWindow
+        isOpen={showLogoutWindow}
+        title="Confirm Logout"
+        confirmText="Logout"
+        onCancel={closeLogoutWindow}
+        onConfirm={confirmLogout}>
+        <Text>Are you sure you want to log out?</Text>
+      </PopupWindow>
+
+    </View>
+  );
+};
 
 export default Topbar;
