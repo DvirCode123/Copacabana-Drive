@@ -1,117 +1,160 @@
-import React, { useState } from 'react';
-import './Sidebar.css';
+import React from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Image,
+  Modal,
+  Pressable,
+  TextInput,
+} from 'react-native';
 
 import PopupWindow from '../PopupWindow/PopupWindow';
-import logo_color from '../../assets/logo/logo_color.png';
-import logo_white from '../../assets/logo/logo_white.png';
-
 import { SidebarContext } from '../../context/SidebarContext';
+import styles from './Sidebar.styles';
 
-function Sidebar({ isDarkMode, toggleTheme, navigateFiles, addNewFile, addNewFolder, openAddText, currentPath }) {
-    const {
-        isMenuOpen,
-        toggleMenu,
-        isFolderModalOpen,
-        openFolderModal,
-        closeFolderModal,
-        newFolderName,
-        setNewFolderName,
-        handleCreateFolder,
-        handleCreateFile,
-        activeTab,
-        handleNavigation
-    } = SidebarContext(addNewFolder, addNewFile);
+import logoColor from '../../assets/logo/logo_color.png';
+import logoWhite from '../../assets/logo/logo_white.png';
 
-    const handleNewTextFile = () => {
-        toggleMenu();
-        openAddText();
-    };
+const Sidebar = ({
+  isOpen,
+  onClose,
+  isDarkMode,
+  toggleTheme,
+  navigateFiles,
+  addNewFile,
+  addNewFolder,
+  openAddText,
+  currentPath,
+}) => {
+  const {
+    isMenuOpen,
+    toggleMenu,
+    isFolderModalOpen,
+    openFolderModal,
+    closeFolderModal,
+    newFolderName,
+    setNewFolderName,
+    handleCreateFolder,
+    handleCreateFile,
+    handleNavigation,
+  } = SidebarContext(addNewFolder, addNewFile);
 
-    const isActive = (path) => {
-        if (path === 'home') return currentPath === '0' || !isNaN(currentPath); 
-        return currentPath === path;
-    };
+  const isActive = (path) => {
+    if (path === 'home') return currentPath === '0' || !isNaN(currentPath);
+    return currentPath === path;
+  };
 
-    return (
-        <div className="sidebar">
-            <div className="brand-container">
-                <img
-                    src={isDarkMode ? logo_white : logo_color}
-                    alt="Copacabana"
-                    className="brand-logo"
-                />
-                <h4 style={{ display: 'none' }}>My Drive</h4>
-            </div>
+  return (
+    <Modal visible={isOpen} transparent animationType="slide">
+      <Pressable style={styles.overlay} onPress={onClose} />
 
-            <div className="new-btn-wrapper">
-                <button className="btn btn-new" onClick={toggleMenu}>
-                    <i className="bi bi-plus-lg me-2"></i> New
-                </button>
+      <View style={styles.sidebar}>
+        {/* Brand Logo */}
+        <View style={styles.brandContainer}>
+          <Image
+            source={isDarkMode ? logoWhite : logoColor}
+            style={styles.logo}
+            resizeMode="contain"
+          />
+        </View>
 
-                {isMenuOpen && (
-                    <div className="new-menu-dropdown">
-                        <button onClick={openFolderModal}>
-                            <i className="bi bi-folder-plus new-menu-icon"></i> New Folder
-                        </button>
-                        <button onClick={handleNewTextFile}>
-                            <i className="bi bi-file-earmark-plus new-menu-icon"></i> New Text File
-                        </button>
+        {/* add button */}
+        <View style={styles.newBtnWrapper}>
+          <TouchableOpacity style={styles.newBtn} onPress={toggleMenu}>
+            <Text style={styles.newBtnText}>＋ New</Text>
+          </TouchableOpacity>
 
-                        <hr className="dropdown-divider" />
+          {isMenuOpen && (
+            <View style={styles.dropdown}>
+              <TouchableOpacity
+                style={styles.dropdownItem}
+                onPress={openFolderModal}
+              >
+                <Text style={styles.dropdownText}>📁 New Folder</Text>
+              </TouchableOpacity>
 
-                        <button onClick={() => { addNewFile(); toggleMenu(); }}>
-                            <i className="bi bi-upload new-menu-icon"></i> Upload File
-                        </button>
-                    </div>
-                )}
-            </div>
+              <TouchableOpacity
+                style={styles.dropdownItem}
+                onPress={() => {
+                  toggleMenu();
+                  openAddText();
+                }}
+              >
+                <Text style={styles.dropdownText}>📄 New Text File</Text>
+              </TouchableOpacity>
 
-            <nav className="nav-container nav flex-column">
-                <button className={`nav-link ${isActive('home') ? 'active' : ''}`} onClick={() => handleNavigation('home', navigateFiles)}>
-                    <i className="bi bi-house-door-fill"></i> Home
-                </button>
+              <View style={styles.divider}/>
 
-                <button className={`nav-link ${isActive('recent') ? 'active' : ''}`} onClick={() => handleNavigation('recent', navigateFiles)}>
-                    <i className="bi bi-clock-history"></i> Recent
-                </button>
+              <TouchableOpacity
+                style={styles.dropdownItem}
+                onPress={() => {
+                  addNewFile();
+                  toggleMenu();
+                }}
+              >
+                <Text style={styles.dropdownText}>⬆ Upload File</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
 
-                <button className={`nav-link ${isActive('starred') ? 'active' : ''}`} onClick={() => handleNavigation('starred', navigateFiles)}>
-                    <i className="bi bi-star"></i> Starred
-                </button>
+        {/* navigation */}
+        <View style={styles.nav}>
+          {[
+            { key: 'home', label: '🏠 Home' },
+            { key: 'recent', label: '⏱ Recent' },
+            { key: 'starred', label: '⭐ Starred' },
+            { key: 'trash', label: '🗑 Trash' },
+            { key: 'shared', label: '👥 Shared with me' },
+          ].map((item) => (
+            <TouchableOpacity
+              key={item.key}
+              style={[
+                styles.navItem,
+                isActive(item.key) && styles.navItemActive,
+              ]}
+              onPress={() => {
+                handleNavigation(item.key, navigateFiles);
+                onClose();
+              }}>
+              <Text
+                style={[
+                  styles.navText,
+                  isActive(item.key) && styles.navTextActive,
+                ]}>
+                {item.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
-                <button className={`nav-link ${isActive('trash') ? 'active' : ''}`} onClick={() => handleNavigation('trash', navigateFiles)}>
-                    <i className="bi bi-trash"></i> Trash
-                </button>
+        {/* light/dark mode switch */}
+        <TouchableOpacity style={styles.themeBtn} onPress={toggleTheme}>
+          <Text style={styles.themeText}>
+            {isDarkMode ? '☀ Light Mode' : '🌙 Dark Mode'}
+          </Text>
+        </TouchableOpacity>
+      </View>
 
-                <hr style={{ margin: '10px 0', borderColor: 'var(--border-color)' }} />
-
-                <button className={`nav-link ${isActive('shared') ? 'active' : ''}`} onClick={() => handleNavigation('shared', navigateFiles)}>
-                    <i className="bi bi-people"></i> Shared with me
-                </button>
-            </nav>
-
-            <div className="theme-toggle-container mt-auto">
-                <button onClick={toggleTheme} className="btn btn-sm btn-outline-secondary w-100">
-                    {isDarkMode ?
-                        <span><i className="bi bi-sun-fill me-2"></i> Light Mode</span> :
-                        <span><i className="bi bi-moon-fill me-2"></i> Dark Mode</span>
-                    }
-                </button>
-            </div>
-
-            <PopupWindow isOpen={isFolderModalOpen} title="New Folder" confirmText="Create" onCancel={closeFolderModal} onConfirm={handleCreateFolder}>
-                <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Untitled folder"
-                    value={newFolderName}
-                    onChange={(e) => setNewFolderName(e.target.value)}
-                    autoFocus
-                    onKeyDown={(e) => e.key === 'Enter' && handleCreateFolder()}
-                />
-            </PopupWindow>
-        </div>
-    );
-}
+      {/* popup for new folder */}
+      <PopupWindow
+        isOpen={isFolderModalOpen}
+        title="New Folder"
+        confirmText="Create"
+        onCancel={closeFolderModal}
+        onConfirm={handleCreateFolder}
+      >
+        <TextInput
+          style={styles.input}
+          placeholder="Untitled folder"
+          value={newFolderName}
+          onChangeText={setNewFolderName}
+          autoFocus
+        />
+      </PopupWindow>
+    </Modal>
+  );
+};
 
 export default Sidebar;
