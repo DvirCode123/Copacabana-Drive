@@ -16,6 +16,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import styles from "../styles/Topbar.styles";
 import { COLORS } from "../styles/Theme";
+import Sidebar from './Sidebar';
 
 if (Platform.OS === 'android') {
     if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -168,6 +169,7 @@ const Topbar = () => {
                 </View>
             </Modal>
 
+            <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
         </View>
     )
 }
