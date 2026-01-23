@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     tabBar: {
         backgroundColor: COLORS.background,
         borderTopColor: COLORS.border,
-        borderTopWidth: 1,
+        borderTopWidth: 0,
         height: 70,
         paddingBottom: 10,
         paddingTop: 10,
