@@ -1,9 +1,10 @@
 import { View, Text, Image } from 'react-native'
+import FileBrowser from '../../components/FileBrowser';
 
 export default function homepage() {
     return (
-        <View>
-            <Text>Hello world</Text>
+        <View style={{flex : 1}}>
+            <FileBrowser/>
         </View>
     )
 }

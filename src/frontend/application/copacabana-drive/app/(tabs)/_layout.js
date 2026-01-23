@@ -1,12 +1,16 @@
 import { Tabs } from 'expo-router'
-import { View, Image } from 'react-native'
 import { styles } from '../../styles/tabs._layout.styles'
 import { COLORS } from '../../styles/Theme';
 import TabIcon from '../../components/TabIcon';
 
-import HomeIcon from '../../assets/icons/house-door-fill.png';
-import StarIcon from '../../assets/icons/star.png';
-import PeopleIcon from '../../assets/icons/people.png';
+import HomeFill from '../../assets/icons/house-door-fill.png';
+import HomeOutline from '../../assets/icons/house-door.png';
+
+import StarFill from '../../assets/icons/star-fill.png';
+import StarOutline from '../../assets/icons/star.png';
+
+import PeopleFill from '../../assets/icons/people-fill.png';
+import PeopleOutline from '../../assets/icons/people.png';
 
 export default function TabsLayout() {
     return (
@@ -21,7 +25,7 @@ export default function TabsLayout() {
                     tabBarLabel: "Home",
                     tabBarIcon: ({ color, focused }) => (
                         <TabIcon
-                            iconSource={HomeIcon}
+                            iconSource={focused ? HomeFill : HomeOutline}
                             focused={focused}
                             color={color}
                         />
@@ -31,7 +35,7 @@ export default function TabsLayout() {
                     tabBarLabel: "Starred",
                     tabBarIcon: ({ color, focused }) => (
                         <TabIcon
-                            iconSource={StarIcon}
+                            iconSource={focused ? StarFill : StarOutline}
                             focused={focused}
                             color={color}
                         />
@@ -41,7 +45,7 @@ export default function TabsLayout() {
                     tabBarLabel: "Shared with me",
                     tabBarIcon: ({ color, focused }) => (
                         <TabIcon
-                            iconSource={PeopleIcon}
+                            iconSource={focused ? PeopleFill : PeopleOutline}
                             focused={focused}
                             color={color}
                         />
