@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import { fileService } from "../services/fileService";
 
 const iconAssets = {
     "house-fill": require("../assets/icons/house-door-fill.png"),
@@ -56,8 +57,8 @@ export const useNavigation = (propFolderId) => {
 
             let name = currentFolderName;
             if (!name) {
-                // TODO fetch folder name from server
-                name = "Unknown Folder";
+                const folderData = await fileService.getFile(newPath);
+                name = folderData.fileName;
             }
             setHeaderTitle(name);
             setHeaderIcon(iconAssets["folder-open"] || iconAssets["house-fill"]);
