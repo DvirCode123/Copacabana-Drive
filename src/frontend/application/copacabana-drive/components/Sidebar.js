@@ -11,7 +11,7 @@ import {
 import React, { useEffect, useRef, useState } from 'react';
 import SidebarItem from './SidebarItem';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from "../styles/Theme";
+import { useTheme } from "../hooks/ThemeContext";
 import { styles } from "../styles/Sidebar.styles";
 
 import { useSidebar } from "../hooks/useSidebar";
@@ -29,11 +29,10 @@ const SIDEBAR_WIDTH = width * 0.75;
  * @constructor
  */
 const Sidebar = ({isOpen, onClose}) => {
+    const { theme, isDarkMode, toggleTheme } = useTheme();
+
     // Get the logo color image source
     const logoColor = require('../assets/logo_color.png');
-
-    // State for dark mode
-    const [isDarkMode, setIsDarkMode] = useState(false);
 
     // State for showing the modal
     const [showModal, setShowModal] = useState(false);
@@ -46,11 +45,6 @@ const Sidebar = ({isOpen, onClose}) => {
     // Callback function for menu item press event
     const onMenuItemPress = (tabName) => {
         handleNavigation(tabName, filterFiles);
-    };
-
-    // Callback function for theme toggle event
-    const toggleTheme = () => {
-        setIsDarkMode(!isDarkMode);
     };
 
     // Check if the current active tab is recent or trash and set the active item to recent or trash respectively
@@ -144,7 +138,7 @@ const Sidebar = ({isOpen, onClose}) => {
                         <Ionicons
                             name={isDarkMode ? "sunny-outline" : "moon-outline"}
                             size={20}
-                            color={COLORS.title}
+                            color={theme.title}
                         />
                         <Text style={styles.themeText}>
                             {isDarkMode ? "Light Mode" : "Dark Mode"}

@@ -1,11 +1,11 @@
 import { StyleSheet } from "react-native";
-import { COLORS, FONT_SIZES, SPACING } from "./Theme";
+import {FONT_SIZES, SPACING } from "./Theme";
 
-export const styles = StyleSheet.create({
+export const getStyles = (theme) => StyleSheet.create({
     // Containers
     container: {
         flex: 1,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
     },
     scrollContainer: {
         flexGrow: 1,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     title: {
         fontSize: FONT_SIZES.xxLarge,
         fontWeight: FONT_SIZES.bold,
-        color: COLORS.title,
+        color: theme.title,
         marginBottom: SPACING.xl,
         textAlign: 'center'
     },
@@ -48,20 +48,20 @@ export const styles = StyleSheet.create({
         height: '100%',
         borderRadius: 45,
         borderWidth: 1,
-        borderColor: COLORS.inputSignUp
+        borderColor: theme.inputSignUp
     },
     uploadButton: {
         position: 'absolute',
         bottom: 0,
         right: -5,
-        backgroundColor: COLORS.primary,
+        backgroundColor: theme.primary,
         width: 34,
         height: 34,
         borderRadius: 17,
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 3,
-        borderColor: COLORS.background,
+        borderColor: theme.background,
     },
 
     // Row for the first & last name inputs
@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
     input: {
         width: '100%',
         height: 50,
-        backgroundColor: COLORS.inputSignUp,
+        backgroundColor: theme.inputSignUp,
         borderRadius: SPACING.md,
         paddingHorizontal: SPACING.lg,
         fontSize: FONT_SIZES.standard,
@@ -120,7 +120,7 @@ export const styles = StyleSheet.create({
 
     // Links
     linkText: {
-        color: COLORS.secondary,
+        color: theme.secondary,
         fontSize: FONT_SIZES.standard,
     }
 });
