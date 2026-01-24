@@ -25,7 +25,6 @@ function addPermission(fileId, userId, role) {
             fileId : fileId,
             userId : userId,
             role: role,
-            hidden : false
         }
         permissions.push(permission)
     }

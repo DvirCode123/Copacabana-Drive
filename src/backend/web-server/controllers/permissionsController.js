@@ -9,13 +9,13 @@ const { sendError } = require('../utils/statusMapper.js');
  * @param {import('express').Request} req 
  * @param {import('express').Response} res 
  */
-function getPermission(req,res) {
+async function getPermission(req,res) {
     const requesterId = req.headers['user-id'];
     const { id } = req.params;
 
     if (!requesterId) return res.status(401).json({ error: 'User not authenticated' }).send();
 
-    const result = permissionsModel.getFilePermission(id, requesterId);
+    const result = await permissionsModel.getFilePermission(id, requesterId);
 
     if (typeof result === 'number') {
         return sendError(res, result);
@@ -32,7 +32,7 @@ function getPermission(req,res) {
  * @param {import('express').Request} req 
  * @param {import('express').Response} res 
  */
-function addPermission(req, res) {
+async function addPermission(req, res) {
     const requesterId = req.headers['user-id'];
     const { id } = req.params;
     
@@ -45,7 +45,7 @@ function addPermission(req, res) {
         return sendError(res, errors.MISSING_VARS);
     }
 
-    const result = permissionsModel.addPermission(id, requesterId, userId, role);
+    const result = await permissionsModel.addPermission(id, requesterId, userId, role);
 
     if (result !== errors.OK) {
         return sendError(res, result);
@@ -63,7 +63,7 @@ function addPermission(req, res) {
  * @param {import('express').Request} req 
  * @param {import('express').Response} res 
  */
-function editPermission(req, res) {
+async function editPermission(req, res) {
     const requesterId = req.headers['user-id'];
     const fileId = req.params.id;
     const targetUserId = req.params.pld;
@@ -72,7 +72,7 @@ function editPermission(req, res) {
     if (!requesterId) return res.status(401).json({ error: 'User not authenticated' })
     if (!role) return sendError(res, errors.MISSING_VARS);
 
-    const result = permissionsModel.editPermission(fileId, requesterId, targetUserId, role);
+    const result = await permissionsModel.editPermission(fileId, requesterId, targetUserId, role);
 
     if (result !== errors.OK) {
         return sendError(res, result);
@@ -89,14 +89,14 @@ function editPermission(req, res) {
  * @param {import('express').Request} req 
  * @param {import('express').Response} res 
  */
-function deletePermission(req, res) {
+async function deletePermission(req, res) {
     const requesterId = req.headers['user-id'];
     const fileId = req.params.id;
     const targetUserId = req.params.pld;
 
     if (!requesterId) return res.status(401).json({ error: 'User not authenticated' }).send();
 
-    const result = permissionsModel.deletePermission(fileId, requesterId, targetUserId);
+    const result = await permissionsModel.deletePermission(fileId, requesterId, targetUserId);
 
     if (result !== errors.OK) {
         return sendError(res, result);

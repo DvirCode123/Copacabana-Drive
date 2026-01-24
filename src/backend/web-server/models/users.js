@@ -8,7 +8,7 @@ const errors = require('../utils/errors.js');
  */
 async function doesUserIdExist(id) {
     const user = await UserDataBase.getUserByID(id);
-    return user !== null;
+    return user !== undefined;
 }
 
 /**
@@ -18,7 +18,7 @@ async function doesUserIdExist(id) {
  */
 async function isUserNameRegistered(userName) {
     const user = await UserDataBase.getUserByUserName(userName);
-    return user !== null;
+    return user !== undefined;
 }
 
 /**
@@ -56,6 +56,7 @@ async function signInWithUserName(userName, password) {
     }
 
     const user = await UserDataBase.getUserByUserName(userName);
+    console.log("user:(***********************", user);
     if (!user) {
         return { status: errors.USER_NOT_FOUND };
     }
@@ -75,7 +76,7 @@ async function signInWithUserName(userName, password) {
 async function getUser(id) {
     if (!id) return errors.MISSING_VARS
 
-    if (!doesUserIdExist(id)) return errors.USER_NOT_FOUND
+    if (!( await doesUserIdExist(id))) return errors.USER_NOT_FOUND
     
     return await UserDataBase.getMetaData(id)
 } 
@@ -88,6 +89,7 @@ async function getUser(id) {
 async function getUserByUserName(userName) {
     if (!userName) return errors.MISSING_VARS;
     const user = await UserDataBase.getUserByUserName(userName);
+    if (!user) return errors.USER_NOT_FOUND;
     const metaData = await UserDataBase.getMetaData(user._id);
     if (!metaData) return errors.USER_NOT_FOUND;
     return metaData;

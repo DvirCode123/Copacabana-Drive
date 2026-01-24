@@ -27,11 +27,11 @@ function SharedUserItem({ user, onUpdatePermission, onDeletePermission }) {
                     {user.permission.charAt(0).toUpperCase() + user.permission.slice(1).toLowerCase()}
                 </button>
                 <ul className="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                    <li><button className="dropdown-item small" onClick={() => onUpdatePermission(user.userId, 'VIEWER')}>Viewer</button></li>
-                    <li><button className="dropdown-item small" onClick={() => onUpdatePermission(user.userId, 'EDITOR')}>Editor</button></li>
+                    <li><button className="dropdown-item small" onClick={() => onUpdatePermission(user.id, 'VIEWER')}>Viewer</button></li>
+                    <li><button className="dropdown-item small" onClick={() => onUpdatePermission(user.id, 'EDITOR')}>Editor</button></li>
                     <li><hr className="dropdown-divider" /></li>
-                    <li><button className="dropdown-item small text-danger" onClick={() => onDeletePermission(user.userId)}>Remove access</button></li>
-                    <li><button className="dropdown-item small text-primary" onClick={() => onUpdatePermission(user.userId, 'OWNER')}>Transfer owner</button></li>
+                    <li><button className="dropdown-item small text-danger" onClick={() => onDeletePermission(user.id)}>Remove access</button></li>
+                    <li><button className="dropdown-item small text-primary" onClick={() => onUpdatePermission(user.id, 'OWNER')}>Transfer owner</button></li>
                 </ul>
             </div>
         </div>

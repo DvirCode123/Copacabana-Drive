@@ -178,7 +178,7 @@ async function editFile(req, res) {
     let result = errors.OK;
 
     if (fileName) {
-        result = files.changeName(id, userId, fileName);
+        result = await files.changeName(id, userId, fileName);
         if (result !== errors.OK) {
             return sendError(res, result);
         }
@@ -193,16 +193,16 @@ async function editFile(req, res) {
 
     if (starred !== undefined) {
         if (starred === true || starred === "true") {
-            result = files.star(userId, id);
+            result = await files.star(userId, id);
         } else {
-            result = files.unstar(userId, id);
+            result = await files.unstar(userId, id);
         }
     } else if (trashed === false || trashed === "false") {
-        result = files.restore(userId, id);
+        result = await files.restore(userId, id);
     }
 
     if (parentId !== undefined) {
-        result = files.move(userId, id, parentId)
+        result = await files.move(userId, id, parentId)
     }
 
     if (result !== errors.OK) {
