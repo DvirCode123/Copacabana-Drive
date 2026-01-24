@@ -1,10 +1,12 @@
 import { View, Text, TextInput, Image, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import AppButton from "../components/MainButton";
 import { Ionicons } from '@expo/vector-icons';
-import { styles } from "../styles/auth.styles";
+import { getStyles } from "../styles/auth.styles";
 import { useSignUp } from "../hooks/useSignUp";
 import ShakeWrapper from "../components/ShakeWrapper";
-import {useRouter} from "expo-router";
+import { useRouter } from "expo-router";
+import { useTheme } from '../hooks/ThemeContext';
+import { useMemo } from "react";
 const DEFAULT_IMAGE = Image.resolveAssetSource(require('../assets/user_default.jpg'))
 
 /**
@@ -26,6 +28,9 @@ export default function Signup() {
       handleSubmit,
       pickImage
   } = useSignUp();
+
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
 
   return (
       <KeyboardAvoidingView

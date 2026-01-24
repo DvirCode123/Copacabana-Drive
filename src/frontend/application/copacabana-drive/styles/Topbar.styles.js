@@ -1,12 +1,12 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
-import { COLORS, SPACING, FONT_SIZES } from './Theme';
+import { SPACING, FONT_SIZES } from './Theme';
 
-export default StyleSheet.create({
+export const getStyles = (theme) => StyleSheet.create({
     topbarWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
         paddingHorizontal: SPACING.md,
         height: 90,
         paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
@@ -28,15 +28,15 @@ export default StyleSheet.create({
     searchPill: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: COLORS.accent,
+        backgroundColor: theme.accent,
         borderRadius: 50,
         paddingHorizontal: 12,
         height: 40,
         borderWidth: 1,
-        borderColor: COLORS.input,
+        borderColor: theme.input,
     },
     searchPillFocused: {
-        borderColor: COLORS.primary,
+        borderColor: theme.primary,
         elevation: 2,
         shadowColor: "#000",
         shadowOpacity: 0.1,
@@ -45,7 +45,7 @@ export default StyleSheet.create({
     searchInput: {
         flex: 1,
         fontSize: FONT_SIZES.standard,
-        color: COLORS.title,
+        color: theme.title,
         paddingVertical: 0,
         height: '100%',
     },
@@ -62,7 +62,7 @@ export default StyleSheet.create({
         borderRadius: 50,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: COLORS.border,
+        borderColor: theme.border,
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -103,7 +103,7 @@ export default StyleSheet.create({
     menuName: {
         fontWeight: 'bold',
         fontSize: 16,
-        color: COLORS.title,
+        color: theme.title,
     },
     menuEmail: {
         fontSize: 12,
@@ -111,7 +111,7 @@ export default StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: COLORS.border,
+        backgroundColor: theme.border,
         marginVertical: 10,
     },
     menuItem: {
@@ -123,7 +123,7 @@ export default StyleSheet.create({
     menuItemText: {
         marginLeft: 12,
         fontSize: 16,
-        color: COLORS.title,
+        color: theme.title,
     },
 
     centerModalOverlay: {
@@ -147,7 +147,7 @@ export default StyleSheet.create({
     centerModalTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: COLORS.title,
+        color: theme.title,
         marginBottom: 10,
     },
     centerModalText: {
@@ -173,7 +173,7 @@ export default StyleSheet.create({
         backgroundColor: '#f0f0f0',
     },
     confirmButton: {
-        backgroundColor: COLORS.primary,
+        backgroundColor: theme.primary,
     },
     cancelButtonText: {
         color: '#333',

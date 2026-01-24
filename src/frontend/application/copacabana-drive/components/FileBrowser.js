@@ -1,6 +1,8 @@
 import { View, Text } from 'react-native';
-import { styles } from '../styles/FileBrowser.styles';
 import { useNavigation } from '../hooks/useNavigation';
+import { useTheme } from "../hooks/ThemeContext";
+import { useMemo } from "react";
+import { getStyles } from "../styles/FileBrowser.styles";
 
 export default function FileBrowser({ folderId }) {
   const {
@@ -9,7 +11,10 @@ export default function FileBrowser({ folderId }) {
       currentFolderId
   } = useNavigation(folderId);
 
-  return (
+  const { theme } = useTheme();
+  const styles = useMemo(() => getStyles(theme), [theme]);
+
+    return (
       <View style={styles.container}>
           <Text>{headerTitle}</Text>
       </View>

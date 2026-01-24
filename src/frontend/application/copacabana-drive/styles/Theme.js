@@ -11,6 +11,40 @@ export const COLORS = {
     title: "#008A87",
 }
 
+const common = {
+    primary: "#00B7B5",
+    secondary: "#008A87",
+}
+
+const light = {
+    ...common,
+    border: "#D9D9D9",
+    background: "#E7FAFB",
+    cardBg: "#C2F4F6",
+    accent: "#FFFFFF",
+    divider: "#D9D9D9",
+    input: "#F2F2F7",
+    inputSignUp: "#FFFFFF",
+    title: "#008A87",
+}
+
+const dark = {
+    ...common,
+    border: "#3E4654",
+    background: "#00272A",
+    cardBg: "#292E37",
+    accent: "#2E343E",
+    divider: "#333333",
+    input: "#1a1d21",
+    inputSignUp: "#FFFFFF",
+    title: "#D9D9D9",
+}
+
+export const THEME = {
+    light,
+    dark
+};
+
 export const SPACING = {
     xs: 4,
     sm: 8,

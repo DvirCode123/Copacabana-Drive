@@ -3,11 +3,13 @@ import {
     TouchableOpacity, ScrollView
 } from 'react-native';
 import { useRouter} from "expo-router";
-import { styles } from "../styles/auth.styles";
+import { getStyles } from "../styles/auth.styles";
 import AppButton from "../components/MainButton";
 import { Ionicons } from '@expo/vector-icons';
 import { useSignIn } from "../hooks/useSignIn";
 import ShakeWrapper from "../components/ShakeWrapper";
+import { useTheme } from '../hooks/ThemeContext';
+import { useMemo } from "react";
 
 /**
  * Login page component
@@ -26,6 +28,9 @@ export default function Login() {
       handleSubmit,
       errors
   } = useSignIn();
+
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
 
   return (
       <KeyboardAvoidingView

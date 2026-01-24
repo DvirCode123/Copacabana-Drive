@@ -1,14 +1,14 @@
 import { StyleSheet } from "react-native";
-import { COLORS, FONT_SIZES } from "./Theme";
+import { FONT_SIZES } from "./Theme";
 
-export const styles = StyleSheet.create({
+export const getStyles = (theme) => StyleSheet.create({
     wrapper: {
         flex: 1,
-        backgroundColor: COLORS.background
+        backgroundColor: theme.background
     },
     tabBar: {
-        backgroundColor: COLORS.background,
-        borderTopColor: COLORS.border,
+        backgroundColor: theme.background,
+        borderTopColor: theme.border,
         borderTopWidth: 0,
         height: 70,
         paddingBottom: 10,
@@ -34,6 +34,6 @@ export const styles = StyleSheet.create({
         marginBottom: 2,
     },
     activeIconContainer: {
-        backgroundColor: COLORS.cardBg,
+        backgroundColor: theme.cardBg,
     }
 })

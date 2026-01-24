@@ -1,7 +1,13 @@
 import { View, Image } from 'react-native';
-import { styles } from '../styles/tabs._layout.styles';
+import {useTheme} from "../hooks/ThemeContext";
+import {useMemo} from "react";
+import {getStyles} from "../styles/tabs._layout.styles";
 
 const TabIcon = ({ iconSource, focused, color }) => {
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
+
     return (
         <View style = {[
             styles.iconContainer,
