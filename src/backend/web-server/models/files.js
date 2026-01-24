@@ -1,9 +1,8 @@
-const database = require('./database/fileDataBase.js')
-const permissionsDatabase = require('./database/permissionsDataBase.js')
+const database = require('../services/files.js')
+const permissionsDatabase = require('../services/permissions.js')
 const errors = require('../utils/errors.js');
 const canAct = require ('./permissionsPublic')
 const soc = require('../utils/socketCom.js')
-const crypto = require('crypto');
 const valid = require ('../validations/files.js')
 const permsAdmit = require('./permissionsAdmin.js');
 const { permission } = require('process');
@@ -25,27 +24,26 @@ const STORAGE_PORT = process.env.STORAGE_PORT || 3000;
  */
 async function addFile(fileName, data, type, mimType, host_id, parentId){
 
-    const answer = valid.addFile(fileName, data, type, mimType, host_id, parentId)
+    const answer = await valid.addFile(fileName, data, type, mimType, host_id, parentId)
     if (answer.status !== errors.OK) return answer
-
-    const newId = crypto.randomUUID();
+    let newId
 
     if(type == "file") {
 
         if (data === undefined) return errors.MISSING_VARS
-        let x = await addTextFile(newId, data); 
+        newId = await database.addFile(fileName, type, mimType, host_id, parentId);
+        let x = await addTextFile(String(newId), data); 
         if(x == "500 Internal Server Error") return {status : errors.SERVER_ERROR}
-        database.addFile(newId, fileName, type, mimType, host_id, parentId);
 
-    } else database.addFolder(newId, fileName, type, host_id, parentId);
+    } else newId = await database.addFolder(fileName, type, host_id, parentId);
 
     // Grant the creator OWNER permissions
-    permissionsDatabase.addPermission(newId, host_id, "OWNER")
-    let parent = database.getFileById(parentId)
-    if (parent && parent.hostId !== host_id) permissionsDatabase.addPermission(newId, parent.hostId, "EDITOR")
+    await permissionsDatabase.addPermission(newId, host_id, "OWNER")
+    let parent = await database.getFileById(parentId)
+    if (parent && parent.hostId !== host_id) await permissionsDatabase.addPermission(newId, parent.hostId, "EDITOR")
 
     // Update the 'lastUpdated' timestamp for parent folders recursively
-    updateTime(parentId)
+    await updateTime(parentId)
 
     return { status: errors.OK, id: newId };
 }
@@ -54,13 +52,13 @@ async function addFile(fileName, data, type, mimType, host_id, parentId){
  * Recursively updates the 'lastUpdated' time for a file and its parent.
  * @param {String} fileId 
  */
-function updateTime(fileId) {
+async function updateTime(fileId) {
     if (!fileId || fileId === "0") return
 
-    let file = database.getFileById(fileId)
+    let file = await database.getFileById(fileId)
     if (!file) return
-    database.updateTime(fileId)
-    updateTime(file.parentId)
+    await database.updateTime(fileId)
+    await updateTime(file.parentId)
 }
 
 
@@ -81,33 +79,42 @@ async function addTextFile(id, data)  {
  * @param {String} userId 
  * @returns {Promise<Array|Number>} List of files or error code
  */ 
-function getUserFile(userTrag) {
-    const answer = valid.getUserFile(userTrag)
+async function getUserFile(userTrag) {
+    const answer = await valid.getUserFile(userTrag)
     if (answer !== errors.OK) return answer
     
-    const userPerms = permissionsDatabase.getUserPermission(userTrag)
-    const accessibleFiles = userPerms.map(perm => database.getFileById(perm.fileId)).filter(f => f !== undefined && !f.isTrashed && !f.unseen.includes(userTrag))
+    const userPerms = await permissionsDatabase.getUserPermission(userTrag)
+    const filesPromises = userPerms.map(perm => database.getFileById(perm.fileId));
+    const allFiles = await Promise.all(filesPromises);
+
+    const accessibleFiles = allFiles.filter(f => 
+        f !== undefined && 
+        !f.isTrashed && 
+        !f.unseen.includes(userTrag)
+    );
 
     let lst = []
-    accessibleFiles.forEach(element => {
-        addToList(lst, element.id, userTrag)
-    });
+    for (const element of accessibleFiles) {
+        await addToList(lst, element.id, userTrag);
+    }
 
     return lst
 }   
 
-function addToList(list, fileId, userId){
+async function addToList(list, fileId, userId){
 
-    let file = database.getFileById(fileId)
-    if(file !== undefined && !file.isTrashed && !file.unseen.includes(userId) && !list.includes(file))
+    let file = await database.getFileById(fileId)
+    if(file !== undefined && !file.isTrashed && !file.unseen.includes(userId)){
+       if (!(list.some(item => item.id.toString() === fileId.toString()))) 
         list.push(file)
+    }
 
     if(file.type === "file") return
 
-    let filesToUpdate = database.getFilesInLocation(fileId)
-    filesToUpdate.forEach(element => {
-        addToList(list, element.id, userId)
-    });
+    let filesToUpdate = await database.getFilesInLocation(fileId)
+    for (const element of filesToUpdate) {
+        await addToList(list, element.id, userId);
+    };
 
 }
 
@@ -119,10 +126,10 @@ function addToList(list, fileId, userId){
  */
 async function getFile(id, userId) {
     
-    const answer = valid.getFile(id, userId)
+    const answer = await valid.getFile(id, userId)
     if (answer !== errors.OK) return answer
 
-    let fileMeta = database.getFileById(id);
+    let fileMeta = await database.getFileById(id);
     if (fileMeta.type === 'folder') {
         return fileMeta;
     }
@@ -142,42 +149,42 @@ async function getFile(id, userId) {
  */
 async function deleteFile(userId, id) {
 
-    const answer = valid.deleteFile(userId, id)
+    const answer = await valid.deleteFile(userId, id)
     if (answer !== errors.OK) return answer
 
-    let file = database.getTrashedFileById(id)
-    let owner = permissionsDatabase.getOwner(id)
+    let file = await database.getTrashedFileById(id)
+    let owner = await permissionsDatabase.getOwner(id)
 
-    updateTime(file.parentId)
+    await updateTime(file.parentId)
 
     if (owner === userId && file.isTrashed){
         if (await deletePerm(file, userId) !== errors.OK) return errors.SERVER_ERROR
     } else if (owner === userId && !file.isTrashed){
-        trash(id, userId)
-    }else {database.addToUnseen(id, userId)}
+        await trash(id, userId)
+    }else {await database.addToUnseen(id, userId)}
 
     return errors.OK
 }
 
-function trash(id, userId){
+async function trash(id, userId){
 
-    if (database.isTrashed(id)) return;
-    if (!canAct.hasPermission("DELETE_FILE", id, userId)) return;
+    if (await database.isTrashed(id)) return;
+    if (!(await canAct.hasPermission("DELETE_FILE", id, userId))) return;
 
-    database.trashFile(id)
-    if(database.getTrashedFileById(id).type === "file") return;
+    await database.trashFile(id)
+    if((await database.getTrashedFileById(id)).type === "file") return;
 
     else {
-        let filesToUpdate = database.getFilesInLocation(id)
-        filesToUpdate .forEach(element => {
-                trash(element.id, userId)
-        });
+        let filesToUpdate = await database.getFilesInLocation(id)
+        for (const element of filesToUpdate) {
+            await trash(element.id, userId);
+        }
     }
 }
 
 async function deletePerm(file, userId) {
 
-    if (!canAct.hasPermission("DELETE_FILE", file.id, userId)) return;
+    if (!(await canAct.hasPermission("DELETE_FILE", file.id, userId))) return;
     let x = ""
     if (file.type == "file")
         x = await deleteTextFile(file.id) 
@@ -187,7 +194,7 @@ async function deletePerm(file, userId) {
     if(x != errors.OK) 
         return errors.SERVER_ERROR
 
-    database.deleteFileById(file.id)
+   await database.deleteFileById(file.id)
 
     return errors.OK
 }
@@ -199,7 +206,7 @@ async function deletePerm(file, userId) {
  */
 async function deleteFolder(id, userId) {
 
-    let filesToUpdate = database.getFilesInLocation(id)
+    let filesToUpdate = await database.getFilesInLocation(id)
 
     for (const element of filesToUpdate) {
         let x = await deletePerm(element, userId)
@@ -232,22 +239,28 @@ async function deleteTextFile(id) {
  */
 async function searchFile(userId, content) {
 
-    const answerr = valid.searchFile(userId, content)
+    const answerr = await valid.searchFile(userId, content)
     if (answerr !== errors.OK) return answerr
 
     // Retrieve list of IDs matching content from C++ server
     const result = await soc.connectToServer(STORAGE_HOST, STORAGE_PORT, "SEARCH " + content);
     if(result === "500 Internal Server Error") return errors.SERVER_ERROR
 
-    let answer = database.getFilesWithName(content).filter(file => file && canAct.hasPermission("GET_FILE", file.id, userId) && !file.unseen.includes(userId))
+    let currAnswer = (await database.getFilesWithName(content))
+    let answer = []
+    for(const file of currAnswer) {
+        if (file && await canAct.hasPermission("GET_FILE", file.id, userId) && !file.unseen.includes(userId)){
+            answer.push(file)
+        }
+    }
     if(result.trim() === "200 OK\n\n") return answer
     // Parse the result (The format is: "200 OK\n\nID1 ID2 ID3")
 
     const ids = result.split("\n\n")[1].trim().split(/\s+/)
     for( let i = 0; i < ids.length; i++){
         const fileId = ids[i];
-        const file = database.getFileById(fileId);
-        if (file && canAct.hasPermission("GET_FILE", fileId, userId) && !answer.some(item => item.id === file.id) && file.mimType === "txt") {
+        const file = await database.getFileById(fileId);
+        if (file && await canAct.hasPermission("GET_FILE", fileId, userId) && !answer.some(item => item.id === file.id) && file.mimType === "txt") {
             const fileContent =  (await soc.connectToServer(STORAGE_HOST, STORAGE_PORT, "GET " + ids[i]));
             if (fileContent == '500 Internal Server Error'){return errors.SERVER_ERROR}
             if(fileContent.length > 8 && fileContent.slice(8).includes(content))
@@ -264,15 +277,14 @@ async function searchFile(userId, content) {
  * @param {String} id 
  * @param {String} userId 
  * @param {String} fileName 
- * @returns {Number} Error code
  */
-function changeName(id,userId,  fileName){
+async function changeName(id,userId,  fileName){
    
-    const answer = valid.changeName(id,userId, fileName)
+    const answer = await valid.changeName(id,userId, fileName)
     if (answer !== errors.OK) return answer
 
-    database.changeFileName(id, fileName)
-    updateTime(id)
+    await database.changeFileName(id, fileName)
+    await updateTime(id)
     return errors.OK
 }
 
@@ -285,7 +297,7 @@ function changeName(id,userId,  fileName){
  */
 async function changeContent(id,userId,  content){
 
-    const answer = valid.changeContent(id,userId, content)
+    const answer = await valid.changeContent(id,userId, content)
     if (answer !== errors.OK) return answer
 
     // Update content on C++ server
@@ -295,102 +307,108 @@ async function changeContent(id,userId,  content){
     x = await soc.connectToServer(STORAGE_HOST, STORAGE_PORT, "POST " + id + " " + content)
     if (x == "500 Internal Server Error") return errors.SERVER_ERROR
 
-    updateTime(id)
+    await updateTime(id)
     return errors.OK
 }
 
-function getStarred(userTrag) {
+async function getStarred(userTrag) {
 
-    const answer = valid.getUserFile(userTrag)
+    const answer = await valid.getUserFile(userTrag)
     if (answer !== errors.OK) return answer
     
-    const userPerms = getUserFile(userTrag)
+    const userPerms = await getUserFile(userTrag)
     return userPerms.filter(f => f.starred.includes(userTrag))
-
 }
 
 
-function star(userId, fileId) {
+async function star(userId, fileId) {
 
-    const answer = valid.star(userId, fileId)
+    const answer = await valid.star(userId, fileId)
     if (answer !== errors.OK) return answer
 
-    database.star(fileId, userId)
+    await database.star(fileId, userId)
     return errors.OK
 }
 
 
-function unstar(userId, fileId) {
-    const answer = valid.unstar(userId, fileId)
+async function unstar(userId, fileId) {
+    const answer = await valid.unstar(userId, fileId)
     if (answer !== errors.OK) return answer
 
-    database.unstar(fileId, userId)
+    await database.unstar(fileId, userId)
     return errors.OK
 }
 
-function restore(userId, fileId) {
+async function restore(userId, fileId) {
 
-    const answer = valid.restore(userId, fileId)
+    const answer = await valid.restore(userId, fileId)
     if (answer !== errors.OK) return answer
 
-    let restFile = database.getTrashedFileById(fileId)
-    let parent = database.getTrashedFileById(restFile.parentId)
-    if (restFile.parentId !== "0" && database.isTrashed(parent.id)) database.moveFileToRoot(fileId)
+    let restFile = await database.getTrashedFileById(fileId)
+    let parent = await database.getTrashedFileById(restFile.parentId)
+    if (restFile.parentId !== "0" && parent && (await database.isTrashed(parent.id))) await database.moveFileToRoot(fileId)
 
-    database.untrash(fileId)
-    restoreKids(userId, fileId)
+    await database.untrash(fileId)
+    await restoreKids(userId, fileId)
 
     return errors.OK
 }
 
-function restoreKids(userId, fileId) {
+async function restoreKids(userId, fileId) {
 
-    let file = database.getTrashedFileById(fileId)
+    let file = await database.getTrashedFileById(fileId)
 
     if(file.type === "file") return errors.OK
 
-    let filesToUpdate = database.getTrashedFilesInLocation(fileId)
+    let filesToUpdate = await database.getTrashedFilesInLocation(fileId)
     for (const element of filesToUpdate) {
-        if (canAct.hasPermission("DELETE_FILE", element.id, userId))
+        if (await canAct.hasPermission("DELETE_FILE", element.id, userId))
         {
-            database.untrash(element.id)
-            restoreKids(userId, element.id)
+            await database.untrash(element.id)
+            await restoreKids(userId, element.id)
         }
     }
 
 }
 
-function getTrashed(userTarg) {
+async function getTrashed(userTarg) {
 
-    const answer = valid.getUserFile(userTarg)
+    const answer = await valid.getUserFile(userTarg)
     if (answer !== errors.OK) return answer
 
-    const ownerShip = permissionsDatabase.getOwnerShip(userTarg)
-    const accessibleFiles = ownerShip.map(perm => database.getTrashedFileById(perm.fileId)).filter(f => 
-        f !== undefined && f.isTrashed && f.hostId === userTarg && (f.parentId === "0" || database.getFileById(f.parentId)?.isTrashed === false))
-    return accessibleFiles
+    const ownerShip = await permissionsDatabase.getOwnerShip(userTarg)
+    const accessibleFiles = ownerShip.map(async perm => (await database.getTrashedFileById(perm.fileId)))
+    let all = await Promise.all(accessibleFiles);
+    let result = []
+
+    for (const f of all){
+        if(f !== undefined && f.isTrashed && f.hostId === userTarg && (f.parentId === "0" || (await database.getFileById(f.parentId))?.isTrashed === false)){
+            result.push(f)
+        }
+    }
+    return result
 }
 
-function move(userId, fileId, newLoc) {
+async function move(userId, fileId, newLoc) {
 
-    const answer = valid.move(fileId, userId, newLoc)
+    const answer = await valid.move(fileId, userId, newLoc)
     if(answer !== errors.OK) return answer
 
-    database.moveFile(fileId, newLoc)
-    let usersToUpdate = permissionsDatabase.getFilePermission(fileId)
+    await database.moveFile(fileId, newLoc)
+    let usersToUpdate = await permissionsDatabase.getFilePermission(fileId)
 
-    let parent = database.getFileById(newLoc)
-    if (parent && parent.hostId !== userId) permissionsDatabase.addPermission(fileId, parent.hostId, "EDITOR")
+    let parent = await database.getFileById(newLoc)
+    if (parent && parent.hostId !== userId) await permissionsDatabase.addPermission(fileId, parent.hostId, "EDITOR")
 
-    usersToUpdate.forEach(element => {
-        let directPerm = permissionsDatabase.getPermission(fileId, element.id)
-        let inherited = canAct.getInheritedPer(fileId, element.id)
+    for (const element of usersToUpdate){
+        let directPerm = await permissionsDatabase.getPermission(fileId, element.id)
+        let inherited =  await canAct.getInheritedPer(fileId, element.id)
 
         if (directPerm && inherited && (canAct.isBigger(inherited, directPerm) || directPerm === inherited)) {
-            permissionsDatabase.deletePermission(fileId, element.id)
-            permsAdmit.updateFolder(fileId, element.id, inherited)
-    }
-    });
+            await permissionsDatabase.deletePermission(fileId, element.id)
+            await permsAdmit.updateFolder(fileId, element.id, inherited)
+        }
+    };
     return errors.OK
 
 }

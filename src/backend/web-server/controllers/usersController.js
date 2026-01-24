@@ -31,7 +31,7 @@ async function login (req, res) {
     const user = await users.getUserByUserName(userName);
     if (!user) return sendError(res, errors.SERVER_ERROR);
     
-    const data = {id : user.userId || result.id}
+    const data = {id : user.id || result.id}
     const token = jwt.sign(data, key)
 
     return res.status(200).send({token, ...result});
@@ -95,6 +95,7 @@ async function getUserByUserName(req, res) {
         return sendError(res, errors.USER_NOT_FOUND);
     }
 
+    console.log("this is user" , user)
     res.status(200).json(user);
 }
 

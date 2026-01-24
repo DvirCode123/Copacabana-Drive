@@ -176,7 +176,7 @@ export const FileActions = (nav, fs, popup) => {
         setLoading(true)
         if (!item) return;
         try {
-            const userId = (await userService.getCurrentUser()).userId
+            const userId = (await userService.getCurrentUser()).id
             let ans = await fileService.toggleStar(item.id, item.starred.includes(userId));
             if (ans && ans.error) {
                 showToast(ans.error, "error");
@@ -396,7 +396,7 @@ export const FileActions = (nav, fs, popup) => {
             }
             showToast("Permission updated");
             setSharedUsers(prev => prev.map(user => 
-                user.userId === userId ? { ...user, permission: newPermission } : user
+                user.id === userId ? { ...user, permission: newPermission } : user
             ));
         } catch (error) {
             showToast("Update failed", "error");
@@ -417,7 +417,7 @@ export const FileActions = (nav, fs, popup) => {
                 return;
             }
             showToast("Permission deleted");
-            setSharedUsers(prev => prev.filter(user => user.userId !== userId));
+            setSharedUsers(prev => prev.filter(user => user.id !== userId));
         } catch (error) {
             showToast("Action failed", "error");
         } finally {

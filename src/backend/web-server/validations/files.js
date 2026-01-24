@@ -1,4 +1,4 @@
-const database = require('../models/database/fileDataBase.js')
+const database = require('../services/files.js')
 const userModel = require('../services/users')
 const errors = require('../utils/errors.js');
 const canAct = require ('../models/permissionsPublic.js');
@@ -14,7 +14,7 @@ async function addFile(fileName, data, type, mimType, host_id, parentId){
     const host = await userModel.getUserByID(host_id)
     if (host === undefined) return {status: errors.USER_NOT_FOUND};
 
-    if (database.getFileById(parentId) === undefined && parentId !== '0') return {status : errors.FILE_NOT_FOUND};
+    if (await database.getFileById(parentId) === undefined && parentId !== '0') return {status : errors.FILE_NOT_FOUND};
 
     return {status : errors.OK};
 }
@@ -39,10 +39,10 @@ async function getFile(id, userId) {
 
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let fileMeta = database.getFileById(id);
+    let fileMeta = await database.getFileById(id);
     if (!fileMeta) return errors.FILE_NOT_FOUND;
 
-    if (!canAct.hasPermission("GET_FILE", id, userId)) return errors.NO_PERMISSION
+    if (!(await canAct.hasPermission("GET_FILE", id, userId))) return errors.NO_PERMISSION
 
     return errors.OK
 }
@@ -56,7 +56,7 @@ async function deleteFile(userId, id) {
 
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getTrashedFileById(id) 
+    let file = await database.getTrashedFileById(id) 
     if(file === undefined) return errors.FILE_NOT_FOUND
 
     return errors.OK
@@ -82,9 +82,9 @@ async function changeName(id, userId,  fileName){
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    if(database.getFileById(id) === undefined) return errors.FILE_NOT_FOUND
+    if(await database.getFileById(id) === undefined) return errors.FILE_NOT_FOUND
 
-    if(!canAct.hasPermission("CHANGE_FILE_NAME", id, userId)) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("CHANGE_FILE_NAME", id, userId))) return errors.NO_PERMISSION
 
     return errors.OK
 }
@@ -97,12 +97,12 @@ async function changeContent(id, userId, content){
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getFileById(id)
+    let file = await database.getFileById(id)
 
     if(file === undefined) return errors.FILE_NOT_FOUND
     if (file.type == "folder" ) return errors.INVALID_REQUEST
 
-    if(!canAct.hasPermission("CHANGE_FILE_CONTENT", id, userId)) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("CHANGE_FILE_CONTENT", id, userId))) return errors.NO_PERMISSION
 
     return errors.OK
 }
@@ -113,10 +113,10 @@ async function star(userId, id) {
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getFileById(id)
+    let file = await database.getFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
     
-    if(!canAct.hasPermission("GET_FILE", id, userId)) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("GET_FILE", id, userId))) return errors.NO_PERMISSION
 
     if(file.starred.includes(userId)) return errors.INVALID_REQUEST
 
@@ -130,10 +130,10 @@ async function unstar(userId, id) {
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getFileById(id)
+    let file = await database.getFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
     
-    if(!canAct.hasPermission("GET_FILE", id, userId)) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("GET_FILE", id, userId))) return errors.NO_PERMISSION
 
     console.log(file.starred)
     if(!file.starred.includes(userId)) return errors.INVALID_REQUEST
@@ -147,15 +147,15 @@ async function restore(userId, id) {
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getTrashedFileById(id)
+    let file = await database.getTrashedFileById(id)
     if(file === undefined) return errors.FILE_NOT_FOUND
     
-    if(!canAct.hasPermission("DELETE_FILE", id, userId)) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("DELETE_FILE", id, userId))) return errors.NO_PERMISSION
 
     if(!file.isTrashed) return errors.INVALID_REQUEST
 
-    let parent = database.getTrashedFileById(file.parentId)
-    if(file.parentId !== "0" && parent && database.isTrashed(parent)) return errors.INVALID_REQUEST
+    let parent = await database.getTrashedFileById(file.parentId)
+    if(file.parentId !== "0" && parent && (await database.isTrashed(parent.id))) return errors.INVALID_REQUEST
 
     return errors.OK
 }
@@ -167,12 +167,12 @@ async function move(fileId, userId, newLoc) {
     const user = await userModel.getUserByID(userId);
     if (user === undefined) return errors.USER_NOT_FOUND
 
-    let file = database.getFileById(fileId)
-    let file2 =  database.getFileById(newLoc)
+    let file = await database.getFileById(fileId)
+    let file2 =  await database.getFileById(newLoc)
     if(file === undefined || (file2 === undefined && newLoc !=="0")) return errors.FILE_NOT_FOUND
 
-    if(!canAct.hasPermission("DELETE_FILE", fileId, userId)) return errors.NO_PERMISSION
-    if(!canAct.hasPermission("CHANGE_FILE_CONTENT", newLoc,  userId) && newLoc !== "0") return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("DELETE_FILE", fileId, userId))) return errors.NO_PERMISSION
+    if(!(await canAct.hasPermission("CHANGE_FILE_CONTENT", newLoc,  userId)) && newLoc !== "0") return errors.NO_PERMISSION
 
     return errors.OK
 }

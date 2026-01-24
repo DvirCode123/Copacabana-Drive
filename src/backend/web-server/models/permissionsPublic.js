@@ -1,5 +1,5 @@
-const permissionsDatabase = require('./database/permissionsDataBase.js')
-const files = require("./database/fileDataBase.js")
+const permissionsDatabase = require('../services/permissions.js')
+const files = require("../services/files.js")
 
 // Mapping actions to required permission levels.
 // Empty string '' implies that the lowest level (0) is sufficient,
@@ -28,13 +28,10 @@ const PERMISSION_LEVELS = {
   '': 0
 }
 
-/**
- * Checks if a user has sufficient privileges for an action on a file.
- * @returns {boolean} true if allowed, false otherwise.
- */
-function hasPermission(action, fileId, userId) {
+
+async function hasPermission(action, fileId, userId) {
     // Get the user's current role on the file
-    let userPermission = getPermission(fileId, userId)
+    let userPermission = await getPermission(fileId, userId)
 
     // If user has NO entry in the DB for this file, they have no access
     let role = ''
@@ -49,25 +46,25 @@ function isBigger(perm1, perm2) {
   return PERMISSION_LEVELS[perm1] > PERMISSION_LEVELS[perm2]
 }
 
-function getPermission(fileId, userId) {
-   let direct = permissionsDatabase.getPermission(fileId, userId);
+async function getPermission(fileId, userId) {
+   let direct = await permissionsDatabase.getPermission(fileId, userId);
    if (direct !== undefined) return direct
-   return getInheritedPer(fileId, userId)
+   return await getInheritedPer(fileId, userId)
 }
 
-function getInheritedPer(fileId, userId) {
+async function getInheritedPer(fileId, userId) {
 
-  let file = files.getFileById(fileId)
+  let file = await files.getFileById(fileId)
   if(!file) return undefined
   fileId = file.parentId
   let currPer = undefined
 
   while (fileId !== "0") {
     //if the current folder has a direct permission, return it
-    currPer = permissionsDatabase.getPermission(fileId, userId);
+    currPer = await permissionsDatabase.getPermission(fileId, userId);
     if (currPer !== undefined) return currPer
     //now check the father folder
-    fileId = files.getFileById(fileId).parentId
+    fileId = (await files.getFileById(fileId)).parentId
   }
 
   //in case there's no permission to any father for that specific user, return undefined

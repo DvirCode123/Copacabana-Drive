@@ -18,14 +18,14 @@ const addUser = async (userName, firstName, lastName, password, image) => {
 /**
  * Retrieve a user from the database by its username
  * @param {string} userName - the username of the user (email)
- * @returns {Promise<User|null>} - a promise that resolves to the user or null if not found
+ * @returns {Promise<User|undefined>} - a promise that resolves to the user or null if not found
  */
 const getUserByUserName = async (userName) => {
-    if (!userName) return null;
+    if (!userName) return undefined;
 
     const user = await User.findOne({ userName: userName });
 
-    if (!user) return null;
+    if (!user) return undefined;
 
     return user;
 }
@@ -33,29 +33,29 @@ const getUserByUserName = async (userName) => {
 /**
  * Retrieve a user from the database by its id
  * @param {string} id - the id of the user
- * @returns {Promise<User|null>} - a promise that resolves to the user or null if not found
+ * @returns {Promise<User|undefined>} - a promise that resolves to the user or null if not found
  */
 const getUserByID = async (id) => {
-    if (!id) return null;
+    if (!id) return undefined;
 
     try {
         return await User.findById(id);
     } catch (error) {
-        return null;
+        return undefined;
     }
 }
 
 /**
  * Retrieves user metadata (id, username, first name, last name, image) from the database.
  * @param {string} id - the id of the user.
- * @returns {Promise<{userId: string, userName: string, firstName: string, lastName: string, image: string}|null>} - a promise that resolves to the user metadata or null if not found.
+ * @returns {Promise<{userId: string, userName: string, firstName: string, lastName: string, image: string}|undefined>} - a promise that resolves to the user metadata or null if not found.
  */
 const getMetaData = async (id) => {
     const user = await User.findById(id);
-    if (!user) return null;
+    if (!user) return undefined;
 
     return {
-        userId: user._id.toString(),
+        id: user._id.toString(),
         userName: user.userName,
         firstName: user.firstName,
         lastName: user.lastName,
