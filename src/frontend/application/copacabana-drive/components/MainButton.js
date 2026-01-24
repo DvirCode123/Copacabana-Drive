@@ -1,5 +1,7 @@
 import { Text, TouchableOpacity } from 'react-native';
-import { styles } from '../styles/MainButton.styles';
+import {useTheme} from "../hooks/ThemeContext";
+import {useMemo} from "react";
+import {getStyles} from "../styles/MainButton.styles";
 
 /**
  * Main button component for signup and login
@@ -8,6 +10,9 @@ import { styles } from '../styles/MainButton.styles';
  * @returns {React.JSX.Element}
  */
 export default function AppButton({ title, onPress }) {
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
     return (
         <TouchableOpacity style={styles.button} onPress={onPress}>
             <Text style={styles.buttonText}>{title}</Text>

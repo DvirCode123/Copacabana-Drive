@@ -1,5 +1,5 @@
 import { useTopbar } from "../hooks/useTopbar";
-import { useContext, useState } from "react";
+import {useContext, useMemo, useState} from "react";
 import {
     TextInput,
     TouchableOpacity,
@@ -14,9 +14,9 @@ import {
     TouchableWithoutFeedback
 } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
-import styles from "../styles/Topbar.styles";
-import { COLORS } from "../styles/Theme";
 import Sidebar from './Sidebar';
+import {useTheme} from "../hooks/ThemeContext";
+import {getStyles} from "../styles/Topbar.styles";
 
 if (Platform.OS === 'android') {
     if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -25,6 +25,9 @@ if (Platform.OS === 'android') {
 }
 
 const Topbar = () => {
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
     const {
         userName,
         profilePicture,
@@ -72,17 +75,17 @@ const Topbar = () => {
                 <Ionicons
                     name={isSearchFocused ? "arrow-back" : "menu"}
                     size={28}
-                    color={COLORS.title}
+                    color={theme.title}
                 />
             </TouchableOpacity>
 
             <View style={[styles.searchContainer, isSearchFocused && styles.searchContainerFocused]}>
                 <View style={[styles.searchPill, isSearchFocused && styles.searchPillFocused]}>
-                    <Ionicons name="search" size={18} color={COLORS.title} style={{marginRight: 8, opacity: 0.6}} />
+                    <Ionicons name="search" size={18} color={theme.title} style={{marginRight: 8, opacity: 0.6}} />
                     <TextInput
                         style={styles.searchInput}
                         placeholder="Search"
-                        placeholderTextColor={COLORS.title + '80'}
+                        placeholderTextColor={theme.title + '80'}
                         onChangeText={handleSearchChange}
                         value={searchTerm}
                         onFocus={onFocusSearch}
@@ -130,7 +133,7 @@ const Topbar = () => {
                             <View style={styles.divider} />
 
                             <TouchableOpacity style={styles.menuItem} onPress={handleLogoutPress}>
-                                <Ionicons name="log-out-outline" size={24} color={COLORS.secondary} />
+                                <Ionicons name="log-out-outline" size={24} color={theme.secondary} />
                                 <Text style={styles.menuItemText}>Logout</Text>
                             </TouchableOpacity>
                         </View>

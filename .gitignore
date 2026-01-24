@@ -2,7 +2,6 @@ mongo-data/
 cpp-storage/
 
 src/backend/web-server/node_modules
-src/frontend/application/copacabana-drive/package-lock.json
 
 # dependencies
 src/frontend/web/node_modules

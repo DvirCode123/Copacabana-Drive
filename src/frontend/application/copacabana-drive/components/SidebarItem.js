@@ -1,8 +1,8 @@
 import {Image, Text, TouchableOpacity, View} from "react-native";
-import {styles} from "../styles/Sidebar.styles";
+import {getStyles} from "../styles/Sidebar.styles";
 import {getIcon} from "../utils/IconHelper";
-import {COLORS} from "../styles/Theme";
-import React from "react";
+import React, {useMemo} from "react";
+import {useTheme} from "../hooks/ThemeContext";
 
 /**
  * Component for sidebar menu items
@@ -15,6 +15,9 @@ import React from "react";
  * @constructor
  */
 const SidebarItem = ({ id, label, iconName, isActive, onPress }) => {
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
     return (
         <TouchableOpacity
             style={[styles.menuItem, isActive && styles.activeMenuItem]}
@@ -24,7 +27,7 @@ const SidebarItem = ({ id, label, iconName, isActive, onPress }) => {
             <View style={styles.iconContainer}>
                 <Image
                     source={getIcon(iconName)}
-                    style={{ width: 20, height: 20, tintColor: COLORS.title }}
+                    style={{ width: 20, height: 20, tintColor: theme.title }}
                     resizeMode="contain"
                 />
             </View>

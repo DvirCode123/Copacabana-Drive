@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSignIn } from "../hooks/useSignIn";
 import ShakeWrapper from "../components/ShakeWrapper";
 import { useTheme } from '../hooks/ThemeContext';
-import {useMemo} from "react";
+import { useMemo } from "react";
 
 /**
  * Login page component

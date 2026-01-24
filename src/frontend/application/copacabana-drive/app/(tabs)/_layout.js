@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router'
-import { styles } from '../../styles/tabs._layout.styles'
+import { getStyles } from '../../styles/tabs._layout.styles'
 import {SafeAreaView} from "react-native";
 import { useTheme } from '../../hooks/ThemeContext';
 import TabIcon from '../../components/TabIcon';
@@ -14,9 +14,11 @@ import StarOutline from '../../assets/icons/star.png';
 
 import PeopleFill from '../../assets/icons/people-fill.png';
 import PeopleOutline from '../../assets/icons/people.png';
+import {useMemo} from "react";
 
 export default function TabsLayout() {
     const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
 
     return (
         <TopbarProvider>

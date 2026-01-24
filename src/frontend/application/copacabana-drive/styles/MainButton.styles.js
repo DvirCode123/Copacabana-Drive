@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 import { FONT_SIZES, SPACING} from "./Theme";
 
-export const styles = (theme) => StyleSheet.create({
+export const getStyles = (theme) => StyleSheet.create({
     button: {
         backgroundColor: theme.secondary,
         paddingVertical: SPACING.md,

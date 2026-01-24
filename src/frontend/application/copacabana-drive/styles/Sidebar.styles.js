@@ -1,10 +1,10 @@
 import { StyleSheet, Dimensions, Platform, StatusBar } from "react-native";
-import { COLORS, SPACING, FONT_SIZES } from "./Theme";
+import { SPACING, FONT_SIZES } from "./Theme";
 
 const { width, height } = Dimensions.get('window');
 const SIDEBAR_WIDTH = width * 0.75;
 
-export const styles = StyleSheet.create({
+export const getStyles = (theme) => StyleSheet.create({
     overlayWrapper: {
         flex: 1,
         flexDirection: 'row',
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     },
     sidebarContainer: {
         width: SIDEBAR_WIDTH,
-        backgroundColor: COLORS.background,
+        backgroundColor: theme.background,
         height: height + (StatusBar.currentHeight || 0),
         paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 20 : 50,
         paddingHorizontal: SPACING.md,
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: COLORS.divider,
+        backgroundColor: theme.divider,
         marginVertical: 15,
         opacity: 0.5,
     },
@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     },
 
     activeMenuItem: {
-        backgroundColor: COLORS.cardBg,
+        backgroundColor: theme.cardBg,
     },
     iconContainer: {
         width: 30,
@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
 
     menuText: {
         fontSize: FONT_SIZES.standard,
-        color: COLORS.title,
+        color: theme.title,
         fontWeight: '500',
     },
     activeMenuText: {
@@ -86,14 +86,14 @@ export const styles = StyleSheet.create({
         marginBottom: 40,
         paddingVertical: 10,
         borderWidth: 1,
-        borderColor: COLORS.border,
+        borderColor: theme.border,
         borderRadius: 12,
         marginHorizontal: 10,
     },
     themeText: {
         marginLeft: 10,
         fontWeight: '600',
-        color: COLORS.title,
+        color: theme.title,
     },
     themeRow: {
         flex: 1,

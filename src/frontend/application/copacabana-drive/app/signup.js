@@ -4,9 +4,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { getStyles } from "../styles/auth.styles";
 import { useSignUp } from "../hooks/useSignUp";
 import ShakeWrapper from "../components/ShakeWrapper";
-import {useRouter} from "expo-router";
+import { useRouter } from "expo-router";
 import { useTheme } from '../hooks/ThemeContext';
-import {useMemo} from "react";
+import { useMemo } from "react";
 const DEFAULT_IMAGE = Image.resolveAssetSource(require('../assets/user_default.jpg'))
 
 /**

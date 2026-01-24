@@ -8,14 +8,14 @@ import {
     Dimensions,
     TouchableOpacity
 } from "react-native";
-import React, { useEffect, useRef, useState } from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import SidebarItem from './SidebarItem';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from "../hooks/ThemeContext";
-import { styles } from "../styles/Sidebar.styles";
 
 import { useSidebar } from "../hooks/useSidebar";
 import { useNavigation } from "../hooks/useNavigation";
+import { getStyles } from "../styles/Sidebar.styles";
 
 // Width for the sidebar in percentage of the screen width
 const { width } = Dimensions.get('window');
@@ -30,6 +30,7 @@ const SIDEBAR_WIDTH = width * 0.75;
  */
 const Sidebar = ({isOpen, onClose}) => {
     const { theme, isDarkMode, toggleTheme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
 
     // Get the logo color image source
     const logoColor = require('../assets/logo_color.png');
