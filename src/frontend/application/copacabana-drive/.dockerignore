@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+.dockerignore
+Dockerfile
+build
+dist
+.env
+*.log
+.vscode
+android
+ios

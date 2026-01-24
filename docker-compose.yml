@@ -43,6 +43,14 @@ services:
     stdin_open: true
     tty: true
 
+  mobile:
+    build:
+      context: ./src/frontend/application/copacabana-drive
+    ports:
+      - "8081:8081"
+    stdin_open: true
+    tty: true
+
 volumes:
   mongo-data:
   cpp-storage:
