@@ -48,6 +48,9 @@ services:
       context: ./src/frontend/application/copacabana-drive
     ports:
       - "8081:8081"
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=172.28.141.55
     stdin_open: true
     tty: true
 

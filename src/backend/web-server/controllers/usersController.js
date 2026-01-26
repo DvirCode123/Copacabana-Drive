@@ -95,7 +95,6 @@ async function getUserByUserName(req, res) {
         return sendError(res, errors.USER_NOT_FOUND);
     }
 
-    console.log("this is user" , user)
     res.status(200).json(user);
 }
 

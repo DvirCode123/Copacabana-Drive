@@ -76,7 +76,6 @@ async function getFilesInLocation(curr_loc){
     for (const element of items){
         ans.push({...element, id: element._id })
     }
-    console.log(ans)
     return ans
 }
 /**

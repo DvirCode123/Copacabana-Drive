@@ -65,8 +65,6 @@ async function handleOwner(fileId, requesterId, targetId){
     let ans = await valid.editPermission(fileId,  'drive' , requesterId, "EDITOR")
     if(ans != errors.OK) return ans
 
-    console.log("bye")
-
     let owner = (await FileDataBase.getFileById(fileId)).hostId;
     await permissionsDatabase.addPermission(fileId, owner, "EDITOR")
 

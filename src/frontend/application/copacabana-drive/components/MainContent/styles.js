@@ -1,0 +1,156 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+    menuItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8, 
+        paddingVertical: 10,
+        paddingHorizontal: 15,
+        backgroundColor: 'transparent',
+    },
+    menuItemText: {
+        fontSize: 16,
+        color: '#212529',
+    },
+    divider: {
+        height: 1,           
+        backgroundColor: '#dee2e6', 
+        marginVertical: 8, 
+        width: '100%',  
+    },
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.2)',
+        justifyContent: 'center', 
+        alignItems: 'center',
+    },
+    menuContainer: {
+        backgroundColor: 'white',
+        borderRadius: 8,
+        padding: 10,
+        minWidth: 200,
+        elevation: 5,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+    },
+    fileRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 15,
+        paddingHorizontal: 12, 
+        borderBottomWidth: 1,
+        borderBottomColor: '#ececec',
+        backgroundColor: '#fff',
+    },
+    nameCell: {
+        flex: 3,
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    userCell: {
+        flex: 2,
+    },
+    dateCell: {
+        flex: 1.5,
+    },
+    actionCell: {
+        width: 40,
+        alignItems: 'flex-end',
+    },
+    textMuted: {
+        color: '#6c757d',
+    },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+    },
+    folderGrid: {
+        flexDirection: 'row',  
+        flexWrap: 'wrap',       
+        justifyContent: 'flex-start', 
+        paddingHorizontal: 10,
+        gap: 10, 
+    },
+    folderItem: {
+        width: '48%',
+        marginBottom: 12,
+    },
+    folderCard: {
+        backgroundColor: '#f8f9fa',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#dee2e6',
+        overflow: 'hidden', 
+        height: 140, 
+    },
+    folderHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 8,
+        paddingVertical: 6,
+        backgroundColor: '#fff',
+        borderBottomWidth: 1,
+        borderBottomColor: '#f0f0f0',
+    },
+    folderHeaderLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+    },
+    smallFolderIcon: {
+        width: 18,
+        height: 18,
+        marginRight: 6,
+    },
+    folderName: {
+        fontSize: 13,
+        fontWeight: '600',
+        color: '#212529',
+        flex: 1,
+    },
+    folderPreviewContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#f8f9fa',
+    },
+    bigFolderPreview: {
+        width: '45%',
+        height: '45%',
+        opacity: 0.2,
+    },
+    mainContent: {
+        paddingBottom: 20,
+    },
+    sectionTitle: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#495057',
+        marginBottom: 12,
+        marginTop: 15,
+        paddingHorizontal: 12,
+        textTransform: 'uppercase',
+    },
+    emptyStateContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 80,
+        paddingHorizontal: 40,
+    },
+    emptyStateTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#212529',
+        marginTop: 15,
+    },
+    emptyStateText: {
+        fontSize: 14,
+        color: '#6c757d',
+        textAlign: 'center',
+        marginTop: 8,
+    },
+});

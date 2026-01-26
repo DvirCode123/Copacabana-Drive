@@ -106,7 +106,9 @@ export const useNavigation = (propFolderId) => {
         currentFolderId,
         headerTitle,
         headerIcon,
-        enterFolder
+        enterFolder,
+        filterFiles,
+        setHeaderTitle
     }
 
 }

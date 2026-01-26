@@ -56,7 +56,6 @@ async function signInWithUserName(userName, password) {
     }
 
     const user = await UserDataBase.getUserByUserName(userName);
-    console.log("user:(***********************", user);
     if (!user) {
         return { status: errors.USER_NOT_FOUND };
     }
