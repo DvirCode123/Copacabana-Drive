@@ -57,7 +57,7 @@ export const useNavigation = (propFolderId) => {
 
             let name = currentFolderName;
             if (!name) {
-                const folderData = await fileService.getFile(newPath);
+                const folderData = await fileService.getFile(path);
                 name = folderData.fileName;
             }
             setHeaderTitle(name);
@@ -74,8 +74,8 @@ export const useNavigation = (propFolderId) => {
      */
     const enterFolder = (id, name) => {
         router.push({
-            pathname: "/(tabs)/index",
-            params: {folderId: id, folderName: name},
+            pathname: `/file/${id}`,
+            params: {folderId: id, folderName: name, pushId: Date.now().toString()},
         })
     }
 
@@ -106,7 +106,9 @@ export const useNavigation = (propFolderId) => {
         currentFolderId,
         headerTitle,
         headerIcon,
-        enterFolder
+        enterFolder,
+        filterFiles,
+        setHeaderTitle
     }
 
 }

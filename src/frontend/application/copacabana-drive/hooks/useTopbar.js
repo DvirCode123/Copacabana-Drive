@@ -10,6 +10,7 @@ const TopbarContext = createContext({
     // The term to search for.
     searchTerm : '',
     handleSearchChange : () => {},
+    
 });
 
 // Custom hook to access the context provider values.

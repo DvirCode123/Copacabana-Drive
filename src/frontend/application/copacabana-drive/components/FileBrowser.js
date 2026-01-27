@@ -1,22 +1,55 @@
-import { View, Text } from 'react-native';
-import { useNavigation } from '../hooks/useNavigation';
+import {View} from "react-native";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+
+import MainContent from './MainContent/MainContent';
 import { useTheme } from "../hooks/ThemeContext";
 import { useMemo } from "react";
 import { getStyles } from "../styles/FileBrowser.styles";
 
-export default function FileBrowser({ folderId }) {
-  const {
-      headerTitle,
-      headerIcon,
-      currentFolderId
-  } = useNavigation(folderId);
+import { useNavigation } from '../hooks/useNavigation';
+import { FileSystemContext } from '../hooks/FileSystemContext';
+import { FileActions } from '../hooks/FileActions';
+import { TopbarProvider } from "../hooks/useTopbar"; 
 
-  const { theme } = useTheme();
-  const styles = useMemo(() => getStyles(theme), [theme]);
+const FileBrowser = ({folderId, folderName}) => {
+
+    const insets = useSafeAreaInsets();
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+    const router = useRouter(); 
+
+    const nav = useNavigation(folderId)
+    const fs = FileSystemContext(folderId, router); 
+    const actions = FileActions(nav, fs);
 
     return (
-      <View style={styles.container}>
-          <Text>{headerTitle}</Text>
-      </View>
-  )
-}
+    <TopbarProvider onSearch={actions.handleSearch}>
+        <View style={[ { paddingTop: insets.top, paddingBottom: insets.bottom, flex:1} ]}>
+            <View style={styles.container}>
+                <MainContent
+                        loc = {folderName}
+                        folders={fs.folders}
+                        files={fs.files}
+                        isTrashView={nav.path === 'trash'}
+                        onEnterFolder={nav.enterFolder}
+
+                    // UI Actions
+                    //onEdit={actions.handleOpenEdit}
+                    //onView={actions.handleOpenView}
+                    //onShare={actions.openShare}
+
+                    // Logic Actions
+                    onDelete={actions.handleDelete}
+                    onStar={actions.toggleStar}
+                    onDownload={actions.handleDownload}
+                    onRestore={actions.handleRestore}
+                />
+          </View>
+        </View>
+    </TopbarProvider>
+    )
+
+};
+
+export default FileBrowser;
