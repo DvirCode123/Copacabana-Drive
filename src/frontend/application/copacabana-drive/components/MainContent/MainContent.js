@@ -12,12 +12,13 @@ const EmptyState = () => (
     </View>
 );
 
-function MainContent({ folders, files, onRename, onDelete, onEdit, onEnterFolder, onStar, onShare, onDownload, onRestore, isTrashView, onMove, onView, filterType, setFilterType, sortOption, setSortOption }) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore}) {
     const [viewMode, setViewMode] = useState('grid');
 
     const hasFolders = folders && folders.length > 0;
     const hasFiles = files && files.length > 0;
     const isEmpty = !hasFolders && !hasFiles;
+    console.log(onEnterFolder)
 
     return (
         <ScrollView style={styles.container}>
@@ -28,17 +29,17 @@ function MainContent({ folders, files, onRename, onDelete, onEdit, onEnterFolder
                 <ListView 
                     folders={folders} 
                     files={files} 
-                    onRename={onRename}
+                    onRename={undefined}
                     onDelete={onDelete}
                     onDownload={onDownload}
                     onEdit={onEdit}
                     onEnter={onEnterFolder}
-                    onView={onView}
+                    onView={undefined}
                     onStar={onStar}
-                    onShare={onShare}
+                    onShare={undefined}
                     onRestore={onRestore}
                     isTrashView={isTrashView}
-                    onMove={onMove}
+                    onMove={undefined}
                 />
             )}
 
@@ -49,14 +50,14 @@ function MainContent({ folders, files, onRename, onDelete, onEdit, onEnterFolder
                             <Text style={styles.sectionTitle}>Folders</Text>
                             <FolderList 
                                 folders={folders} 
-                                onRename={onRename} 
+                                onRename={undefined} 
                                 onDelete={onDelete} 
-                                onEnterFolder={onEnterFolder} 
+                                onEnter={onEnterFolder} 
                                 onStar={onStar} 
-                                onShare={onShare} 
+                                onShare={undefined} 
                                 onRestore={onRestore} 
                                 isTrashView={isTrashView} 
-                                onMove={onMove}
+                                onMove={undefined}
                             />
                         </>
                     )}
@@ -66,16 +67,16 @@ function MainContent({ folders, files, onRename, onDelete, onEdit, onEnterFolder
                             <Text style={styles.sectionTitle}>Files</Text>
                             <FileList 
                                 files={files} 
-                                onRename={onRename} 
+                                onRename={undefined} 
                                 onDelete={onDelete} 
                                 onStar={onStar} 
-                                onShare={onShare} 
+                                onShare={undefined} 
                                 onDownload={onDownload} 
                                 onRestore={onRestore} 
                                 isTrashView={isTrashView} 
-                                onMove={onMove} 
-                                onEdit={onEdit} 
-                                onView={onView}
+                                onMove={undefined} 
+                                onEdit={undefined} 
+                                onView={undefined}
                             />
                         </>
                     )}

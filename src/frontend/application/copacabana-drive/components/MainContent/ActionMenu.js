@@ -21,7 +21,7 @@ function ActionMenu({ type, mimType, onRename, onDelete, onEdit, onShare, onStar
                                 <Text style={styles.menuItemText}>Rename</Text>
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.menuItem} onPress={() => { setIsMenuVisible(false); onStar();}}>
-                                <Text style={styles.menuItemText}>Star</Text>
+                                <Text style={styles.menuItemText}>{!isStarred? "Star" : "Unstar"}</Text>
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.menuItem} onPress={() => { setIsMenuVisible(false); onShare();}}>
                                 <Text style={styles.menuItemText}>Share</Text>

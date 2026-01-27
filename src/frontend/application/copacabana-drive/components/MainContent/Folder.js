@@ -3,14 +3,17 @@ import ActionMenu from "./ActionMenu";
 import service from "../../services/authService"
 import {View, Text, TouchableOpacity, Image, Pressable } from 'react-native'
 import { styles } from "./styles";
-import {blackFolder} from '../../assets'
+import blackFolder from '../../assets/blackFolder.png'
 
 
 function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
     const handleEnter = () => {
         if (isTrashView) return;
+        console.log(folder.id," ", folder.fileName)
         onEnter(folder.id, folder.fileName);
     };
+
+    console.log(onEnter)
 
     const userId = service.getUserId();
 

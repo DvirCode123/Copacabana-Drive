@@ -119,8 +119,8 @@ export const styles = StyleSheet.create({
         backgroundColor: '#f8f9fa',
     },
     bigFolderPreview: {
-        width: '45%',
-        height: '45%',
+        width: '80%',
+        height: '80%',
         opacity: 0.2,
     },
     mainContent: {
