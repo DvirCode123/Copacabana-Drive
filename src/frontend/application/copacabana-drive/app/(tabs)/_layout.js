@@ -22,7 +22,7 @@ export default function TabsLayout() {
 
     return (
         <TopbarProvider>
-            <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+            <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }} edges={['top']}>
                 <Topbar/>
 
                 <Tabs screenOptions={{
@@ -62,6 +62,7 @@ export default function TabsLayout() {
                             />
                         )
                     }} />
+                    <Tabs.Screen name={"file/[id]"} options={{href:null}} />
                 </Tabs>
             </SafeAreaView>
         </TopbarProvider>

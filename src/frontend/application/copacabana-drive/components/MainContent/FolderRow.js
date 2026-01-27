@@ -1,12 +1,16 @@
-import React from "react";
+import React, {useMemo} from "react";
 import ActionMenu from "./ActionMenu";
 import { formatDate } from "../../utils/DateUtils";
 import UserDisplay from "./UserDisplay";
 import service from "../../services/authService"
 import {View, Text, TouchableOpacity} from 'react-native'
-import { styles } from "./styles";
+import { getStyles } from "../../styles/MainContent.styles";
+import { useTheme } from "../../hooks/ThemeContext";
 
 function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
     const handleEnter = () => {
         if (isTrashView) return;
         onEnter(folder.id, folder.fileName);

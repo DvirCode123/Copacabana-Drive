@@ -1,53 +1,57 @@
-import React from "react";
+import React, {useMemo} from "react";
 import ActionMenu from "./ActionMenu";
 import service from "../../services/authService"
 import {View, Text, TouchableOpacity, Image, Pressable } from 'react-native'
-import { styles } from "./styles";
-import blackFolder from '../../assets/blackFolder.png'
+import { getStyles } from "../../styles/MainContent.styles";
+import { useTheme } from "../../hooks/ThemeContext";
+import { getIcon } from "../../utils/IconHelper";
 
 
 function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
+    // Theme and Styles
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
+    // Function for entering into the folder
     const handleEnter = () => {
         if (isTrashView) return;
-        console.log(folder.id," ", folder.fileName)
         onEnter(folder.id, folder.fileName);
     };
-
-    console.log(onEnter)
 
     const userId = service.getUserId();
 
     return (
-        <View style={styles.folderCard}>
+        <TouchableOpacity
+            style={styles.folderCard}
+            onPress={handleEnter}
+            disabled={isTrashView}
+            activeOpacity={0.7}
+        >
             <View style={styles.folderHeader}>
-                <View style={styles.folderHeaderLeft}>
-                    <Image source={blackFolder} style={styles.smallFolderIcon} />
-                    <Text style={styles.folderName} numberOfLines={1}>
-                        {folder.fileName}
-                    </Text>
-                </View>
-                <TouchableOpacity onPress={(e) => e.stopPropagation()}>
-                        <ActionMenu
-                        type="folder"
-                        onRename={() => onRename(folder)}
-                        onDelete={() => onDelete(folder.id)}
-                        onStar={() => onStar(folder)}
-                        isStarred={folder.starred.includes(userId)}
-                        onShare={() => onShare(folder)}
-                        onRestore={() => onRestore(folder.id)}
-                        isTrashView={isTrashView}
-                        onMove={() => onMove(folder)}
-                    />
-                </TouchableOpacity>
-            </View>
-            <TouchableOpacity style={styles.folderPreviewContainer} onPress={handleEnter} disabled={isTrashView}>
-                <Image 
-                    source={blackFolder} 
-                    style={styles.bigFolderPreview} 
+                <Image
+                    source={getIcon("folder-fill")}
+                    style={[styles.folderIcon]}
                     resizeMode="contain"
                 />
-            </TouchableOpacity>
-        </View>
+                <ActionMenu
+                    type="folder"
+                    onRename={() => onRename(folder)}
+                    onDelete={() => onDelete(folder.id)}
+                    onStar={() => onStar(folder)}
+                    isStarred={folder.starred && folder.starred.includes(userId)}
+                    onShare={() => onShare(folder)}
+                    onRestore={() => onRestore(folder.id)}
+                    isTrashView={isTrashView}
+                    onMove={() => onMove(folder)}
+                />
+            </View>
+            <View style={styles.folderFooter}>
+                <Text style={styles.folderName} numberOfLines={1}>
+                    {folder.fileName}
+                </Text>
+                <Text style={styles.folderInfo}>Folder</Text>
+            </View>
+        </TouchableOpacity>
     )
 }
 

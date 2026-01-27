@@ -10,29 +10,38 @@ import { getStyles } from "../styles/FileBrowser.styles";
 import { useNavigation } from '../hooks/useNavigation';
 import { FileSystemContext } from '../hooks/FileSystemContext';
 import { FileActions } from '../hooks/FileActions';
-import { TopbarProvider } from "../hooks/useTopbar"; 
+import { TopbarProvider } from "../hooks/useTopbar";
 
+/**
+ * FileBrowser Component
+ * The main container for browsing files and folders.
+ * Handles layout, theme, and integrates the logic hooks.
+ */
 const FileBrowser = ({folderId, folderName}) => {
-
+    // Insets for the safe area at the bottom of the screen
     const insets = useSafeAreaInsets();
+
+    // Dark or light mode
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
-    const router = useRouter(); 
+
+    // Router for navigation
+    const router = useRouter();
 
     const nav = useNavigation(folderId)
     const fs = FileSystemContext(folderId, router); 
     const actions = FileActions(nav, fs);
 
     return (
-    <TopbarProvider onSearch={actions.handleSearch}>
-        <View style={[ { paddingTop: insets.top, paddingBottom: insets.bottom, flex:1} ]}>
-            <View style={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+        <TopbarProvider onSearch={actions.handleSearch}>
+            <View style={[styles.container, { paddingBottom: insets.bottom }]}>
                 <MainContent
-                        loc = {folderName}
-                        folders={fs.folders}
-                        files={fs.files}
-                        isTrashView={nav.path === 'trash'}
-                        onEnterFolder={nav.enterFolder}
+                    loc = {folderName}
+                    folders={fs.folders}
+                    files={fs.files}
+                    isTrashView={nav.path === 'trash'}
+                    onEnterFolder={nav.enterFolder}
 
                     // UI Actions
                     //onEdit={actions.handleOpenEdit}
@@ -45,11 +54,10 @@ const FileBrowser = ({folderId, folderName}) => {
                     onDownload={actions.handleDownload}
                     onRestore={actions.handleRestore}
                 />
-          </View>
-        </View>
-    </TopbarProvider>
+            </View>
+        </TopbarProvider>
+    </View>
     )
-
 };
 
 export default FileBrowser;

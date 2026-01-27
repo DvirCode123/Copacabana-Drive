@@ -1,34 +1,46 @@
-import React, { useState } from "react";
+import React, {useMemo, useState} from "react";
 import FolderList from "./FolderList";
 import FileList from "./FileList";
 import ListView from "./ListView";
 import {View, Text, ScrollView} from 'react-native'
-import { styles } from "./styles";
+import { getStyles } from "../../styles/MainContent.styles";
+import { useTheme } from "../../hooks/ThemeContext";
 
-const EmptyState = () => (
-    <View style={styles.emptyStateContainer}> 
+/**
+ * Component for the Empty State (No files/folders)
+ */
+const EmptyState = ({ styles }) => (
+    <View style={styles.emptyStateContainer}>
         <Text style={styles.emptyStateTitle}>No files here</Text>
         <Text style={styles.emptyStateText}>Start by adding new files or folders</Text>
     </View>
 );
 
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore}) {
+/**
+ * MainContent Component
+ * Renders the View: Folders and Files.
+ */
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit}) {
+    // Theme
+    const { theme } = useTheme();
+    const styles = useMemo(() => getStyles(theme), [theme]);
+
+    // View Mode (grid or list)
     const [viewMode, setViewMode] = useState('grid');
 
+    // Check if empty
     const hasFolders = folders && folders.length > 0;
     const hasFiles = files && files.length > 0;
     const isEmpty = !hasFolders && !hasFiles;
-    console.log(onEnterFolder)
 
     return (
-        <ScrollView style={styles.container}>
-            <View style={styles.divider}/>
-            {isEmpty && <EmptyState />}
+        <ScrollView style={styles.container} contentContainerStyle={styles.mainContent}>
+            {isEmpty && <EmptyState styles={styles} />}
 
             {!isEmpty && viewMode === 'list' && (
-                <ListView 
-                    folders={folders} 
-                    files={files} 
+                <ListView
+                    folders={folders}
+                    files={files}
                     onRename={undefined}
                     onDelete={onDelete}
                     onDownload={onDownload}
@@ -48,15 +60,15 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                     {hasFolders && (
                         <>
                             <Text style={styles.sectionTitle}>Folders</Text>
-                            <FolderList 
-                                folders={folders} 
-                                onRename={undefined} 
-                                onDelete={onDelete} 
-                                onEnter={onEnterFolder} 
-                                onStar={onStar} 
-                                onShare={undefined} 
-                                onRestore={onRestore} 
-                                isTrashView={isTrashView} 
+                            <FolderList
+                                folders={folders}
+                                onRename={undefined}
+                                onDelete={onDelete}
+                                onEnter={onEnterFolder}
+                                onStar={onStar}
+                                onShare={undefined}
+                                onRestore={onRestore}
+                                isTrashView={isTrashView}
                                 onMove={undefined}
                             />
                         </>
@@ -65,17 +77,17 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                     {hasFiles && (
                         <>
                             <Text style={styles.sectionTitle}>Files</Text>
-                            <FileList 
-                                files={files} 
-                                onRename={undefined} 
-                                onDelete={onDelete} 
-                                onStar={onStar} 
-                                onShare={undefined} 
-                                onDownload={onDownload} 
-                                onRestore={onRestore} 
-                                isTrashView={isTrashView} 
-                                onMove={undefined} 
-                                onEdit={undefined} 
+                            <FileList
+                                files={files}
+                                onRename={undefined}
+                                onDelete={onDelete}
+                                onStar={onStar}
+                                onShare={undefined}
+                                onDownload={onDownload}
+                                onRestore={onRestore}
+                                isTrashView={isTrashView}
+                                onMove={undefined}
+                                onEdit={onEdit}
                                 onView={undefined}
                             />
                         </>
