@@ -9,11 +9,8 @@ import blackFolder from '../../assets/blackFolder.png'
 function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
     const handleEnter = () => {
         if (isTrashView) return;
-        console.log(folder.id," ", folder.fileName)
         onEnter(folder.id, folder.fileName);
     };
-
-    console.log(onEnter)
 
     const userId = service.getUserId();
 

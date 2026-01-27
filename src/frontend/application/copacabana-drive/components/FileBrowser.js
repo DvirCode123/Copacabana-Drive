@@ -4,13 +4,13 @@ import { useRouter } from 'expo-router';
 
 import MainContent from './MainContent/MainContent';
 import { useTheme } from "../hooks/ThemeContext";
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { getStyles } from "../styles/FileBrowser.styles";
 
 import { useNavigation } from '../hooks/useNavigation';
 import { FileSystemContext } from '../hooks/FileSystemContext';
 import { FileActions } from '../hooks/FileActions';
-import { TopbarProvider } from "../hooks/useTopbar"; 
+import { useTopbar } from '../hooks/useTopbar';
 
 const FileBrowser = ({folderId, folderName}) => {
 
@@ -22,9 +22,13 @@ const FileBrowser = ({folderId, folderName}) => {
     const nav = useNavigation(folderId)
     const fs = FileSystemContext(folderId, router); 
     const actions = FileActions(nav, fs);
+    const { searchTerm } = useTopbar();
+
+    useEffect(() => {
+        actions.handleSearch(searchTerm);
+    }, [searchTerm]);
 
     return (
-    <TopbarProvider onSearch={actions.handleSearch}>
         <View style={[ { paddingTop: insets.top, paddingBottom: insets.bottom, flex:1} ]}>
             <View style={styles.container}>
                 <MainContent
@@ -47,7 +51,6 @@ const FileBrowser = ({folderId, folderName}) => {
                 />
           </View>
         </View>
-    </TopbarProvider>
     )
 
 };

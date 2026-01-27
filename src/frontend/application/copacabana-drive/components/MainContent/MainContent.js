@@ -18,7 +18,6 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
     const hasFolders = folders && folders.length > 0;
     const hasFiles = files && files.length > 0;
     const isEmpty = !hasFolders && !hasFiles;
-    console.log(onEnterFolder)
 
     return (
         <ScrollView style={styles.container}>

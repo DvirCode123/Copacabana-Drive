@@ -4,7 +4,6 @@ import {View, ScrollView} from 'react-native'
 import { styles } from "./styles";
 
 function FolderList({ folders, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
-    console.log("folder list " , onEnter)
     return (
         <View style={styles.folderGrid}>
             {folders.map((folder, index) => (
