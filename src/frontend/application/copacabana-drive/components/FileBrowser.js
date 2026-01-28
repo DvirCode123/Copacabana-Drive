@@ -128,6 +128,7 @@ const FileBrowser = ({folderId, folderName}) => {
             <AddFab
                 onCreateFolder={openCreateFolderModal}
                 onUpload={actions.createFile}
+                onCreateFile={viewer.handleOpenCreate}
             />
         )}
 
@@ -138,12 +139,13 @@ const FileBrowser = ({folderId, folderName}) => {
         />
 
         <TextFileModal
-            isVisible={viewer.viewMode === 'text-view' || viewer.viewMode === 'text-edit'}
+            isVisible={viewer.viewMode?.startsWith('text-')}
             file={viewer.selectedFile}
-            mode={viewer.viewMode === 'text-edit' ? 'edit' : 'view'}
+            mode={viewer.viewMode === 'text-create' ? 'create' : (viewer.viewMode === 'text-edit' ? 'edit' : 'view')}
             onClose={viewer.closeViewer}
             onSave={actions.handleSaveEdit}
             onSwitchToEdit={viewer.switchToEdit}
+            onCreate={actions.handleAddTextFile}
         />
 
         <ImageFileModal

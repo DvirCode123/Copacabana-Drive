@@ -15,34 +15,56 @@ import { getStyles } from '../styles/TextFileModal.styles';
 import { getIcon } from '../utils/IconHelper';
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 
-const TextFileModal = ({ isVisible, file, mode, onClose, onSave, onSwitchToEdit }) => {
-    const { theme } = useTheme();
+const TextFileModal = ({ isVisible, file, mode, onClose, onSave, onCreate, onSwitchToEdit }) => {    const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
 
     const insets = useSafeAreaInsets();
 
     const [content, setContent] = useState('');
     const [isSaving, setIsSaving] = useState(false);
-
-    const [currentMode, setCurrentMode] = useState(mode);
+    const [fileName, setFileName] = useState('');
+    const [isEditing, setIsEditing] = useState(false);
+    const isCreateMode = mode === 'create';
 
     useEffect(() => {
-        if (isVisible && file) {
-            setContent(file.content || '');
-            setCurrentMode(mode);
+        if (isVisible) {
+            if (isCreateMode) {
+                setContent('');
+                setFileName('');
+                setIsEditing(true);
+            } else if (file) {
+                setContent(file.content || '');
+                setFileName(file.fileName || '');
+                setIsEditing(mode === 'edit');
+            }
         }
     }, [isVisible, file, mode]);
 
-    const handleSave = async () => {
+    const handleSaveOrCreate = async () => {
+        if (isCreateMode && !fileName.trim()) {
+            console.log("Error", "File name is required");
+            return;
+        }
+
         setIsSaving(true);
-        await onSave(file.id, content);
-        setIsSaving(false);
-        onClose();
+        try {
+            if (isCreateMode) {
+                let finalName = fileName.trim();
+                if (!finalName.toLowerCase().endsWith('.txt')) {
+                    finalName += '.txt';
+                }
+                await onCreate(finalName, content);
+            } else {
+                await onSave(file.id, content);
+            }
+
+            onClose();
+        } finally {
+            setIsSaving(false);
+        }
     };
 
-    if (!isVisible || !file) return null;
-
-    const isEdit = currentMode === 'edit';
+    if (!isVisible) return null;
 
     return (
         <Modal
@@ -61,24 +83,42 @@ const TextFileModal = ({ isVisible, file, mode, onClose, onSave, onSwitchToEdit 
                     </TouchableOpacity>
 
                     <View style={styles.titleContainer}>
-                        <Text style={[styles.fileName, { color: theme.title }]} numberOfLines={1}>
-                            {file.fileName}
-                        </Text>
-                        <Text style={[styles.subTitle, { color: theme.secondary }]}>
-                            {isEdit ? 'Editing...' : 'Read Only'}
-                        </Text>
+                    {isCreateMode ? (
+                        <View style={{flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: theme.primary}}>
+                            <TextInput
+                                style={[styles.fileNameInput, { color: theme.title }]}
+                                value={fileName}
+                                onChangeText={setFileName}
+                                placeholder="Enter filename"
+                                placeholderTextColor={theme.secondary}
+                                autoFocus={true}
+                            />
+                            <Text style={{color: theme.secondary, fontSize: 16}}>.txt</Text>
+                        </View>
+                    ) : (
+                        <>
+                            <Text style={[styles.fileName, { color: theme.title }]} numberOfLines={1}>
+                                {fileName}
+                            </Text>
+                            <Text style={[styles.subTitle, { color: theme.secondary }]}>
+                                {isEditing ? 'Editing...' : 'Read Only'}
+                            </Text>
+                        </>
+                    )}
                     </View>
 
-                    {isEdit ? (
+                    {isEditing ? (
                         <TouchableOpacity
-                            onPress={handleSave}
+                            onPress={handleSaveOrCreate}
                             disabled={isSaving}
                             style={[styles.saveButton, { backgroundColor: theme.primary }]}
                         >
                             {isSaving ? (
                                 <ActivityIndicator size="small" color="#fff" />
                             ) : (
-                                <Text style={styles.saveButtonText}>Save</Text>
+                                <Text style={styles.saveButtonText}>
+                                    {isCreateMode ? "Create" : "Save"}
+                                </Text>
                             )}
                         </TouchableOpacity>
                     ) : (
@@ -100,16 +140,16 @@ const TextFileModal = ({ isVisible, file, mode, onClose, onSave, onSwitchToEdit 
                             styles.editor,
                             {
                                 color: theme.title,
-                                backgroundColor: isEdit ? theme.input : theme.background
+                                backgroundColor: isEditing ? theme.input : theme.background
                             }
                         ]}
                         multiline
                         value={content}
                         onChangeText={setContent}
-                        editable={isEdit}
+                        editable={isEditing}
                         autoFocus={false}
                         textAlignVertical="top"
-                        placeholder="Start typing..."
+                        placeholder={isCreateMode ? "Type content here..." : ""}
                         placeholderTextColor={theme.secondary}
                     />
                 </KeyboardAvoidingView>
