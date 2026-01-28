@@ -340,7 +340,7 @@ export const FileActions = (nav, fs) => {
             setHeaderTitle(`Search results for "${query}"`);
             setPathHistory([{ id: 'search', name: 'Search Results' }]);
         } catch (error) {
-            showToast("Search failed", 'error');
+            
         } finally {
             setLoading(false)
         }
