@@ -5,7 +5,6 @@ import { Platform } from 'react-native';
 import { useToast } from '../hooks/ToastContext';
 
 import { fileService } from '../services/fileService';
-import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
 import {useState} from "react";
 import {useRouter} from "expo-router";
@@ -344,105 +343,6 @@ export const FileActions = (nav, fs) => {
         }
     };
 
-    /**
-     * Opens the share dialog and loads existing permissions.
-     */
-    const openShare = async (file) => {
-        setLoading(true)
-        setSelectedFile(file);
-
-        try {
-            let perms = await permsService.getFilePerms(file.id);
-            if (perms && perms.error) {
-                showToast(perms.error, 'error');
-                setSharedUsers([]);
-                return;
-            }
-
-            perms = perms.sort((a, b) => (a.role === 'OWNER' ? -1 : 1));
-
-            let users = [];
-            for (let i = 0; i < perms.length; i++) {
-                const userData = await userService.getUser(perms[i].userId);
-                users.push({ ...userData, permission: perms[i].role });
-            }
-            setSharedUsers(users);
-        } catch (error) {
-            console.error(error);
-            console.log("Could not load shared users");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Adds a new user to the shared list.
-     */
-    const handleShare = async (userName) => {
-        setLoading(true)
-        if (!userName.trim()) return;
-        try {
-            let user = await userService.getUserByUserName(userName);
-            if (user && user.error) {
-                console.log(user.error);
-                return;
-            }
-            let add = await permsService.addPerm(selectedFile.id, user.id, "EDITOR");
-            if (add && add.error) {
-                console.log(add.error);
-                return;
-            }
-            console.log(`Shared with ${userName}`);
-            openShare(selectedFile);
-        } catch (error) {
-            console.log("Sharing failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Updates permission level for a user.
-     */
-    const handleUpdatePermission = async (userId, newPermission) => {
-        setLoading(true)
-        try {
-            let res = await permsService.patchPerm(selectedFile.id, userId, newPermission);
-            if (res && res.error) {
-                console.log(res.error);
-                return;
-            }
-            console.log("Permission updated");
-            setSharedUsers(prev => prev.map(user =>
-                user.id === userId ? { ...user, permission: newPermission } : user
-            ));
-        } catch (error) {
-            console.log("Update failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Removes a user from the shared list.
-     */
-    const handleDeletePermission = async (userId) => {
-        setLoading(true)
-        try {
-            let res = await permsService.deletePerm(selectedFile.id, userId);
-            if (res && res.error) {
-                showToast(res.error, 'error');
-                return;
-            }
-            console.log("Permission deleted");
-            setSharedUsers(prev => prev.filter(user => user.id !== userId));
-        } catch (error) {
-            console.log("Action failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
     const handleOpenEdit = async (file) => {
         setLoading(true)
         if (!file) return;
@@ -493,10 +393,6 @@ export const FileActions = (nav, fs) => {
         handleAddTextFile,
         handleSaveEdit,
         handleSearch,
-        openShare,
-        handleShare,
-        handleUpdatePermission,
-        handleDeletePermission,
         handleOpenEdit,
         handleStartMove,
     };

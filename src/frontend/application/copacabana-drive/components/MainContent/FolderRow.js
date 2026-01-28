@@ -56,7 +56,7 @@ function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRes
                     onDelete={() => onDelete(folder.id)}
                     onStar={() => onStar(folder)}
                     isStarred={folder.starred.includes(userId)}
-                    onShare={() => onShare(folder)}
+                    onShare={() => onShare(folder.id)}
                     onRestore={() => onRestore(folder.id)}
                     isTrashView={isTrashView}
                     onMove={() => onMove(folder)}

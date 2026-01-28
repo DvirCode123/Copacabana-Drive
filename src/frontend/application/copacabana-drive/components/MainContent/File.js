@@ -75,7 +75,7 @@ function File({ file, onRename, onDelete, onEdit, onStar, onShare, onDownload, o
                     onEdit={() => onEdit(file)}
                     onStar={() => onStar(file)}
                     isStarred={file.starred.includes(userId)}
-                    onShare={() => onShare(file)}
+                    onShare={() => onShare(file.id)}
                     onDownload={() => onDownload(file)}
                     onRestore={() => onRestore(file.id)}
                     isTrashView={isTrashView}

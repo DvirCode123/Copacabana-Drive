@@ -21,7 +21,7 @@ const EmptyState = ({ styles }) => (
  * MainContent Component
  * Renders the View: Folders and Files.
  */
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, onMove, filterType, setFilterType, sortOption, setSortOption}) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, onMove, filterType, setFilterType, sortOption, setSortOption, onShare}) {
     // Theme
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
@@ -60,7 +60,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                     onEdit={onEdit}
                     onEnter={onEnterFolder}
                     onStar={onStar}
-                    onShare={undefined}
+                    onShare={onShare}
                     onRestore={onRestore}
                     isTrashView={isTrashView}
                     onMove={onMove}
@@ -78,7 +78,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onDelete={onDelete}
                                 onEnter={onEnterFolder}
                                 onStar={onStar}
-                                onShare={undefined}
+                                onShare={onShare}
                                 onRestore={onRestore}
                                 isTrashView={isTrashView}
                                 onMove={onMove}
@@ -94,7 +94,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onRename={onRename}
                                 onDelete={onDelete}
                                 onStar={onStar}
-                                onShare={undefined}
+                                onShare={onShare}
                                 onDownload={onDownload}
                                 onRestore={onRestore}
                                 isTrashView={isTrashView}
