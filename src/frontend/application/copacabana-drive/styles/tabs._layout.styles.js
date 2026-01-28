@@ -10,9 +10,6 @@ export const getStyles = (theme) => StyleSheet.create({
         backgroundColor: theme.background,
         borderTopColor: theme.border,
         borderTopWidth: 0,
-        height: 70,
-        paddingBottom: 10,
-        paddingTop: 10,
         elevation: 0,
     },
     tab: {

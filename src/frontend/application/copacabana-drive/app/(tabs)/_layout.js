@@ -34,8 +34,8 @@ export default function TabsLayout() {
                     headerShown: false,
                     tabBarStyle: {
                         ...styles.tabBar,
-                        height: 70 + insets.bottom,
-                        paddingBottom: insets.bottom + 10,
+                        height: 60 + insets.bottom,
+                        paddingBottom: insets.bottom,
                     },
                     tabBarLabelStyle: styles.tabBarLabel,
                     tabBarActiveTintColor: theme.title,
