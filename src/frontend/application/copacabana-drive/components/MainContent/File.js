@@ -71,7 +71,7 @@ function File({ file, onRename, onDelete, onEdit, onStar, onShare, onDownload, o
                     type="file"
                     mimType={file.mimType}
                     onRename={() => onRename(file)}
-                    onDelete={() => onDelete(file.id)}
+                    onDelete={() => onDelete(file)}
                     onEdit={() => onEdit(file)}
                     onStar={() => onStar(file)}
                     isStarred={file.starred.includes(userId)}
