@@ -21,7 +21,7 @@ const EmptyState = ({ styles }) => (
  * MainContent Component
  * Renders the View: Folders and Files.
  */
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, filterType, setFilterType, sortOption, setSortOption}) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, onMove, filterType, setFilterType, sortOption, setSortOption}) {
     // Theme
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
@@ -63,7 +63,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                     onShare={undefined}
                     onRestore={onRestore}
                     isTrashView={isTrashView}
-                    onMove={undefined}
+                    onMove={onMove}
                 />
             )}
 
@@ -81,7 +81,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onShare={undefined}
                                 onRestore={onRestore}
                                 isTrashView={isTrashView}
-                                onMove={undefined}
+                                onMove={onMove}
                             />
                         </>
                     )}
@@ -98,7 +98,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onDownload={onDownload}
                                 onRestore={onRestore}
                                 isTrashView={isTrashView}
-                                onMove={undefined}
+                                onMove={onMove}
                                 onEdit={onEdit}
                                 onView={onView}
                             />

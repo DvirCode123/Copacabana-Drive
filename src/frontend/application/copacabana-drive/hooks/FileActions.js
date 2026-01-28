@@ -6,6 +6,7 @@ import { fileService } from '../services/fileService';
 import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
 import {useState} from "react";
+import {useRouter} from "expo-router";
 
 /**
  * Manage all file-related actions (CRUD, permissions, etc.).
@@ -17,6 +18,8 @@ export const FileActions = (nav, fs) => {
     // Destructure necessary values and functions from other hooks
     const { currentFolderId, setHeaderTitle } = nav;
     const { fetchData, setFiles, setFolders, setLoading } = fs;
+
+    const router = useRouter();
 
     /**
      * Renames a file or folder.
@@ -159,20 +162,25 @@ export const FileActions = (nav, fs) => {
     /**
      * Moves a file/folder to a new parent folder.
      */
-    const handleMove = async (fileToMove, targetFolderId) => {
+    const handleMove = async (fileToMoveId, targetFolderId, onSuccess) => {
         setLoading(true)
-         if (!fileToMove || !targetFolderId) {
+         if (!fileToMoveId || !targetFolderId) {
              console.log("Missing destination folder");
              return;
          }
          try {
-            let ans = await fileService.moveItem(fileToMove.id, targetFolderId);
+            let ans = await fileService.moveItem(fileToMoveId, targetFolderId);
             if (ans && ans.error) {
                 console.log(ans.error);
                 return;
             }
             console.log(`Moved successfully`);
-            fetchData();
+
+             if (onSuccess) {
+                 onSuccess();
+             } else {
+                 router.replace('/');
+             }
          } catch (error) {
             console.log("Failed to move item");
          } finally {
@@ -460,6 +468,17 @@ export const FileActions = (nav, fs) => {
         return false;
     };
 
+    const handleStartMove = (file) => {
+        router.push({
+            pathname: "/move",
+            params: {
+                movingFileId: file.id,
+                movingFileName: file.fileName,
+                movingFileParentId: currentFolderId
+            }
+        });
+    };
+
 
     return {
         createFile,
@@ -478,5 +497,6 @@ export const FileActions = (nav, fs) => {
         handleUpdatePermission,
         handleDeletePermission,
         handleOpenEdit,
+        handleStartMove,
     };
 };

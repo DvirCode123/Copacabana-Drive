@@ -1,10 +1,10 @@
 import {View} from "react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import {useFocusEffect, useRouter} from 'expo-router';
 
 import MainContent from './MainContent/MainContent';
 import { useTheme } from "../hooks/ThemeContext";
-import {useEffect, useMemo} from "react";
+import {useCallback, useEffect, useMemo} from "react";
 import { getStyles } from "../styles/FileBrowser.styles";
 
 import { useNavigation } from '../hooks/useNavigation';
@@ -49,6 +49,12 @@ const FileBrowser = ({folderId, folderName}) => {
     const canAddFiles = !isTrashView && !isRecentView && !isSharedView;
 
     const viewer = useFileViewer(fs.setLoading);
+
+    useFocusEffect(
+        useCallback(() => {
+            fs.fetchData();
+        }, [folderId])
+    );
 
     const openRenameModal = (item) => {
         showModal({
@@ -108,6 +114,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     onEdit={viewer.handleOpenEdit}
                     onView={viewer.handleOpenView}
                     //onShare={actions.openShare}
+                    onMove={actions.handleStartMove}
 
                     // Logic Actions
                     onDelete={openDeleteModal}

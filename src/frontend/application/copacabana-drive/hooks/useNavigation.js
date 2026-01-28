@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { fileService } from "../services/fileService";
+import folder from "../components/MainContent/Folder";
 
 const iconAssets = {
     "house-fill": require("../assets/icons/house-door-fill.png"),
@@ -106,13 +107,36 @@ export const useNavigation = (propFolderId) => {
         }
     }
 
+    const enterMoveFolder = (folderId, movingFileId, movingFileName, movingFileParentId) => {
+        const pathname = (folderId === "0" || !folderId) ? "/move" : `/move/${folderId}`;
+
+        router.push({
+            pathname: pathname,
+            params: {
+                movingFileId,
+                movingFileName,
+                movingFileParentId
+            }
+        });
+    }
+
+    const exitFolder = () => {
+        if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.dismiss();
+        }
+    };
+
     return {
         currentFolderId,
         headerTitle,
         headerIcon,
         enterFolder,
         filterFiles,
-        setHeaderTitle
+        setHeaderTitle,
+        enterMoveFolder,
+        exitFolder
     }
 
 }
