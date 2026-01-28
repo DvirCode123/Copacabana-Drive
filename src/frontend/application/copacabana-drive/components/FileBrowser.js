@@ -4,13 +4,14 @@ import {useFocusEffect, useRouter} from 'expo-router';
 
 import MainContent from './MainContent/MainContent';
 import { useTheme } from "../hooks/ThemeContext";
-import {useCallback, useMemo} from "react";
+import {useCallback, useEffect, useMemo} from "react";
 import { getStyles } from "../styles/FileBrowser.styles";
 
 import { useNavigation } from '../hooks/useNavigation';
 import { FileSystemContext } from '../hooks/FileSystemContext';
 import { FileActions } from '../hooks/FileActions';
 import { TopbarProvider } from "../hooks/useTopbar";
+import { useTopbar } from '../hooks/useTopbar';
 
 import FileActionModal from "./FileActionModal";
 import { useFileModal } from "../hooks/useFileModal";
@@ -87,9 +88,14 @@ const FileBrowser = ({folderId, folderName}) => {
         });
     };
 
+    const { searchTerm } = useTopbar();
+
+    useEffect(() => {
+        actions.handleSearch(searchTerm);
+    }, [searchTerm]);
+
     return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
-        <TopbarProvider onSearch={actions.handleSearch}>
             <View style={[styles.container, { paddingBottom: insets.bottom }]}>
                 <MainContent
                     loc = {folderName}
@@ -97,6 +103,11 @@ const FileBrowser = ({folderId, folderName}) => {
                     files={fs.files}
                     isTrashView={isTrashView}
                     onEnterFolder={nav.enterFolder}
+
+                    filterType={fs.filterType}
+                    setFilterType={fs.setFilterType}
+                    sortOption={fs.sortOption}
+                    setSortOption={fs.setSortOption}
 
                     // UI Actions
                     onRename={openRenameModal}
@@ -112,7 +123,6 @@ const FileBrowser = ({folderId, folderName}) => {
                     onRestore={actions.handleRestore}
                 />
             </View>
-        </TopbarProvider>
 
         {canAddFiles && (
             <AddFab

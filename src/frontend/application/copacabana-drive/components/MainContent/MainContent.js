@@ -2,6 +2,7 @@ import React, {useMemo, useState} from "react";
 import FolderList from "./FolderList";
 import FileList from "./FileList";
 import ListView from "./ListView";
+import FilterBar from "./FilterBar";
 import {View, Text, ScrollView} from 'react-native'
 import { getStyles } from "../../styles/MainContent.styles";
 import { useTheme } from "../../hooks/ThemeContext";
@@ -20,7 +21,7 @@ const EmptyState = ({ styles }) => (
  * MainContent Component
  * Renders the View: Folders and Files.
  */
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, onMove}) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename, onView, onMove, filterType, setFilterType, sortOption, setSortOption}) {
     // Theme
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
@@ -34,7 +35,19 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
     const isEmpty = !hasFolders && !hasFiles;
 
     return (
-        <ScrollView style={styles.container} contentContainerStyle={styles.mainContent}>
+        <View style={{ flex: 1 }}>
+        <ScrollView style={styles.container} contentContainerStyle={styles.mainContent} showsVerticalScrollIndicator={false}>
+            {!isEmpty && (
+                <FilterBar
+                    filterType={filterType}
+                    setFilterType={setFilterType}
+                    sortOption={sortOption}
+                    setSortOption={setSortOption}
+                    viewMode={viewMode}
+                    setViewMode={setViewMode}
+                />
+            )}
+
             {isEmpty && <EmptyState styles={styles} />}
 
             {!isEmpty && viewMode === 'list' && (
@@ -95,6 +108,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
             )}
 
         </ScrollView>
+        </View>
     )
 }
 
