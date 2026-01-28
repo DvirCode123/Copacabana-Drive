@@ -39,6 +39,11 @@ const FileBrowser = ({folderId, folderName}) => {
     const actions = FileActions(nav, fs);
     const { isVisible, modalConfig, showModal, closeModal } = useFileModal();
 
+    const isTrashView = nav.currentFolderId === 'trash';
+    const isRecentView = nav.currentFolderId === 'recent';
+    const isSharedView = nav.currentFolderId === 'shared';
+    const canAddFiles = !isTrashView && !isRecentView && !isSharedView;
+
     const openRenameModal = (item) => {
         showModal({
             type: 'input',
@@ -79,7 +84,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     loc = {folderName}
                     folders={fs.folders}
                     files={fs.files}
-                    isTrashView={nav.path === 'trash'}
+                    isTrashView={isTrashView}
                     onEnterFolder={nav.enterFolder}
 
                     // UI Actions
@@ -89,7 +94,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     //onShare={actions.openShare}
 
                     // Logic Actions
-                    onDelete={actions.handleDelete}
+                    onDelete={openDeleteModal}
                     onStar={actions.toggleStar}
                     onDownload={actions.handleDownload}
                     onRestore={actions.handleRestore}
@@ -97,10 +102,9 @@ const FileBrowser = ({folderId, folderName}) => {
             </View>
         </TopbarProvider>
 
-        {nav.path !== 'trash' && (
+        {canAddFiles && (
             <AddFab
                 onCreateFolder={openCreateFolderModal}
-                //onCreateFile={actions.handleCreateFile}
                 onUpload={actions.createFile}
             />
         )}
