@@ -20,7 +20,7 @@ const EmptyState = ({ styles }) => (
  * MainContent Component
  * Renders the View: Folders and Files.
  */
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit}) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onEdit, onRename}) {
     // Theme
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
@@ -41,7 +41,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                 <ListView
                     folders={folders}
                     files={files}
-                    onRename={undefined}
+                    onRename={onRename}
                     onDelete={onDelete}
                     onDownload={onDownload}
                     onEdit={onEdit}
@@ -62,7 +62,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                             <Text style={styles.sectionTitle}>Folders</Text>
                             <FolderList
                                 folders={folders}
-                                onRename={undefined}
+                                onRename={onRename}
                                 onDelete={onDelete}
                                 onEnter={onEnterFolder}
                                 onStar={onStar}
@@ -79,7 +79,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                             <Text style={styles.sectionTitle}>Files</Text>
                             <FileList
                                 files={files}
-                                onRename={undefined}
+                                onRename={onRename}
                                 onDelete={onDelete}
                                 onStar={onStar}
                                 onShare={undefined}

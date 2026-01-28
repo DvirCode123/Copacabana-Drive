@@ -14,7 +14,11 @@ export const iconAssets = {
     "file-generic": require("../assets/icons/file-earmark-fill.png"),
     "download": require("../assets/icons/download.png"),
     "pencil-fill": require("../assets/icons/pencil-fill.png"),
-    "arrow-counterclockwise": require("../assets/icons/arrow-counterclockwise.png")
+    "arrow-counterclockwise": require("../assets/icons/arrow-counterclockwise.png"),
+    "plus": require("../assets/icons/plus-lg.png"),
+    "folder-add": require("../assets/icons/folder-plus.png"),
+    "file-add": require("../assets/icons/file-earmark-plus.png"),
+    "upload": require("../assets/icons/upload.png")
 }
 
 export const getIcon = (name) => {

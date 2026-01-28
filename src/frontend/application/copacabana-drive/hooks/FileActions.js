@@ -1,3 +1,7 @@
+import * as DocumentPicker from 'expo-document-picker';
+import * as FileSystem from 'expo-file-system/legacy';
+import { Platform } from 'react-native';
+
 import { fileService } from '../services/fileService';
 import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
@@ -6,24 +10,12 @@ import { userService } from '../services/userService';
  * Manage all file-related actions (CRUD, permissions, etc.).
  * @param {*} nav - Navigation context
  * @param {*} fs  - FileSystem context
- * @returns 
+ * @returns
  */
 export const FileActions = (nav, fs) => {
     // Destructure necessary values and functions from other hooks
     const { currentFolderId, setHeaderTitle } = nav;
     const { fetchData, setFiles, setFolders, setLoading } = fs;
-
-    /**
-     * Helper to convert file object to Base64 string.
-     */
-    const convertToBase64 = (file) => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = (error) => reject(error);
-        });
-    };
 
     /**
      * Renames a file or folder.
@@ -95,23 +87,57 @@ export const FileActions = (nav, fs) => {
         }
     };
 
+
+    /**
+     * Read file as base64 string for uploading to the server.s
+     * @param uri
+     * @returns {Promise<string>}
+     */
+    const readFileAsBase64 = async (uri) => {
+        try {
+            const base64 = await FileSystem.readAsStringAsync(uri, {
+                encoding: 'base64',
+            });
+            return base64;
+        } catch (error) {
+            console.error("Error reading file:", error);
+            throw error;
+        }
+    };
+
     /**
      * Uploads a file to the current path.
      */
-    const createFile = async (fileObject) => {
-        setLoading(true)
-        if (!fileObject) return;
-
-        const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
-
-        setUploadingFileName(fileObject.name);
-
+    const createFile = async () => {
         try {
-            const base64Data = await convertToBase64(fileObject);
+            const result = await DocumentPicker.getDocumentAsync({
+                type: "*/*",
+                copyToCacheDirectory: true,
+                multiple: false
+            });
+
+            if (result.canceled) return;
+
+            setLoading(true);
+            const file = result.assets[0];
+
+            if (!file.uri) {
+                console.error("File URI is missing");
+                setLoading(false);
+                return;
+            }
+
+            const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
+
+            const base64Content = await readFileAsBase64(file.uri);
+
+            const mimeType = file.mimeType || 'application/octet-stream';
+            const fileDataUrl = `data:${mimeType};base64,${base64Content}`;
+
             let ans = await fileService.uploadFile(
-                fileObject.name,
-                base64Data,
-                fileObject.type,
+                file.name,
+                fileDataUrl,
+                mimeType,
                 targetPath
             );
 
@@ -120,14 +146,12 @@ export const FileActions = (nav, fs) => {
                 return;
             }
 
-            console.log(`File "${fileObject.name}" uploaded successfully!`);
+            console.log(`File "${file.name}" uploaded successfully!`);
             fetchData();
         } catch (error) {
             console.error("Upload failed:", error);
-            console.log("Failed to upload file");
         } finally {
-            setUploadingFileName(null);
-            setLoading(false)
+            setLoading(false);
         }
     };
 
@@ -202,11 +226,11 @@ export const FileActions = (nav, fs) => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            
+
             if (link.href.startsWith('blob:')) {
                 window.URL.revokeObjectURL(link.href);
             }
-            
+
             console.log("Download started");
         } catch (error) {
             console.error("Download failed:", error);
@@ -270,7 +294,7 @@ export const FileActions = (nav, fs) => {
                 return;
             }
             console.log("File saved successfully");
-            fetchData(); 
+            fetchData();
         } catch (error) {
             console.log("Failed to save file");
         } finally {
@@ -280,11 +304,11 @@ export const FileActions = (nav, fs) => {
 
     /**
      * Performs a search and updates the file list.
-     */ 
+     */
     const handleSearch = async (query) => {
         setLoading(true)
         if (!query.trim()) {
-            fetchData(); 
+            fetchData();
             return;
         }
         try {
@@ -315,7 +339,7 @@ export const FileActions = (nav, fs) => {
     const openShare = async (file) => {
         setLoading(true)
         setSelectedFile(file);
-        
+
         try {
             let perms = await permsService.getFilePerms(file.id);
             if (perms && perms.error) {
@@ -323,7 +347,7 @@ export const FileActions = (nav, fs) => {
                 setSharedUsers([]);
                 return;
             }
-            
+
             perms = perms.sort((a, b) => (a.role === 'OWNER' ? -1 : 1));
 
             let users = [];
@@ -358,7 +382,7 @@ export const FileActions = (nav, fs) => {
                 return;
             }
             console.log(`Shared with ${userName}`);
-            openShare(selectedFile); 
+            openShare(selectedFile);
         } catch (error) {
             console.log("Sharing failed");
         } finally {
@@ -378,7 +402,7 @@ export const FileActions = (nav, fs) => {
                 return;
             }
             console.log("Permission updated");
-            setSharedUsers(prev => prev.map(user => 
+            setSharedUsers(prev => prev.map(user =>
                 user.id === userId ? { ...user, permission: newPermission } : user
             ));
         } catch (error) {
@@ -426,7 +450,7 @@ export const FileActions = (nav, fs) => {
     const isImage = (type) => {
         if (!type) return false;
         const lowerType = type.toLowerCase();
-        
+
         const supportedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
         if (supportedExtensions.includes(lowerType)) return true;
 

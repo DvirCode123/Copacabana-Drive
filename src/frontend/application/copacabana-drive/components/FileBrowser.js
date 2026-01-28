@@ -12,6 +12,11 @@ import { FileSystemContext } from '../hooks/FileSystemContext';
 import { FileActions } from '../hooks/FileActions';
 import { TopbarProvider } from "../hooks/useTopbar";
 
+import FileActionModal from "./FileActionModal";
+import { useFileModal } from "../hooks/useFileModal";
+
+import AddFab from "./MainContent/AddFab";
+
 /**
  * FileBrowser Component
  * The main container for browsing files and folders.
@@ -31,6 +36,39 @@ const FileBrowser = ({folderId, folderName}) => {
     const nav = useNavigation(folderId)
     const fs = FileSystemContext(folderId, router); 
     const actions = FileActions(nav, fs);
+    const { isVisible, modalConfig, showModal, closeModal } = useFileModal();
+
+    const openRenameModal = (item) => {
+        showModal({
+            type: 'input',
+            title: 'Rename Item',
+            defaultValue: item.fileName,
+            placeholder: 'Enter new name',
+            confirmText: 'Save',
+            onConfirm: (newName) => actions.handleRename(item.id, newName)
+        });
+    };
+
+    const openDeleteModal = (item) => {
+        showModal({
+            type: 'confirmation',
+            title: 'Delete Item?',
+            message: `Are you sure you want to delete "${item.fileName}"?`,
+            confirmText: 'Delete',
+            confirmColor: '#ff4444',
+            onConfirm: () => actions.handleDelete(item.id)
+        });
+    };
+
+    const openCreateFolderModal = () => {
+        showModal({
+            type: 'input',
+            title: 'New Folder',
+            placeholder: 'Untitled folder',
+            confirmText: 'Create',
+            onConfirm: (name) => actions.createFolder(name)
+        });
+    };
 
     return (
     <View style={{ flex: 1, backgroundColor: theme.background }}>
@@ -44,6 +82,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     onEnterFolder={nav.enterFolder}
 
                     // UI Actions
+                    onRename={openRenameModal}
                     //onEdit={actions.handleOpenEdit}
                     //onView={actions.handleOpenView}
                     //onShare={actions.openShare}
@@ -56,6 +95,21 @@ const FileBrowser = ({folderId, folderName}) => {
                 />
             </View>
         </TopbarProvider>
+
+        {nav.path !== 'trash' && (
+            <AddFab
+                onCreateFolder={openCreateFolderModal}
+                //onCreateFile={actions.handleCreateFile}
+                onUpload={actions.createFile}
+            />
+        )}
+
+        <FileActionModal
+            isVisible={isVisible}
+            config={modalConfig}
+            onClose={closeModal}
+        />
+
     </View>
     )
 };
