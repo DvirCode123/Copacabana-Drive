@@ -1,0 +1,137 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+    userRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: 15,
+        width: '100%',
+    },
+    userInfoContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flex: 1,
+        marginRight: 10,
+    },
+    avatar: {
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        backgroundColor: '#eee',
+    },
+    textContainer: {
+        marginLeft: 12,
+        flex: 1,
+    },
+    fullName: {
+        fontSize: 14,
+        fontWeight: '700',
+        color: '#212529',
+    },
+    userName: {
+        fontSize: 12,
+        color: '#6c757d',
+    },
+    permissionBtn: {
+        paddingVertical: 6,
+        paddingHorizontal: 10,
+        borderRadius: 6,
+        borderWidth: 1,
+        borderColor: '#ced4da',
+        backgroundColor: '#fff',
+    },
+    permissionText: {
+        fontSize: 13,
+        color: '#495057',
+    },
+    listWrapper: {
+        marginTop: 20,
+        width: '100%',
+    },
+    listLabel: {
+        fontSize: 12,
+        fontWeight: '700',
+        color: '#6c757d',
+        marginBottom: 12,
+        textTransform: 'uppercase',
+    },
+    scrollContainer: {
+        maxHeight: 250,
+    },
+    inputGroup: {
+        flexDirection: 'row',
+        backgroundColor: '#fff',
+        borderRadius: 8,
+        elevation: 3,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        marginBottom: 20,
+        overflow: 'hidden',
+    },
+    input: {
+        flex: 1,
+        paddingHorizontal: 15,
+        paddingVertical: 12,
+        fontSize: 15,
+        color: '#212529',
+    },
+    shareButton: {
+        backgroundColor: '#0d6efd', 
+        paddingHorizontal: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    shareButtonText: {
+        color: '#fff',
+        fontWeight: '600',
+        fontSize: 14,
+    },
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.2)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    dropdownMenu: {
+        width: '85%', 
+        backgroundColor: '#ffffff',
+        borderRadius: 12,
+        paddingVertical: 10,
+        elevation: 10, 
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 5 },
+        shadowOpacity: 0.25,
+        shadowRadius: 10,
+        position: 'absolute',
+        zIndex: 1000,
+    },
+    dropdownItem: {
+        paddingVertical: 15,
+        paddingHorizontal: 20,
+        borderBottomWidth: 0.5, 
+        borderBottomColor: '#f1f3f5',
+    },
+    itemText: {
+        fontSize: 16,
+        color: '#212529',
+        textAlign: 'center',
+    },
+    divider: {
+        height: 8,
+        backgroundColor: '#f8f9fa',
+        marginVertical: 5,
+    },
+    textDanger: {
+        fontSize: 16,
+        color: '#dc3545',
+        fontWeight: '600',
+    },
+    textPrimary: {
+        fontSize: 16,
+        color: '#0d6efd',
+        fontWeight: '600',
+    },
+});

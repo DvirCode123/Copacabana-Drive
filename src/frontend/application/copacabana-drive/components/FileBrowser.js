@@ -96,7 +96,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     onRename={openRenameModal}
                     onEdit={viewer.handleOpenEdit}
                     onView={viewer.handleOpenView}
-                    //onShare={actions.openShare}
+                    onShare={nav.enterPerms}
 
                     // Logic Actions
                     onDelete={openDeleteModal}

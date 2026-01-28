@@ -39,7 +39,7 @@ function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestor
                     onDelete={() => onDelete(folder.id)}
                     onStar={() => onStar(folder)}
                     isStarred={folder.starred && folder.starred.includes(userId)}
-                    onShare={() => onShare(folder)}
+                    onShare={() => onShare(folder.id)}
                     onRestore={() => onRestore(folder.id)}
                     isTrashView={isTrashView}
                     onMove={() => onMove(folder)}

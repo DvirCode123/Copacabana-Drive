@@ -106,13 +106,24 @@ export const useNavigation = (propFolderId) => {
         }
     }
 
+    const enterPerms=(fileId) => {
+        console.log("nav:", fileId)
+        router.push({
+            pathname: `/(tabs)/permissions`,
+            params: {
+                fileId: fileId
+            }
+        })
+    }
+
     return {
         currentFolderId,
         headerTitle,
         headerIcon,
         enterFolder,
         filterFiles,
-        setHeaderTitle
+        setHeaderTitle,
+        enterPerms
     }
 
 }
