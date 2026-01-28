@@ -1,5 +1,6 @@
 import React, { useState, createContext, useEffect, useContext } from 'react';
 import { useRouter } from "expo-router";
+import { useAuth } from "./AuthContext";
 import userService from "../services/userService";
 
 /**
@@ -20,6 +21,7 @@ export const useTopbar = () => useContext(TopbarContext);
 export const TopbarProvider = ({children, onSearch}) => {
     // Router instance for page navigation.
     const router = useRouter();
+    const { signOut } = useAuth();
 
     // State for storing the search term.
     const [searchTerm, setSearchTerm] = useState('');
@@ -49,8 +51,8 @@ export const TopbarProvider = ({children, onSearch}) => {
     }, [])
 
     // logout function
-    const handleLogout = () => {
-        userService.logout();
+    const handleLogout = async () => {
+        await userService.logout();
     }
 
     // function to handle search input change
@@ -73,10 +75,9 @@ export const TopbarProvider = ({children, onSearch}) => {
     }
 
     // function to confirm logout action and redirect to login page
-    const confirmLogout = () => {
-        handleLogout();
+    const confirmLogout = async () => {
+        await signOut();
         onCloseLogout();
-        router.replace('/login');
     }
 
     return (
