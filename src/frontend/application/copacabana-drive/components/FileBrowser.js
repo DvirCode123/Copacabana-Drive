@@ -16,6 +16,7 @@ import FileActionModal from "./FileActionModal";
 import { useFileModal } from "../hooks/useFileModal";
 
 import AddFab from "./MainContent/AddFab";
+import LoadingOverlay from "./LoadingOverlay";
 
 /**
  * FileBrowser Component
@@ -109,6 +110,8 @@ const FileBrowser = ({folderId, folderName}) => {
             config={modalConfig}
             onClose={closeModal}
         />
+
+        <LoadingOverlay isVisible={fs.loading} />
 
     </View>
     )
