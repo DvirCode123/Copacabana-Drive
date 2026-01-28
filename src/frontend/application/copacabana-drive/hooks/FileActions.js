@@ -48,11 +48,14 @@ export const FileActions = (nav, fs) => {
      * Deletes a file or folder (moves to trash).
      */
     const handleDelete = async (id) => {
-        setLoading(true)
-        if (!id) return;
 
         try {
+            setLoading(true)
+             console.log(id)
+            if (!id) return;
+            console.log("what")
             let ans = await fileService.deleteFile(id);
+            console.log(ans)
             if (ans && ans.error) {
                 console.log(ans.error);
                 return;

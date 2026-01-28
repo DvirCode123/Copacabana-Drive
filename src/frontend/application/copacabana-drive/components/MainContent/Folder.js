@@ -36,7 +36,7 @@ function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestor
                 <ActionMenu
                     type="folder"
                     onRename={() => onRename(folder)}
-                    onDelete={() => onDelete(folder.id)}
+                    onDelete={() => onDelete(folder)}
                     onStar={() => onStar(folder)}
                     isStarred={folder.starred && folder.starred.includes(userId)}
                     onShare={() => onShare(folder)}

@@ -53,7 +53,7 @@ function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRes
                 <ActionMenu
                     type="folder"
                     onRename={() => onRename(folder)}
-                    onDelete={() => onDelete(folder.id)}
+                    onDelete={() => onDelete(folder)}
                     onStar={() => onStar(folder)}
                     isStarred={folder.starred.includes(userId)}
                     onShare={() => onShare(folder)}
