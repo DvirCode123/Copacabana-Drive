@@ -14,9 +14,11 @@ import { TopbarProvider } from "../hooks/useTopbar";
 
 import FileActionModal from "./FileActionModal";
 import { useFileModal } from "../hooks/useFileModal";
+import { useFileViewer } from "../hooks/useFileViewer";
 
 import AddFab from "./MainContent/AddFab";
 import LoadingOverlay from "./LoadingOverlay";
+import TextFileModal from "./TextFileModal";
 
 /**
  * FileBrowser Component
@@ -43,6 +45,8 @@ const FileBrowser = ({folderId, folderName}) => {
     const isRecentView = nav.currentFolderId === 'recent';
     const isSharedView = nav.currentFolderId === 'shared';
     const canAddFiles = !isTrashView && !isRecentView && !isSharedView;
+
+    const viewer = useFileViewer(fs.setLoading);
 
     const openRenameModal = (item) => {
         showModal({
@@ -89,8 +93,8 @@ const FileBrowser = ({folderId, folderName}) => {
 
                     // UI Actions
                     onRename={openRenameModal}
-                    //onEdit={actions.handleOpenEdit}
-                    //onView={actions.handleOpenView}
+                    onEdit={viewer.handleOpenEdit}
+                    onView={viewer.handleOpenView}
                     //onShare={actions.openShare}
 
                     // Logic Actions
@@ -113,6 +117,15 @@ const FileBrowser = ({folderId, folderName}) => {
             isVisible={isVisible}
             config={modalConfig}
             onClose={closeModal}
+        />
+
+        <TextFileModal
+            isVisible={viewer.viewMode === 'text-view' || viewer.viewMode === 'text-edit'}
+            file={viewer.selectedFile}
+            mode={viewer.viewMode === 'text-edit' ? 'edit' : 'view'}
+            onClose={viewer.closeViewer}
+            onSave={actions.handleSaveEdit}
+            onSwitchToEdit={viewer.switchToEdit}
         />
 
         <LoadingOverlay isVisible={fs.loading} />
