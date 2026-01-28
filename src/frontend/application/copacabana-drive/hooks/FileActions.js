@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { fileService } from '../services/fileService';
 import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
+import {useState} from "react";
 
 /**
  * Manage all file-related actions (CRUD, permissions, etc.).
@@ -460,28 +461,6 @@ export const FileActions = (nav, fs) => {
     };
 
 
-    const handleOpenView = async (file) => {
-        setLoading(true)
-
-        if (!file) return;
-        try {
-            const fullFile = await fileService.getFile(file.id);
-            if (!fullFile) throw new Error("File not found");
-            setSelectedFile(fullFile);
-
-            if (fullFile.mimType === 'txt') {
-            } else if (isImage(fullFile.mimType)) {
-            } else {
-                console.log("Preview not available for this file type");
-            }
-        } catch (error) {
-            console.error(error);
-            console.log("Failed to open file");
-        } finally {
-            setLoading(false)
-        }
-    };
-
     return {
         createFile,
         createFolder,
@@ -499,6 +478,5 @@ export const FileActions = (nav, fs) => {
         handleUpdatePermission,
         handleDeletePermission,
         handleOpenEdit,
-        handleOpenView
     };
 };

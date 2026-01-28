@@ -62,6 +62,23 @@ export default function TabsLayout() {
                             />
                         )
                     }} />
+
+                    <Tabs.Screen
+                        name="recent"
+                        options={{
+                            href: null,
+                            headerShown: false
+                        }}
+                    />
+
+                    <Tabs.Screen
+                        name="trash"
+                        options={{
+                            href: null,
+                            headerShown: false
+                        }}
+                    />
+
                 </Tabs>
             </SafeAreaView>
         </TopbarProvider>

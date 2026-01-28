@@ -14,9 +14,12 @@ import { TopbarProvider } from "../hooks/useTopbar";
 
 import FileActionModal from "./FileActionModal";
 import { useFileModal } from "../hooks/useFileModal";
+import { useFileViewer } from "../hooks/useFileViewer";
 
 import AddFab from "./MainContent/AddFab";
 import LoadingOverlay from "./LoadingOverlay";
+import TextFileModal from "./TextFileModal";
+import ImageFileModal from "./ImageFileModal";
 
 /**
  * FileBrowser Component
@@ -38,6 +41,13 @@ const FileBrowser = ({folderId, folderName}) => {
     const fs = FileSystemContext(folderId, router); 
     const actions = FileActions(nav, fs);
     const { isVisible, modalConfig, showModal, closeModal } = useFileModal();
+
+    const isTrashView = nav.currentFolderId === 'trash';
+    const isRecentView = nav.currentFolderId === 'recent';
+    const isSharedView = nav.currentFolderId === 'shared';
+    const canAddFiles = !isTrashView && !isRecentView && !isSharedView;
+
+    const viewer = useFileViewer(fs.setLoading);
 
     const openRenameModal = (item) => {
         showModal({
@@ -79,17 +89,17 @@ const FileBrowser = ({folderId, folderName}) => {
                     loc = {folderName}
                     folders={fs.folders}
                     files={fs.files}
-                    isTrashView={nav.path === 'trash'}
+                    isTrashView={isTrashView}
                     onEnterFolder={nav.enterFolder}
 
                     // UI Actions
                     onRename={openRenameModal}
-                    //onEdit={actions.handleOpenEdit}
-                    //onView={actions.handleOpenView}
+                    onEdit={viewer.handleOpenEdit}
+                    onView={viewer.handleOpenView}
                     //onShare={actions.openShare}
 
                     // Logic Actions
-                    onDelete={actions.handleDelete}
+                    onDelete={openDeleteModal}
                     onStar={actions.toggleStar}
                     onDownload={actions.handleDownload}
                     onRestore={actions.handleRestore}
@@ -97,10 +107,9 @@ const FileBrowser = ({folderId, folderName}) => {
             </View>
         </TopbarProvider>
 
-        {nav.path !== 'trash' && (
+        {canAddFiles && (
             <AddFab
                 onCreateFolder={openCreateFolderModal}
-                //onCreateFile={actions.handleCreateFile}
                 onUpload={actions.createFile}
             />
         )}
@@ -109,6 +118,21 @@ const FileBrowser = ({folderId, folderName}) => {
             isVisible={isVisible}
             config={modalConfig}
             onClose={closeModal}
+        />
+
+        <TextFileModal
+            isVisible={viewer.viewMode === 'text-view' || viewer.viewMode === 'text-edit'}
+            file={viewer.selectedFile}
+            mode={viewer.viewMode === 'text-edit' ? 'edit' : 'view'}
+            onClose={viewer.closeViewer}
+            onSave={actions.handleSaveEdit}
+            onSwitchToEdit={viewer.switchToEdit}
+        />
+
+        <ImageFileModal
+            isVisible={viewer.viewMode === 'image'}
+            file={viewer.selectedFile}
+            onClose={viewer.closeViewer}
         />
 
         <LoadingOverlay isVisible={fs.loading} />

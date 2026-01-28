@@ -17,6 +17,8 @@ import { useSidebar } from "../hooks/useSidebar";
 import { useNavigation } from "../hooks/useNavigation";
 import { getStyles } from "../styles/Sidebar.styles";
 
+import { usePathname } from 'expo-router';
+
 // Width for the sidebar in percentage of the screen width
 const { width } = Dimensions.get('window');
 const SIDEBAR_WIDTH = width * 0.75;
@@ -31,6 +33,8 @@ const SIDEBAR_WIDTH = width * 0.75;
 const Sidebar = ({isOpen, onClose}) => {
     const { theme, isDarkMode, toggleTheme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
+
+    const pathname = usePathname();
 
     // Get the logo color image source
     const logoColor = require('../assets/logo_color.png');
@@ -49,7 +53,18 @@ const Sidebar = ({isOpen, onClose}) => {
     };
 
     // Check if the current active tab is recent or trash and set the active item to recent or trash respectively
-    const currentActiveItem = ['recent', 'trash'].includes(currentFolderId) ? currentFolderId : 'home';
+    let currentActiveItem = 'home';
+    if (pathname.includes('recent')) {
+        currentActiveItem = 'recent';
+    } else if (pathname.includes('trash')) {
+        currentActiveItem = 'trash';
+    } else if (pathname.includes('starred')) {
+        currentActiveItem = 'starred';
+    } else if (pathname.includes('shared')) {
+        currentActiveItem = 'shared';
+    } else if (pathname.includes('home') || pathname === '/') {
+        currentActiveItem = 'home';
+    }
 
     // Animation for the sidebar
     const slideAnim = useRef(new Animated.Value(-SIDEBAR_WIDTH)).current;
@@ -109,7 +124,7 @@ const Sidebar = ({isOpen, onClose}) => {
 
                     <SidebarItem
                         id="home"
-                        label="Home"
+                        label="My Files"
                         iconName="house-fill"
                         isActive={currentActiveItem === 'home'}
                         onPress={() => onMenuItemPress('home')}
