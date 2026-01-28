@@ -22,7 +22,7 @@ export const userService = {
         const response = await apiRequest('/tokens', 'POST', data);
 
         if (response && response.token) {
-            authService.setToken(response.token);
+            await authService.setToken(response.token);
         }
 
         return response;
@@ -72,8 +72,8 @@ export const userService = {
      * Logs out the current user.
      * Clears the token from storage and redirects to the login page.
      */
-    logout: () => {
-        authService.logout();
+    logout: async () => {
+        await authService.logout();
     }
 };
 

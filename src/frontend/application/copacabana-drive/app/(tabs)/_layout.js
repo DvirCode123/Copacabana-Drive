@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router'
 import { getStyles } from '../../styles/tabs._layout.styles'
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import { useTheme } from '../../hooks/ThemeContext';
 import TabIcon from '../../components/TabIcon';
 import Topbar from '../../components/Topbar';
@@ -15,19 +15,28 @@ import StarOutline from '../../assets/icons/star.png';
 import PeopleFill from '../../assets/icons/people-fill.png';
 import PeopleOutline from '../../assets/icons/people.png';
 import {useMemo} from "react";
+import {View} from "react-native";
 
 export default function TabsLayout() {
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
+    const insets = useSafeAreaInsets();
+
 
     return (
         <TopbarProvider>
-            <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }} edges={['top']}>
-                <Topbar/>
+            <View style={{ flex: 1, backgroundColor: theme.background }}>
+                <View style={{ paddingTop: insets.top }}>
+                    <Topbar/>
+                </View>
 
                 <Tabs screenOptions={{
                     headerShown: false,
-                    tabBarStyle: styles.tabBar,
+                    tabBarStyle: {
+                        ...styles.tabBar,
+                        height: 70 + insets.bottom,
+                        paddingBottom: insets.bottom + 10,
+                    },
                     tabBarLabelStyle: styles.tabBarLabel,
                     tabBarActiveTintColor: theme.title,
                     tabBarInactiveTintColor: theme.secondary
@@ -80,7 +89,7 @@ export default function TabsLayout() {
                     />
 
                 </Tabs>
-            </SafeAreaView>
+            </View>
         </TopbarProvider>
     )
 }

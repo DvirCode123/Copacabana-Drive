@@ -83,7 +83,7 @@ export const getStyles = (theme) => StyleSheet.create({
     confirmBtn: {
         backgroundColor: theme.primary,
         height: 50,
-        borderRadius: 25,
+        borderRadius: 12,
         justifyContent: 'center',
         alignItems: 'center',
         flexDirection: 'row',
