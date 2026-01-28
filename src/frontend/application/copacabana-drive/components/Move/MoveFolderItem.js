@@ -26,7 +26,7 @@ const MoveFolderItem = ({ folder, onNavigate, movingFileId, movingFileName, movi
             </View>
             <Image
                 source={getIcon("arrow-back")}
-                style={{width: 14, height: 14, tintColor: theme.border, transform: [{rotate: '180deg'}]}}
+                style={{width: 14, height: 14, tintColor: theme.primary, transform: [{rotate: '180deg'}]}}
             />
         </TouchableOpacity>
     );

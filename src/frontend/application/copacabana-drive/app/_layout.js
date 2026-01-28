@@ -17,7 +17,10 @@ const AppNavigator = () => {
         const inAuthGroup = segments[0] === '(tabs)';
 
         if (isAuthenticated && !inAuthGroup) {
-            router.replace('/(tabs)/home');
+            const isModalPath = segments[0] === 'move' || segments[0] === 'share';
+            if (!isModalPath) {
+                router.replace('/(tabs)/home');
+            }
         } else if (!isAuthenticated && inAuthGroup) {
             router.replace('/login');
         }
@@ -36,6 +39,23 @@ const AppNavigator = () => {
             <Stack.Screen name="login"/>
             <Stack.Screen name="signup"/>
             <Stack.Screen name="(tabs)"/>
+
+            <Stack.Screen
+                name="move"
+                options={{
+                    presentation: 'modal',
+                    animation: 'slide_from_bottom',
+                    headerShown: false
+                }}
+            />
+            <Stack.Screen
+                name="share/index"
+                options={{
+                    presentation: 'modal',
+                    animation: 'slide_from_bottom',
+                    headerShown: false
+                }}
+            />
         </Stack>
     );
 };
