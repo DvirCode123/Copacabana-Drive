@@ -21,6 +21,11 @@ export const iconAssets = {
     "upload": require("../assets/icons/upload.png"),
     "arrow-back": require("../assets/icons/arrow-left-circle.png"),
     "close": require("../assets/icons/x-circle-fill.png"),
+    "funnel": require("../assets/icons/funnel.png"),
+    "funnel-fill": require("../assets/icons/funnel-fill.png"),
+    "arrow-up-down": require("../assets/icons/arrow-down-up.png"),
+    "grid": require("../assets/icons/grid-fill.png"),
+    "list": require("../assets/icons/list-ul.png"),
 }
 
 export const getIcon = (name) => {

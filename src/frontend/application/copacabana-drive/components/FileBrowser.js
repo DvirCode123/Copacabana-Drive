@@ -98,6 +98,11 @@ const FileBrowser = ({folderId, folderName}) => {
                     isTrashView={isTrashView}
                     onEnterFolder={nav.enterFolder}
 
+                    filterType={fs.filterType}
+                    setFilterType={fs.setFilterType}
+                    sortOption={fs.sortOption}
+                    setSortOption={fs.setSortOption}
+
                     // UI Actions
                     onRename={openRenameModal}
                     onEdit={viewer.handleOpenEdit}

@@ -3,9 +3,10 @@ import ActionMenu from "./ActionMenu";
 import { formatDate } from "../../utils/DateUtils";
 import UserDisplay from "./UserDisplay";
 import service from "../../services/authService"
-import {View, Text, TouchableOpacity} from 'react-native'
+import {View, Text, TouchableOpacity, Image} from 'react-native'
 import { getStyles } from "../../styles/MainContent.styles";
 import { useTheme } from "../../hooks/ThemeContext";
+import { getIcon } from "../../utils/IconHelper";
 
 function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestore, isTrashView, onMove }) {
     const { theme } = useTheme();
@@ -19,20 +20,35 @@ function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRes
     const userId = service.getUserId();
 
     return (
-        <View style={styles.fileRow}>
-            <TouchableOpacity disabled={isTrashView} style={styles.nameCell} onPress={handleEnter}>
-                <Text style={isTrashView && styles.textMuted} 
-                numberOfLines={1} 
-                ellipsizeMode="tail">
-                    {folder.fileName}
-                </Text>
-            </TouchableOpacity>
-            <View style={styles.userCell}>
-                <UserDisplay userId={folder.hostId || folder.userId} /> 
+        <TouchableOpacity
+            style={styles.fileRow}
+            onPress={handleEnter}
+            disabled={isTrashView}
+        >
+            <View style={styles.fileIconContainer}>
+                <Image
+                    source={getIcon('folder-fill')}
+                    style={[styles.fileIconSmall, { tintColor: theme.primary }]}
+                />
             </View>
-            <View style={styles.dateCell}>
-                <Text style={isTrashView && styles.textMuted}>{folder.lastUpdated ? formatDate(folder.lastUpdated) : "-"}</Text>
+
+            <View style={styles.fileInfo}>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <Text style={[styles.fileName, isTrashView && styles.textMuted]} numberOfLines={1}>
+                        {folder.fileName}
+                    </Text>
+                </View>
+
+                <View style={styles.fileDetails}>
+                    <Text style={styles.fileMetaText}>
+                        {folder.lastUpdated ? formatDate(folder.lastUpdated) : "-"} •
+                    </Text>
+                    <View style={{marginLeft: 5, transform: [{scale: 0.75}]}}>
+                        <UserDisplay userId={folder.hostId || folder.userId} />
+                    </View>
+                </View>
             </View>
+
             <View style={styles.actionCell}>
                 <ActionMenu
                     type="folder"
@@ -46,7 +62,7 @@ function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRes
                     onMove={() => onMove(folder)}
                 />
             </View>
-        </View>
+        </TouchableOpacity>
     );
 }
 

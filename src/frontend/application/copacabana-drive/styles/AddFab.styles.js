@@ -8,6 +8,11 @@ export const getStyles = (theme) => StyleSheet.create({
         right: 20,
         alignItems: 'center',
         zIndex: 1000,
+        elevation: 10,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
     },
     overlay: {
         position: 'absolute',
