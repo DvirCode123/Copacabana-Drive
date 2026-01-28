@@ -4,7 +4,6 @@ export const getStyles = (theme) => StyleSheet.create({
     container: {
         flexDirection: "row",
         gap: 8,
-        paddingHorizontal: 16,
         justifyContent: 'space-between',
         paddingVertical: 10,
         backgroundColor: theme.accent,

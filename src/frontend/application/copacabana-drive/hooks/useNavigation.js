@@ -107,6 +107,17 @@ export const useNavigation = (propFolderId) => {
         }
     }
 
+    const enterPerms=(fileId) => {
+        console.log("nav:", fileId)
+        router.push({
+            pathname: `/share`,
+            params: {
+                fileId: fileId
+            }
+        })
+    }
+
+
     const enterMoveFolder = (folderId, movingFileId, movingFileName, movingFileParentId) => {
         const pathname = (folderId === "0" || !folderId) ? "/move" : `/move/${folderId}`;
 
@@ -136,7 +147,8 @@ export const useNavigation = (propFolderId) => {
         filterFiles,
         setHeaderTitle,
         enterMoveFolder,
-        exitFolder
+        exitFolder,
+        enterPerms,
     }
 
 }

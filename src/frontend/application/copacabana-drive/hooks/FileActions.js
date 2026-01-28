@@ -2,8 +2,9 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Platform } from 'react-native';
 
+import { useToast } from '../hooks/ToastContext';
+
 import { fileService } from '../services/fileService';
-import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
 import {useState} from "react";
 import {useRouter} from "expo-router";
@@ -19,6 +20,8 @@ export const FileActions = (nav, fs) => {
     const { currentFolderId, setHeaderTitle } = nav;
     const { fetchData, setFiles, setFolders, setLoading } = fs;
 
+    const { showToast } = useToast();
+
     const router = useRouter();
 
     /**
@@ -31,14 +34,13 @@ export const FileActions = (nav, fs) => {
         try {
             let ans = await fileService.renameFile(id, newName);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log("Renamed successfully!");
+            showToast("Renamed successfully!", 'success');
             fetchData();
         } catch (error) {
-            console.error(error);
-            console.log("Rename failed");
+            showToast("Rename failed", 'error');
         } finally {
             setLoading(false);
         }
@@ -54,14 +56,13 @@ export const FileActions = (nav, fs) => {
         try {
             let ans = await fileService.deleteFile(id);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log("Deleted successfully!");
+            showToast("Deleted successfully!", 'success');
             fetchData();
         } catch (error) {
-            console.error(error);
-            console.log("Delete failed");
+            showToast("Delete failed", 'error');
         } finally {
             setLoading(false);
         }
@@ -79,13 +80,13 @@ export const FileActions = (nav, fs) => {
         try {
             let ans = await fileService.createFolder(folderName, targetPath);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log(`Folder "${folderName}" created!`);
+            showToast(`Folder "${folderName}" created!`, 'success');
             fetchData();
         } catch (error) {
-            console.log("Failed to create folder");
+            showToast("Failed to create folder", 'error');
         } finally {
             setLoading(false)
         }
@@ -104,7 +105,7 @@ export const FileActions = (nav, fs) => {
             });
             return base64;
         } catch (error) {
-            console.error("Error reading file:", error);
+            showToast("Failed to read file", 'error');
             throw error;
         }
     };
@@ -146,14 +147,14 @@ export const FileActions = (nav, fs) => {
             );
 
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
 
-            console.log(`File "${file.name}" uploaded successfully!`);
+            showToast(`File "${file.name}" uploaded!`, 'success');
             fetchData();
         } catch (error) {
-            console.error("Upload failed:", error);
+            showToast("Failed to upload file", 'error');
         } finally {
             setLoading(false);
         }
@@ -165,24 +166,24 @@ export const FileActions = (nav, fs) => {
     const handleMove = async (fileToMoveId, targetFolderId, onSuccess) => {
         setLoading(true)
          if (!fileToMoveId || !targetFolderId) {
-             console.log("Missing destination folder");
+             showToast("Invalid parameters", 'error');
              return;
          }
          try {
             let ans = await fileService.moveItem(fileToMoveId, targetFolderId);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log(`Moved successfully`);
+            showToast("Moved successfully!", 'success');
 
-             if (onSuccess) {
-                 onSuccess();
-             } else {
-                 router.replace('/');
-             }
+            if (onSuccess) {
+                onSuccess();
+            } else {
+                router.replace('/');
+            }
          } catch (error) {
-            console.log("Failed to move item");
+            showToast("Move failed", 'error');
          } finally {
             setLoading(false)
          }
@@ -198,13 +199,13 @@ export const FileActions = (nav, fs) => {
             const userId = (await userService.getCurrentUser()).id
             let ans = await fileService.toggleStar(item.id, item.starred.includes(userId));
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log(item.starred.includes(userId) ? "Removed from favorites" : "Added to favorites");
+            showToast(item.starred.includes(userId) ? "Removed from stars" : "Added to stars", 'success');
             fetchData();
         } catch (error) {
-            console.log("Action failed");
+            showToast("Star failed", 'error');
         } finally {
             setLoading(false)
         }
@@ -258,13 +259,13 @@ export const FileActions = (nav, fs) => {
         try {
             let ans = await fileService.restoreFile(id);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log("Item restored successfully");
+            showToast("Restored successfully!", 'success');
             fetchData();
         } catch (error) {
-            console.log("Restore failed");
+            showToast("Restore failed", 'error');
         } finally {
             setLoading(false)
         }
@@ -279,13 +280,13 @@ export const FileActions = (nav, fs) => {
             const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
             let ans = await fileService.uploadFile(fileName, content, "txt", targetPath);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log(`File "${fileName}" created!`);
+            showToast(`File "${fileName}" created!`, 'success');
             fetchData();
         } catch (error) {
-            console.log("Failed to create file");
+            showToast("Failed to create file", 'error');
         } finally {
             setLoading(false)
         }
@@ -299,13 +300,13 @@ export const FileActions = (nav, fs) => {
         try {
             let ans = await fileService.editFile(fileId, newContent);
             if (ans && ans.error) {
-                console.log(ans.error);
+                showToast(ans.error, 'error');
                 return;
             }
-            console.log("File saved successfully");
+            showToast("Saved successfully!", 'success');
             fetchData();
         } catch (error) {
-            console.log("Failed to save file");
+            showToast("Save failed", 'error');
         } finally {
             setLoading(false)
         }
@@ -323,7 +324,7 @@ export const FileActions = (nav, fs) => {
         try {
             const result = await fileService.search(query);
             if (result && result.error) {
-                console.log(result.error);
+                showToast(result.error, 'error');
                 return;
             }
             if (Array.isArray(result)) {
@@ -336,106 +337,7 @@ export const FileActions = (nav, fs) => {
             setHeaderTitle(`Search results for "${query}"`);
             setPathHistory([{ id: 'search', name: 'Search Results' }]);
         } catch (error) {
-            console.log("Search failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Opens the share dialog and loads existing permissions.
-     */
-    const openShare = async (file) => {
-        setLoading(true)
-        setSelectedFile(file);
-
-        try {
-            let perms = await permsService.getFilePerms(file.id);
-            if (perms && perms.error) {
-                console.log("Error loading permissions");
-                setSharedUsers([]);
-                return;
-            }
-
-            perms = perms.sort((a, b) => (a.role === 'OWNER' ? -1 : 1));
-
-            let users = [];
-            for (let i = 0; i < perms.length; i++) {
-                const userData = await userService.getUser(perms[i].userId);
-                users.push({ ...userData, permission: perms[i].role });
-            }
-            setSharedUsers(users);
-        } catch (error) {
-            console.error(error);
-            console.log("Could not load shared users");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Adds a new user to the shared list.
-     */
-    const handleShare = async (userName) => {
-        setLoading(true)
-        if (!userName.trim()) return;
-        try {
-            let user = await userService.getUserByUserName(userName);
-            if (user && user.error) {
-                console.log(user.error);
-                return;
-            }
-            let add = await permsService.addPerm(selectedFile.id, user.id, "EDITOR");
-            if (add && add.error) {
-                console.log(add.error);
-                return;
-            }
-            console.log(`Shared with ${userName}`);
-            openShare(selectedFile);
-        } catch (error) {
-            console.log("Sharing failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Updates permission level for a user.
-     */
-    const handleUpdatePermission = async (userId, newPermission) => {
-        setLoading(true)
-        try {
-            let res = await permsService.patchPerm(selectedFile.id, userId, newPermission);
-            if (res && res.error) {
-                console.log(res.error);
-                return;
-            }
-            console.log("Permission updated");
-            setSharedUsers(prev => prev.map(user =>
-                user.id === userId ? { ...user, permission: newPermission } : user
-            ));
-        } catch (error) {
-            console.log("Update failed");
-        } finally {
-            setLoading(false)
-        }
-    };
-
-    /**
-     * Removes a user from the shared list.
-     */
-    const handleDeletePermission = async (userId) => {
-        setLoading(true)
-        try {
-            let res = await permsService.deletePerm(selectedFile.id, userId);
-            if (res && res.error) {
-                console.log(res.error);
-                return;
-            }
-            console.log("Permission deleted");
-            setSharedUsers(prev => prev.filter(user => user.id !== userId));
-        } catch (error) {
-            console.log("Action failed");
+            showToast("Search failed", 'error');
         } finally {
             setLoading(false)
         }
@@ -449,8 +351,7 @@ export const FileActions = (nav, fs) => {
             if (!fullFile) throw new Error("File not found");
             setSelectedFile(fullFile);
         } catch (error) {
-            console.error(error);
-            console.log("Failed to load file content");
+            showToast("Failed to load file content", 'error');
         } finally {
             setLoading(false)
         }
@@ -492,10 +393,6 @@ export const FileActions = (nav, fs) => {
         handleAddTextFile,
         handleSaveEdit,
         handleSearch,
-        openShare,
-        handleShare,
-        handleUpdatePermission,
-        handleDeletePermission,
         handleOpenEdit,
         handleStartMove,
     };

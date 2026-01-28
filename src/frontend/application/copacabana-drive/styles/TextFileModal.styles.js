@@ -36,10 +36,10 @@ export const getStyles = (theme) => StyleSheet.create({
     saveButton: {
         paddingVertical: 6,
         paddingHorizontal: 16,
-        borderRadius: 20,
+        borderRadius: 10,
     },
     saveButtonText: {
-        color: '#fff',
+        color: theme.accent,
         fontWeight: '600',
         fontSize: 14,
     },
@@ -50,5 +50,12 @@ export const getStyles = (theme) => StyleSheet.create({
         lineHeight: 24,
         fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
         textAlignVertical : 'top'
-    }
+    },
+    fileNameInput: {
+        fontSize: 16,
+        fontWeight: '600',
+        minWidth: 100,
+        textAlign: 'center',
+        paddingVertical: 4,
+    },
 })

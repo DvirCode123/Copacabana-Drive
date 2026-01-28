@@ -50,12 +50,18 @@ export const useFileViewer = (setLoading) => {
         setViewMode('text-edit');
     };
 
+    const handleOpenCreate = () => {
+        setSelectedFile(null);
+        setViewMode('text-create');
+    };
+
     return {
         selectedFile,
         viewMode,
         handleOpenView,
         handleOpenEdit,
         closeViewer,
-        switchToEdit
+        switchToEdit,
+        handleOpenCreate
     };
 }
