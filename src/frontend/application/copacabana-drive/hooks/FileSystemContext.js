@@ -62,7 +62,6 @@ export const FileSystemContext = (currentFolderId, navigate) => {
         } catch (error) {
             console.error(error);
             console.log("Failed to load files");
-
         } finally {
             setLoading(false); 
         }

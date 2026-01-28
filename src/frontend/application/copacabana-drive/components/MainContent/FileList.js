@@ -1,8 +1,6 @@
 import React from "react";
 import File from "./File";
 import {View, ScrollView} from 'react-native'
-import { styles } from "./styles";
-
 
 function FileList({ files, onRename, onDelete, onEdit, onStar, onShare, onDownload, onRestore, isTrashView, onMove, onView }) {
     return (

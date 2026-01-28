@@ -10,31 +10,80 @@ import { getStyles } from "../styles/FileBrowser.styles";
 import { useNavigation } from '../hooks/useNavigation';
 import { FileSystemContext } from '../hooks/FileSystemContext';
 import { FileActions } from '../hooks/FileActions';
-import { TopbarProvider } from "../hooks/useTopbar"; 
+import { TopbarProvider } from "../hooks/useTopbar";
 
+import FileActionModal from "./FileActionModal";
+import { useFileModal } from "../hooks/useFileModal";
+
+import AddFab from "./MainContent/AddFab";
+import LoadingOverlay from "./LoadingOverlay";
+
+/**
+ * FileBrowser Component
+ * The main container for browsing files and folders.
+ * Handles layout, theme, and integrates the logic hooks.
+ */
 const FileBrowser = ({folderId, folderName}) => {
-
+    // Insets for the safe area at the bottom of the screen
     const insets = useSafeAreaInsets();
+
+    // Dark or light mode
     const { theme } = useTheme();
     const styles = useMemo(() => getStyles(theme), [theme]);
-    const router = useRouter(); 
+
+    // Router for navigation
+    const router = useRouter();
 
     const nav = useNavigation(folderId)
     const fs = FileSystemContext(folderId, router); 
     const actions = FileActions(nav, fs);
+    const { isVisible, modalConfig, showModal, closeModal } = useFileModal();
+
+    const openRenameModal = (item) => {
+        showModal({
+            type: 'input',
+            title: 'Rename Item',
+            defaultValue: item.fileName,
+            placeholder: 'Enter new name',
+            confirmText: 'Save',
+            onConfirm: (newName) => actions.handleRename(item.id, newName)
+        });
+    };
+
+    const openDeleteModal = (item) => {
+        showModal({
+            type: 'confirmation',
+            title: 'Delete Item?',
+            message: `Are you sure you want to delete "${item.fileName}"?`,
+            confirmText: 'Delete',
+            confirmColor: '#ff4444',
+            onConfirm: () => actions.handleDelete(item.id)
+        });
+    };
+
+    const openCreateFolderModal = () => {
+        showModal({
+            type: 'input',
+            title: 'New Folder',
+            placeholder: 'Untitled folder',
+            confirmText: 'Create',
+            onConfirm: (name) => actions.createFolder(name)
+        });
+    };
 
     return (
-    <TopbarProvider onSearch={actions.handleSearch}>
-        <View style={[ { paddingTop: insets.top, paddingBottom: insets.bottom, flex:1} ]}>
-            <View style={styles.container}>
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
+        <TopbarProvider onSearch={actions.handleSearch}>
+            <View style={[styles.container, { paddingBottom: insets.bottom }]}>
                 <MainContent
-                        loc = {folderName}
-                        folders={fs.folders}
-                        files={fs.files}
-                        isTrashView={nav.path === 'trash'}
-                        onEnterFolder={nav.enterFolder}
+                    loc = {folderName}
+                    folders={fs.folders}
+                    files={fs.files}
+                    isTrashView={nav.path === 'trash'}
+                    onEnterFolder={nav.enterFolder}
 
                     // UI Actions
+                    onRename={openRenameModal}
                     //onEdit={actions.handleOpenEdit}
                     //onView={actions.handleOpenView}
                     //onShare={actions.openShare}
@@ -45,11 +94,27 @@ const FileBrowser = ({folderId, folderName}) => {
                     onDownload={actions.handleDownload}
                     onRestore={actions.handleRestore}
                 />
-          </View>
-        </View>
-    </TopbarProvider>
-    )
+            </View>
+        </TopbarProvider>
 
+        {nav.path !== 'trash' && (
+            <AddFab
+                onCreateFolder={openCreateFolderModal}
+                //onCreateFile={actions.handleCreateFile}
+                onUpload={actions.createFile}
+            />
+        )}
+
+        <FileActionModal
+            isVisible={isVisible}
+            config={modalConfig}
+            onClose={closeModal}
+        />
+
+        <LoadingOverlay isVisible={fs.loading} />
+
+    </View>
+    )
 };
 
 export default FileBrowser;

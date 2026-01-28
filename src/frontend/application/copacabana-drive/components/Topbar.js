@@ -14,6 +14,7 @@ import {
     TouchableWithoutFeedback
 } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter, usePathname } from 'expo-router';
 import Sidebar from './Sidebar';
 import {useTheme} from "../hooks/ThemeContext";
 import {getStyles} from "../styles/Topbar.styles";
@@ -66,14 +67,35 @@ const Topbar = () => {
         }, 100);
     };
 
+    const router = useRouter();
+    const pathname = usePathname();
+
+    const isInsideFolder = pathname.includes('/home/') && !pathname.endsWith('/home');
+
+    const handleLeftButtonPress = () => {
+        if (isSearchFocused) {
+            onCancelSearch();
+        } else if (isInsideFolder) {
+            if (router.canGoBack()) {
+                router.back();
+            } else {
+                router.replace('/(tabs)/home');
+            }
+        } else {
+            setIsSidebarOpen(!isSidebarOpen);
+        }
+    };
+
+    const leftIconName = (isSearchFocused || isInsideFolder) ? "arrow-back" : "menu";
+
     return (
         <View style={styles.topbarWrapper}>
             <TouchableOpacity
-                onPress={isSearchFocused ? onCancelSearch : () => setIsSidebarOpen(!isSidebarOpen)}
+                onPress={handleLeftButtonPress}
                 style={styles.iconBtn}
             >
                 <Ionicons
-                    name={isSearchFocused ? "arrow-back" : "menu"}
+                    name={leftIconName}
                     size={28}
                     color={theme.title}
                 />

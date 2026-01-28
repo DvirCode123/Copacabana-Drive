@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import userService from '../../services/userService';
 
+/**
+ * Displays a user's avatar and name based on their ID.
+ */
 const UserDisplay = ({ userId }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -44,9 +47,9 @@ const UserDisplay = ({ userId }) => {
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Image
                 source={{ uri: user.image }}
-                style={{ width: 28, height: 28, borderRadius: 14 }}
+                style={{ width: 25, height: 25, borderRadius: 14 }}
             />
-            <Text>
+            <Text style={{ marginLeft: 5 }} numberOfLines={1} ellipsizeMode="tail">
                 {displayName}
             </Text>
         </View>
