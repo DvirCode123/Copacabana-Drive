@@ -18,7 +18,8 @@ export const iconAssets = {
     "plus": require("../assets/icons/plus-lg.png"),
     "folder-add": require("../assets/icons/folder-plus.png"),
     "file-add": require("../assets/icons/file-earmark-plus.png"),
-    "upload": require("../assets/icons/upload.png")
+    "upload": require("../assets/icons/upload.png"),
+    "arrow-back": require("../assets/icons/arrow-left-circle.png")
 }
 
 export const getIcon = (name) => {

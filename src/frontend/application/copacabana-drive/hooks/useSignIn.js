@@ -55,7 +55,7 @@ export function useSignIn() {
 
               if (response && response.token) {
                   console.log("Login successful!");
-                  router.replace('/(tabs)');
+                  router.replace('/(tabs)/home');
               } else {
                   const errorMsg = response?.error || "Login failed. Incorrect username or password.";
                   setErrors({general: errorMsg});

@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router'
 import { getStyles } from '../../styles/tabs._layout.styles'
-import {SafeAreaView} from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../hooks/ThemeContext';
 import TabIcon from '../../components/TabIcon';
 import Topbar from '../../components/Topbar';
@@ -32,7 +32,7 @@ export default function TabsLayout() {
                     tabBarActiveTintColor: theme.title,
                     tabBarInactiveTintColor: theme.secondary
                 }}>
-                    <Tabs.Screen name={"index"} options={{
+                    <Tabs.Screen name={"home"} options={{
                         tabBarLabel: "Home",
                         tabBarIcon: ({ color, focused }) => (
                             <TabIcon
@@ -62,7 +62,6 @@ export default function TabsLayout() {
                             />
                         )
                     }} />
-                    <Tabs.Screen name={"file/[id]"} options={{href:null}} />
                 </Tabs>
             </SafeAreaView>
         </TopbarProvider>

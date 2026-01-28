@@ -74,8 +74,12 @@ export const useNavigation = (propFolderId) => {
      */
     const enterFolder = (id, name) => {
         router.push({
-            pathname: `/file/${id}`,
-            params: {folderId: id, folderName: name, pushId: Date.now().toString()},
+            pathname: `/(tabs)/home/${id}`,
+            params: {
+                id: id,
+                folderId: id,
+                folderName: name
+            }
         })
     }
 
@@ -98,7 +102,7 @@ export const useNavigation = (propFolderId) => {
                 router.replace('/(tabs)/shared');
                 break
             default:
-                router.replace('/(tabs)/index');
+                router.replace('/(tabs)/home');
         }
     }
 
