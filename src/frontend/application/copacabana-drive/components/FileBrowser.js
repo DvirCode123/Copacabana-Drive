@@ -19,6 +19,7 @@ import { useFileViewer } from "../hooks/useFileViewer";
 import AddFab from "./MainContent/AddFab";
 import LoadingOverlay from "./LoadingOverlay";
 import TextFileModal from "./TextFileModal";
+import ImageFileModal from "./ImageFileModal";
 
 /**
  * FileBrowser Component
@@ -126,6 +127,12 @@ const FileBrowser = ({folderId, folderName}) => {
             onClose={viewer.closeViewer}
             onSave={actions.handleSaveEdit}
             onSwitchToEdit={viewer.switchToEdit}
+        />
+
+        <ImageFileModal
+            isVisible={viewer.viewMode === 'image'}
+            file={viewer.selectedFile}
+            onClose={viewer.closeViewer}
         />
 
         <LoadingOverlay isVisible={fs.loading} />
