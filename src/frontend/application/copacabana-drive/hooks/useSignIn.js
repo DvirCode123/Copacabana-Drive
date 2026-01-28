@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { userService } from "../services/userService";
+import { useToast } from '../hooks/ToastContext';
+
 
 /**
  * Custom hook to manage sign-in form state and validation.
@@ -14,6 +16,7 @@ export function useSignIn() {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
 
   /**
    * Updates the form data state and resets specific field errors if applicable.
@@ -42,7 +45,6 @@ export function useSignIn() {
       return isValid;
   }
 
-  //TODO move to real page
   /**
    * Handles form submission.
    * @returns {Promise<void>}
@@ -54,14 +56,14 @@ export function useSignIn() {
               const response = await userService.login(formData.email, formData.password);
 
               if (response && response.token) {
-                  console.log("Login successful!");
+                  showToast("Login successful");
                   router.replace('/(tabs)/home');
               } else {
                   const errorMsg = response?.error || "Login failed. Incorrect username or password.";
                   setErrors({general: errorMsg});
               }
           } catch (error) {
-              console.error("Login Error:", error);
+              showToast("Login failed", "error");
               setErrors({ general: "An error occurred. Please try again." });
           } finally {
               setLoading(false);

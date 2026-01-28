@@ -26,6 +26,8 @@ export const iconAssets = {
     "arrow-up-down": require("../assets/icons/arrow-down-up.png"),
     "grid": require("../assets/icons/grid-fill.png"),
     "list": require("../assets/icons/list-ul.png"),
+    "x": require("../assets/icons/x-circle.png"),
+    "v": require("../assets/icons/hand-thumbs-up.png"),
 }
 
 export const getIcon = (name) => {
