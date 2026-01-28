@@ -12,7 +12,7 @@ const EmptyState = () => (
     </View>
 );
 
-function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore}) {
+function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete, onStar, onDownload, onRestore, onMove}) {
     const [viewMode, setViewMode] = useState('grid');
 
     const hasFolders = folders && folders.length > 0;
@@ -38,7 +38,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                     onShare={undefined}
                     onRestore={onRestore}
                     isTrashView={isTrashView}
-                    onMove={undefined}
+                    onMove={onMove}
                 />
             )}
 
@@ -56,7 +56,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onShare={undefined} 
                                 onRestore={onRestore} 
                                 isTrashView={isTrashView} 
-                                onMove={undefined}
+                                onMove={onMove}
                             />
                         </>
                     )}
@@ -73,7 +73,7 @@ function MainContent({ loc, folders, files, isTrashView, onEnterFolder, onDelete
                                 onDownload={onDownload} 
                                 onRestore={onRestore} 
                                 isTrashView={isTrashView} 
-                                onMove={undefined} 
+                                onMove={onMove} 
                                 onEdit={undefined} 
                                 onView={undefined}
                             />

@@ -79,6 +79,30 @@ export const useNavigation = (propFolderId) => {
         })
     }
 
+    const enterMoveFolder = (folderId, targerFileId, targerFileName, targerFileParentId) => {
+        console.log("nav: ", folderId, targerFileId, targerFileName, targerFileParentId)
+        const path = folderId === "0" || folderId === 0 ? "/move" : `/move/${folderId}`;
+        router.push({
+            pathname: path,
+            params: {
+                folderId: folderId,
+                movingFileId: targerFileId,
+                movingFileName: targerFileName,
+                movingFileParentId: targerFileParentId
+            }
+        });
+    };
+
+    const exitFolder = () => {
+    
+        if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.dismiss(); 
+        }
+    };
+
+
     /**
      * Handles sidebar navigation (Recent, Starred, Trash, etc.).
      * @param filterType - the filter type (e.g., 'recent')
@@ -108,7 +132,9 @@ export const useNavigation = (propFolderId) => {
         headerIcon,
         enterFolder,
         filterFiles,
-        setHeaderTitle
+        setHeaderTitle,
+        enterMoveFolder,
+        exitFolder
     }
 
 }

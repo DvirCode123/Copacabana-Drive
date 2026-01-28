@@ -33,7 +33,7 @@ function Folder({ folder, onRename, onDelete, onEnter, onStar, onShare, onRestor
                         onShare={() => onShare(folder)}
                         onRestore={() => onRestore(folder.id)}
                         isTrashView={isTrashView}
-                        onMove={() => onMove(folder)}
+                        onMove={() => onMove("0", folder.id, folder.fileName, folder.parentId)}
                     />
                 </TouchableOpacity>
             </View>

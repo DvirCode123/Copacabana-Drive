@@ -1,6 +1,7 @@
 import { fileService } from '../services/fileService';
 import { permsService } from "../services/permService";
 import { userService } from '../services/userService';
+import { useRouter } from 'expo-router';
 
 /**
  * Manage all file-related actions (CRUD, permissions, etc.).
@@ -12,6 +13,7 @@ export const FileActions = (nav, fs) => {
     // Destructure necessary values and functions from other hooks
     const { currentFolderId, setHeaderTitle } = nav;
     const { fetchData, setFiles, setFolders, setLoading } = fs;
+    const router = useRouter();
 
     /**
      * Helper to convert file object to Base64 string.
@@ -134,14 +136,14 @@ export const FileActions = (nav, fs) => {
     /**
      * Moves a file/folder to a new parent folder.
      */
-    const handleMove = async (fileToMove, targetFolderId) => {
+    const handleMove = async (fileToMoveId, targetFolderId) => {
         setLoading(true)
-         if (!fileToMove || !targetFolderId) {
+         if (!fileToMoveId || !targetFolderId) {
              console.log("Missing destination folder");
              return;
          }
          try {
-            let ans = await fileService.moveItem(fileToMove.id, targetFolderId);
+            let ans = await fileService.moveItem(fileToMoveId, targetFolderId);
             if (ans && ans.error) {
                 console.log(ans.error);
                 return;
@@ -152,7 +154,8 @@ export const FileActions = (nav, fs) => {
             console.log("Failed to move item");
          } finally {
             setLoading(false)
-         }
+            // TODO router.replace('/file/0');
+        }
     };
 
     /**
@@ -181,38 +184,18 @@ export const FileActions = (nav, fs) => {
      * Handles file download.
      * Supports both direct download links and Base64 content.
      */
-    const handleDownload = async (file) => {
+    const handleDownload = async (item) => {
         setLoading(true)
-        if (!file) return;
-        setDownloadingFileName(file.fileName);
+        console.log(item)
+        if (!item) return;
         try {
-            const fullFileData = await fileService.getFile(file.id);
+            const fullFileData = await fileService.getFile(item.id);
             if (!fullFileData || !fullFileData.content) throw new Error("File data missing");
-
-            const link = document.createElement('a');
-            link.download = fullFileData.fileName;
-
-            if (fullFileData.mimType === 'txt' || !fullFileData.content.startsWith('data:')) {
-                 const blob = new Blob([fullFileData.content], { type: 'text/plain' });
-                 link.href = window.URL.createObjectURL(blob);
-            } else {
-                 link.href = fullFileData.content;
-            }
-
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            
-            if (link.href.startsWith('blob:')) {
-                window.URL.revokeObjectURL(link.href);
-            }
-            
-            console.log("Download started");
+            console.log("Sharing failed");
         } catch (error) {
             console.error("Download failed:", error);
-            console.log("Download failed");
+            console.log("Sharing failed");
         } finally {
-            setDownloadingFileName(null);
             setLoading(false)
         }
     };

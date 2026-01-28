@@ -39,7 +39,7 @@ function FolderRow({ folder, onRename, onDelete, onEnter, onStar, onShare, onRes
                     onShare={() => onShare(folder)}
                     onRestore={() => onRestore(folder.id)}
                     isTrashView={isTrashView}
-                    onMove={() => onMove(folder)}
+                    onMove={() => onMove("0", folder.id, folder.fileName, folder.parentId)}
                 />
             </View>
         </View>

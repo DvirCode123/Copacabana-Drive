@@ -4,7 +4,6 @@ import { useLocalSearchParams } from 'expo-router';
 
 export default function homepage() {
     const params = useLocalSearchParams();
-    console.log("homwPgae", params.folderId ," ", params.folderName)
     return (
         <View style={{flex : 1}}>
             <FileBrowser 

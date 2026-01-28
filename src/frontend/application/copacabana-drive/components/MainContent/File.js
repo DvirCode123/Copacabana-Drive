@@ -59,7 +59,7 @@ function File({ file, onRename, onDelete, onEdit, onStar, onShare, onDownload, o
                     onDownload={() => onDownload(file)}
                     onRestore={() => onRestore(file.id)}
                     isTrashView={isTrashView}
-                    onMove={() => onMove(file)}
+                    onMove={() => onMove("0", file.id, file.fileName, file.parentId)}
                 />
             </View>
         </View>

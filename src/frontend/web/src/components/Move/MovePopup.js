@@ -3,6 +3,7 @@ import { MoveContext } from '../../context/MoveContext';
 import MoveFolderItem from './MoveFolderItem';
 import './MovePopup.css';
 
+
 function MovePopup({ onConfirm, movingItem }) {
     const { 
         folders, windowPath, loading, navigateIn, goBack, currentLocationName, canMoveHere

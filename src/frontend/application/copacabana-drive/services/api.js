@@ -1,7 +1,7 @@
 import authService from './authService';
 
 //TODO add way to use the actual IP address
-const API_URL = "http://10.0.0.1:8080/api"
+const API_URL = "http://10.201.84.55:8080/api"
 
 const apiRequest = async (endpoint, method = 'GET', body = null) => {
     const token = authService.getToken();

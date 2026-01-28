@@ -44,6 +44,7 @@ const FileBrowser = ({folderId, folderName}) => {
                     //onShare={actions.openShare}
 
                     // Logic Actions
+                    onMove={nav.enterMoveFolder}
                     onDelete={actions.handleDelete}
                     onStar={actions.toggleStar}
                     onDownload={actions.handleDownload}
