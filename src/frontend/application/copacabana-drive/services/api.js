@@ -1,7 +1,7 @@
+import Constants from 'expo-constants';
 import authService from './authService';
 
-//TODO add way to use the actual IP address
-const API_URL = "http://192.168.1.170:8080/api"
+const API_URL = Constants.expoConfig?.extra?.apiUrl || "http://localhost:8080/api";
 
 const apiRequest = async (endpoint, method = 'GET', body = null) => {
     const token = authService.getToken();
