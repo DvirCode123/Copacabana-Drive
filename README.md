@@ -32,7 +32,7 @@ The system is built as a modular client-server application:
 ##  How to Run
 
 ### 1. Prerequisites
-* [Docker]installed and running.
+* Docker installed and running.
 * **For Mobile:** [Expo Go] installed on your physical device.
 
 ### 2. Network Configuration (For Physical Mobile Devices)
