@@ -8,6 +8,7 @@ import {
     Dimensions,
     TouchableOpacity
 } from "react-native";
+import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import SidebarItem from './SidebarItem';
 import { Ionicons } from '@expo/vector-icons';
@@ -46,6 +47,7 @@ const Sidebar = ({isOpen, onClose}) => {
     const { filterFiles, currentFolderId } = useNavigation();
     // Get the sidebar context from the hook
     const { handleNavigation, activeTab } = useSidebar(onClose);
+    const insets = useSafeAreaInsets();
 
     // Callback function for menu item press event
     const onMenuItemPress = (tabName) => {
@@ -109,7 +111,9 @@ const Sidebar = ({isOpen, onClose}) => {
                 <Animated.View
                     style={[
                         styles.sidebarContainer,
-                        { transform: [{ translateX: slideAnim }] }
+                        { transform: [{ translateX: slideAnim }],
+                        paddingBottom: insets.bottom+10
+                        }
                     ]}
                 >
                     <View style={styles.header}>

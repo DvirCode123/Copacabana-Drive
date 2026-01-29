@@ -57,13 +57,34 @@ export function useSignUp() {
 
         if (!formData.firstName.trim()) { newErrors.firstName = "First name is required"; isValid = false; }
         if (!formData.lastName.trim()) { newErrors.lastName = "Last name is required"; isValid = false; }
-        if (!formData.email.includes('@')) { newErrors.email = "Invalid email address"; isValid = false; }
+        if (!isValidGmail(formData.email.trim())) { newErrors.email = "Invalid email address"; isValid = false; }
         if (formData.password.length < 8) { newErrors.password = "Must be at least 8 chars"; isValid = false; }
         if (formData.confirmPassword !== formData.password) { newErrors.confirmPassword = "Passwords do not match"; isValid = false; }
         if (!formData.password.split('').some(char => (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z'))) {newErrors.password = "Must contain at least one letter of the alphabet"; isValid = false;}
         setErrors(newErrors);
         return isValid;
     }
+
+    const isValidGmail = (email) => {
+
+        if (!email || email.includes(' ')) return false;
+        const atIndex = email.indexOf('@');
+        const lastAtIndex = email.lastIndexOf('@');
+
+        if (atIndex <= 0 || atIndex !== lastAtIndex) return false;
+        const domain = email.slice(atIndex + 1).toLowerCase();
+
+
+        const validGmailDomains = [
+        'gmail.com',
+        'googlemail.com',
+        'gmail.co.il',
+        'gmail.co.uk',
+        'gmail.fr',
+        'gmail.de'
+        ];
+        return validGmailDomains.includes(domain);
+};
 
     /**
      * Pick an image from the device's photo library using 'ImagePicker.launchImageLibraryAsync' of expo-image-picker.
