@@ -135,6 +135,8 @@ export const getStyles = (theme) => StyleSheet.create({
     },
     actionBtn: {
         padding: 8,
+        width: 15,
+        height:15
     },
     actionIcon: {
         width: 20,

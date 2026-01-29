@@ -10,7 +10,12 @@ export const getStyles = (theme) => StyleSheet.create({
         backgroundColor: theme.background,
         borderTopColor: theme.border,
         borderTopWidth: 0,
+        paddingBottom: 10,
         elevation: 0,
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
     },
     tab: {
         flexDirection: 'row',

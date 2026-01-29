@@ -28,10 +28,10 @@ export const FileActions = (nav, fs) => {
      * Renames a file or folder.
      */
     const handleRename = async (id, newName) => {
-        setLoading(true);
-        if (!id || !newName.trim()) return;
 
         try {
+            setLoading(true);
+            if (!id || !newName.trim()) return;
             let ans = await fileService.renameFile(id, newName);
             if (ans && ans.error) {
                 showToast(ans.error, 'error');
@@ -75,12 +75,12 @@ export const FileActions = (nav, fs) => {
      * Creates a new folder in the current path.
      */
     const createFolder = async (folderName) => {
-        setLoading(true)
-        if (!folderName || !folderName.trim()) return;
-
-        const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
-
         try {
+            setLoading(true)
+            if (!folderName || !folderName.trim()) return;
+
+            const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
+
             let ans = await fileService.createFolder(folderName, targetPath);
             if (ans && ans.error) {
                 showToast(ans.error, 'error');
@@ -167,12 +167,12 @@ export const FileActions = (nav, fs) => {
      * Moves a file/folder to a new parent folder.
      */
     const handleMove = async (fileToMoveId, targetFolderId, onSuccess) => {
-        setLoading(true)
-         if (!fileToMoveId || !targetFolderId) {
-             showToast("Invalid parameters", 'error');
-             return;
-         }
          try {
+            setLoading(true)
+            if (!fileToMoveId || !targetFolderId) {
+                showToast("Invalid parameters", 'error');
+                return;
+            }
             let ans = await fileService.moveItem(fileToMoveId, targetFolderId);
             if (ans && ans.error) {
                 showToast(ans.error, 'error');
@@ -196,9 +196,9 @@ export const FileActions = (nav, fs) => {
      * Toggles the 'starred' status of an item.
      */
     const toggleStar = async (item) => {
-        setLoading(true)
-        if (!item) return;
         try {
+            setLoading(true)
+            if (!item) return;
             const userId = (await userService.getCurrentUser()).id
             let ans = await fileService.toggleStar(item.id, item.starred.includes(userId));
             if (ans && ans.error) {
@@ -219,10 +219,9 @@ export const FileActions = (nav, fs) => {
      * Supports both direct download links and Base64 content.
      */
     const handleDownload = async (file) => {
-        setLoading(true)
-        if (!file) return;
-        setDownloadingFileName(file.fileName);
         try {
+            setLoading(true)
+            if (!file) return;
             const fullFileData = await fileService.getFile(file.id);
             if (!fullFileData || !fullFileData.content) throw new Error("File data missing");
 
@@ -258,8 +257,8 @@ export const FileActions = (nav, fs) => {
      * Restores a file from the trash.
      */
     const handleRestore = async (id) => {
-        setLoading(true)
         try {
+            setLoading(true)
             let ans = await fileService.restoreFile(id);
             if (ans && ans.error) {
                 showToast(ans.error, 'error');
@@ -278,8 +277,8 @@ export const FileActions = (nav, fs) => {
      * Creates a new text file directly.
      */
     const handleAddTextFile = async (fileName, content) => {
-        setLoading(true)
         try {
+            setLoading(true)
             const targetPath = ['recent', 'starred', 'trash', 'shared'].includes(currentFolderId) ? "0" : currentFolderId;
             let ans = await fileService.uploadFile(fileName, content, "txt", targetPath);
             if (ans && ans.error) {
@@ -299,8 +298,8 @@ export const FileActions = (nav, fs) => {
      * Saves changes to an existing text file.
      */
     const handleSaveEdit = async (fileId, newContent) => {
-        setLoading(true)
         try {
+            setLoading(true)
             let ans = await fileService.editFile(fileId, newContent);
             if (ans && ans.error) {
                 showToast(ans.error, 'error');
@@ -319,12 +318,12 @@ export const FileActions = (nav, fs) => {
      * Performs a search and updates the file list.
      */
     const handleSearch = async (query) => {
-        setLoading(true)
-        if (!query.trim()) {
-            fetchData();
-            return;
-        }
         try {
+            setLoading(true)
+            if (!query.trim()) {
+                fetchData();
+                return;
+            }
             const result = await fileService.search(query);
             if (result && result.error) {
                 showToast(result.error, 'error');
@@ -338,18 +337,17 @@ export const FileActions = (nav, fs) => {
                 setFolders([]);
             }
             setHeaderTitle(`Search results for "${query}"`);
-            setPathHistory([{ id: 'search', name: 'Search Results' }]);
         } catch (error) {
-            
+            showToast('error searching', 'error');
         } finally {
             setLoading(false)
         }
     };
 
     const handleOpenEdit = async (file) => {
-        setLoading(true)
-        if (!file) return;
         try {
+            setLoading(true)
+            if (!file) return;
             const fullFile = await fileService.getFile(file.id);
             if (!fullFile) throw new Error("File not found");
             setSelectedFile(fullFile);
@@ -358,18 +356,6 @@ export const FileActions = (nav, fs) => {
         } finally {
             setLoading(false)
         }
-    };
-
-    const isImage = (type) => {
-        if (!type) return false;
-        const lowerType = type.toLowerCase();
-
-        const supportedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg'];
-        if (supportedExtensions.includes(lowerType)) return true;
-
-        if (lowerType.startsWith('image/')) return true;
-
-        return false;
     };
 
     const handleStartMove = (file) => {

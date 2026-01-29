@@ -3,6 +3,7 @@ import { StyleSheet, Platform } from "react-native";
 export const getStyles = (theme) => StyleSheet.create({
     container: {
         position: 'absolute',
+        top: 50,
         left: 20,
         right: 20,
         zIndex: 9999,

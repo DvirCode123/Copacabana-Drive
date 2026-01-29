@@ -13,7 +13,7 @@ const Toast = () => {
     const insets = useSafeAreaInsets();
 
     const fadeAnim = useRef(new Animated.Value(0)).current;
-    const slideAnim = useRef(new Animated.Value(100)).current;
+    const slideAnim = useRef(new Animated.Value(-100)).current;
 
     useEffect(() => {
         if (toastConfig.visible) {
@@ -56,6 +56,7 @@ const Toast = () => {
 
     return (
         <Animated.View
+            pointerEvents="box-none"
             style={[styles.container,
                 { bottom: insets.bottom + 20,
                     opacity: fadeAnim,
