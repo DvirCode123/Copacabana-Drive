@@ -3,11 +3,13 @@ import { View, TouchableOpacity, Image, StyleSheet, Animated, Pressable, Text } 
 import { getIcon } from "../../utils/IconHelper";
 import { useTheme } from "../../hooks/ThemeContext";
 import { getStyles } from "../../styles/AddFab.styles";
+import {useSafeAreaInsets} from "react-native-safe-area-context";
 
 
 const AddFab = ({ onCreateFolder, onCreateFile, onUpload }) => {
     const { theme } = useTheme();
-    const styles = useMemo(() => getStyles(theme), [theme]);
+    const insets = useSafeAreaInsets();
+    const styles = useMemo(() => getStyles(theme, insets), [theme, insets]);
 
     const [isOpen, setIsOpen] = useState(false);
     const animation = useRef(new Animated.Value(0)).current;
