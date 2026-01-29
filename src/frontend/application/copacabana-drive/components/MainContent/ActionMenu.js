@@ -41,9 +41,6 @@ function ActionMenu({ type, mimType, onRename, onDelete, onEdit, onShare, onStar
                         
                             {type === 'file' && (
                                 <>
-                                    <View style={styles.divider} />
-                                    <MenuOption label="Download" iconSource={getIcon("download")} onPress={onDownload} styles={styles} close={() => setIsMenuVisible(false)} />
-
                                     {isEditableText && (
                                         <MenuOption label="Edit" iconSource={getIcon("pencil-fill")} onPress={onEdit} styles={styles} close={() => setIsMenuVisible(false)} />
                                     )}

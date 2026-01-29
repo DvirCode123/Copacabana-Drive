@@ -1,65 +1,61 @@
-# DrIvE-024
-A multi-threaded client-server application designed for file management and compression using **RLE (Run-Length Encoding).**
+#  Copacabana Drive (DrIvE-024)
 
-The project is divided into two main components that communicate via TCP sockets:
-1.  **Storage Server (C++):** A high-performance server handling file I/O, RLE compression, and concurrent client connections using a Thread Pool.
-2.  **Web Server (Node.js):** A RESTful API server built with the MVC architecture that serves as the application core, managing users, permissions, and metadata while delegating file storage to the C++ server.
+Copacabana Drive is a high-performance, multi-threaded cloud storage solution. It enables users to store, manage, and compress files using **RLE (Run-Length Encoding)** across both Web and Mobile platforms.
 
+---
 
-## Features
-The application supports the following features:
+##  Overview
+The system is built as a modular client-server application:
+1. **Storage Server (C++):** A high-performance engine handling file I/O and RLE compression. It uses a **Thread Pool** to manage concurrent client connections via TCP sockets.
+2. **Web Server (Node.js):** A RESTful API following **MVC architecture**. It manages users, permissions, and metadata, orchestrating the communication between the frontend and the C++ storage.
 
-* **File & Folder Management**
-Create Text Files: Instantly generate new plain text documents directly within the app.
-Create Folders: Organize your workspace by creating custom directories to group related files.
-File Uploads: Upload existing files from your local device to the cloud storage.
-Delete & Trash: Remove unwanted files and folders to keep your storage clean.
-Rename Items: Easily update the names of your files and folders at any time.
+---
 
-* **Viewing & Editing**
-Text Editor: Edit the content of your .txt files with a built-in, real-time editor.
-File Preview: View text documents and images instantly without needing to download them.
+##  Features
 
-* **Collaboration & Organization**
-File Sharing: Share specific files with other users to collaborate efficiently.
-Advanced Sorting: Alphabetical: Sort your items from A-Z or Z-A for quick navigation.
-Recency: Organize files based on the "Last Modified" date to find your most recent work.
+###  File & Folder Management
+* **Create & Organize:** Generate text files and custom folders directly in the app.
+* **Upload & Rename:** Upload local files and easily rename items.
+* **Smart Deletion:** Comprehensive "Trash" system for owners and "Hidden" status for collaborators.
 
+###  Viewing & Editing
+* **In-App Editor:** Edit `.txt` files created within the app in real-time with a built-in text editor.
+* **Instant Preview:** View `.txt` and images instantly without downloading.
 
-## System Behavior
+###  Collaboration & UI
+* **Hierarchical Permissions:** Shared folders automatically grant permissions to all sub-items.
+* **Advanced Sorting:** Sort by Alphabetical order or Recency (Last Modified).
+* **Flexible UI:** Toggle between **Dark Mode**, and **Grid/List views**.
 
-### Permission Inheritance
-Copacabana Drive uses a hierarchical permission model. When a folder is shared, every file and sub-folder within it automatically inherits the same access rights. Any new file created inside a shared folder will immediately become accessible to those with folder-level permissions.
+---
 
-### Smart Removal vs. Deletion
-The system distinguishes between owners and collaborators:
-Owners: Deleting an item moves it to the Trash, where it can be restored or permanently erased.
-Collaborators (Non-Owners): Clicking "delete" does not delete the file from the server. Instead, it triggers a "Hidden" (Unseen) status for that specific user, removing it from their view to keep their dashboard clean without affecting others.
+##  How to Run
 
-### Restoring "Removed" Items
-If a collaborator has removed a shared file from their view and wishes to see it again, the Owner must re-grant permission directly to that specific file.
-The owner must use the Add Permission tool on the specific file itself (not the parent folder).
-By re-entering the user's email for that specific resource, the system will clear the "Hidden" status and restore the file to the user's "Shared with me" section.
+### 1. Prerequisites
+* [Docker]installed and running.
+* **For Mobile:** [Expo Go] installed on your physical device.
 
+### 2. Network Configuration (For Physical Mobile Devices)
+*If you are using an emulator, you can skip this step.*
+1. **Find your IP Address:** - **Windows:** Run `ipconfig` (Look for `IPv4 Address` under Wi-Fi).
+   - **Linux/Mac:** Run `ifconfig` or `ip addr`.
+2. **Update Config:** Open `docker-compose.yml`, go to **line 53**, and replace the IP in `REACT_NATIVE_PACKAGER_HOSTNAME` with your machine's IP.
+3. **Connect:** Ensure your phone and computer are on the **same Wi-Fi network**.
 
-## How to Run
-
-### Prerequisites
-* [Docker](https://www.docker.com/) installed on your machine.
-
-### Build and Run the Environment
-We use `docker-compose` to orchestrate the Web Server (Node.js), Storage Server (C++), and the React Client.
+### 3. Build and Launch
+Run the following command in your terminal:
 ```bash
-# Build and run all containers
-docker-compose up --build -d
+docker-compose up --build
 ```
-*   **Web Server (Backend API):** `http://localhost:8080`
-*   **Storage Server:** `http://localhost:3000` (Internal)
-*   **React Client (Frontend):** `http://localhost:3001`
+
+### 4. Accessing the Application
+
+* **Web Client:** Access the web interface at [http://localhost:3001](http://localhost:3001).
+* **Mobile (Expo):** To run the mobile app, scan the QR code that appears in your terminal using the **Expo Go** app on your physical device.
+
+---
 
 ## Screenshots
-Watch video of the app:
-
 
 You can switch to dark mode
 ![dark mode](/screenshots/dark%20mode.png)
