@@ -26,7 +26,7 @@ export default function TabsLayout() {
     return (
         <TopbarProvider>
             <View style={{ flex: 1, backgroundColor: theme.background }}>
-                <View style={{ paddingTop: insets.top }}>
+                <View style={{ paddingTop: 0 }}>
                     <Topbar/>
                 </View>
 
@@ -34,10 +34,13 @@ export default function TabsLayout() {
                     headerShown: false,
                     tabBarStyle: {
                         ...styles.tabBar,
-                        height: 70 + insets.bottom,
-                        paddingBottom: insets.bottom + 10,
+                        height: 60 + insets.bottom, 
+                        backgroundColor: theme.background,    },
+                    tabBarItemStyle: {
+                        height: 60,
+                        paddingTop: 10,
                     },
-                    tabBarLabelStyle: styles.tabBarLabel,
+                    tabBarSafeAreaInsets: { bottom: 0, top: 0, left: 0, right: 0 },
                     tabBarActiveTintColor: theme.title,
                     tabBarInactiveTintColor: theme.secondary
                 }}>

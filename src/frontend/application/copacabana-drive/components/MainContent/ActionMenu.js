@@ -3,6 +3,7 @@ import {View, Text, Pressable, TouchableOpacity, Modal, Image} from 'react-nativ
 import { getStyles } from "../../styles/MainContent.styles";
 import { useTheme } from "../../hooks/ThemeContext";
 import { getIcon } from "../../utils/IconHelper";
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 function ActionMenu({ type, mimType, onRename, onDelete, onEdit, onShare, onStar, isStarred, onDownload, onRestore, isTrashView, onMove }) {
     const { theme } = useTheme();
@@ -10,6 +11,7 @@ function ActionMenu({ type, mimType, onRename, onDelete, onEdit, onShare, onStar
 
     const isEditableText = type === 'file' && mimType === 'txt';
     const [isMenuVisible, setIsMenuVisible] = useState(false);
+    const insets = useSafeAreaInsets();
 
     return (
         <View>
@@ -22,7 +24,7 @@ function ActionMenu({ type, mimType, onRename, onDelete, onEdit, onShare, onStar
             </TouchableOpacity>
 
             <Modal visible={isMenuVisible} transparent={true} animationType="fade" statusBarTranslucent={true}>
-            <Pressable style={styles.modalOverlay} onPress={() => {setIsMenuVisible(false)}}> 
+            <Pressable style={{ ...styles.modalOverlay, marginBottom: insets.bottom }} onPress={() => {setIsMenuVisible(false)}}> 
                 <View style={styles.menuContainer}>
                     {!isTrashView && (
                         <>
