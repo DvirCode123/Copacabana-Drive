@@ -13,11 +13,14 @@ Users can upload and add new files to their drive. Once added, files are availab
 ### Remove File
 
 Users can remove files they no longer need. Removed files are moved to the **Trash**, where they can be restored or permanently deleted.
+A user that "deletes" a file shared with him will not be able to see it unless someone shares it with him agin directly.
 
-### Edit Text Files
+### View Files
 
-Text (`.txt`) files can be opened and edited directly inside the drive without needing to download them.
+Text (`.txt`) files that were created within the application and images (`.png .jpg .jpeg .svg`) can be opened directly inside the drive without needing to download them. 
 
+## Edit Text Files
+Text (`.txt`) files that were created within the application can be edited directly inside the drive.
 ---
 
 ## File Actions
