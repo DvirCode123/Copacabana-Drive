@@ -5,7 +5,7 @@ const { height, width } = Dimensions.get('window');
 export const getStyles = (theme, insets) => StyleSheet.create({
     container: {
         position: 'absolute',
-        bottom: 10 + (insets?.bottom || 0),
+        bottom: 80 + (insets?.bottom || 0),
         right: 20,
         alignItems: 'center',
         zIndex: 1000,
