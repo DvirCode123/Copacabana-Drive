@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from "expo-router";
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import * as ImagePicker from "expo-image-picker";
 import { userService } from "../services/userService";
 import { Asset } from 'expo-asset';
@@ -94,7 +94,7 @@ export function useSignUp() {
             await asset.downloadAsync()
 
             const base64 = await FileSystem.readAsStringAsync(asset.localUri, {
-                encoding: FileSystem.EncodingType.Base64
+                encoding: 'base64'
             })
 
             return `data:image/jpeg;base64,${base64}`;
